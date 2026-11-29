@@ -564,7 +564,3 @@ SessionKey,Season,RoundNumber,EventName,SessionCode,Status,Source,Attempts,Resul
 2026_R21_FP3,2026,21,Las Vegas Grand Prix,FP3,ERROR,,3,0,0,2026-11-22 08:16:41,DataNotLoadedError: The data you are trying to access has not been loaded yet. See `Session.load`
 2026_R21_Q,2026,21,Las Vegas Grand Prix,Q,DONE,official,3,22,0,2026-11-22 08:18:03,FastF1 failed (DataNotLoadedError: The data you are trying to access has not been loaded yet. See `Session.load`); used formula1.com
 2026_R21_R,2026,21,Las Vegas Grand Prix,R,DONE,official,0,22,0,2026-11-22 08:18:09,formula1.com first; FastF1 fills laps later
-2026_R22_FP1,2026,22,Qatar Grand Prix,FP1,ERROR,,3,0,0,2026-11-29 00:01:00,DataNotLoadedError: The data you are trying to access has not been loaded yet. See `Session.load`
-2026_R22_FP2,2026,22,Qatar Grand Prix,FP2,ERROR,,3,0,0,2026-11-29 00:01:18,DataNotLoadedError: The data you are trying to access has not been loaded yet. See `Session.load`
-2026_R22_FP3,2026,22,Qatar Grand Prix,FP3,ERROR,,3,0,0,2026-11-29 00:01:36,DataNotLoadedError: The data you are trying to access has not been loaded yet. See `Session.load`
-2026_R22_Q,2026,22,Qatar Grand Prix,Q,DONE,official,0,22,0,2026-11-29 00:01:38,formula1.com first; FastF1 fills laps later

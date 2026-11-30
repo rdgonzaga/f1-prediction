@@ -74,3 +74,20 @@ def test_practice_sessions_have_no_fallback(tmp_path, monkeypatch):
     row = log.set_index("SessionKey").loc["2026_R19_FP1"]
     assert row["Status"] == "ERROR"
     assert not (tmp_path / "2026" / "R19_FP1_results.parquet").exists()
+
+
+def test_fastf1_is_not_retried_once_it_has_no_data(tmp_path, monkeypatch):
+    _setup_run(tmp_path, monkeypatch, "FP1")
+    queue = pd.concat([_queue_row(c).assign(SessionKey=f"2026_R19_{c}", SessionCode=c) for c in ("FP1", "FP2", "R")])
+    monkeypatch.setattr(fetch, "build_queue", lambda *a, **k: queue)
+    calls = []
+
+    def fail(job):
+        calls.append(job.SessionKey)
+        raise RuntimeError("DataNotLoadedError")
+    monkeypatch.setattr(fetch, "extract_session", fail)
+
+    log = fetch.run([2026], rounds=[19], keep_cache=True).set_index("SessionKey")
+    assert calls == ["2026_R19_FP1"]
+    assert log.loc["2026_R19_FP2", "Status"] == "ERROR"
+    assert (log.loc["2026_R19_R", "Status"], log.loc["2026_R19_R", "Source"]) == ("DONE", "official")

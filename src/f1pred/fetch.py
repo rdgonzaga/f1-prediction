@@ -204,6 +204,7 @@ def run(seasons: list[int], max_events: int | None = None, rounds: list[int] | N
     todo = queue[~queue["SessionKey"].isin(done)]
     print(f"Sessions in scope: {len(queue)} | done: {len(queue) - len(todo)} | "
           f"to fetch: {len(todo)} (incl. {len(refetch & set(queue['SessionKey']))} re-fetches)")
+    fastf1_down = False
 
     for (season, rnd), event_jobs in todo.groupby(["Season", "RoundNumber"], sort=False):
         for job in event_jobs.itertuples(index=False):
@@ -215,7 +216,9 @@ def run(seasons: list[int], max_events: int | None = None, rounds: list[int] | N
                     status, source, error = "DONE", "official", "formula1.com first; FastF1 fills laps later"
                 except Exception as exc:
                     error = f"official: {type(exc).__name__}: {exc}"
-            while status == "ERROR" and attempts < config.MAX_RETRIES:
+            if status == "ERROR" and fastf1_down:
+                error = error or "skipped: FastF1 has no data this run"
+            while status == "ERROR" and not fastf1_down and attempts < config.MAX_RETRIES:
                 attempts += 1
                 try:
                     tables = extract_session(job)
@@ -224,7 +227,9 @@ def run(seasons: list[int], max_events: int | None = None, rounds: list[int] | N
                     break
                 except Exception as exc:
                     error = f"{type(exc).__name__}: {exc}"
-                    if type(exc).__name__ == "RateLimitExceededError":
+                    if "DataNotLoaded" in error:
+                        fastf1_down = True
+                    elif type(exc).__name__ == "RateLimitExceededError":
                         attempts -= 1
                         print(f"  rate limited, waiting {config.RATE_LIMIT_WAIT_SECONDS // 60} min...")
                         time.sleep(config.RATE_LIMIT_WAIT_SECONDS)

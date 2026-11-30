@@ -211,7 +211,7 @@ def _run(season, wait_minutes, now, publish_site, penalties, pitlane, slots) -> 
     elif step.action == "after_race":
         if not market.market_path(season, step.rnd).exists():
             market.run(season, [step.rnd])
-        if not score.run(season, refresh=True).empty:
+        if not score.run(season, refresh=True, rounds=[step.rnd]).empty:
             web.build_site()
     if publish_site:
         published = step.action != "wait" and publish(step, step.name)

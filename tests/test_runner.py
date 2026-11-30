@@ -98,7 +98,7 @@ def calls(monkeypatch, tmp_path):
     monkeypatch.setattr(runner.report, "run", lambda season, rnd: calls.append(("report", rnd)))
     monkeypatch.setattr(runner.web, "build_site", lambda: calls.append("site"))
     monkeypatch.setattr(runner.market, "run", lambda season, rounds: calls.append(("market", rounds)))
-    monkeypatch.setattr(runner.score, "run", lambda season, refresh: calls.append("score") or pd.DataFrame({"a": [1]}))
+    monkeypatch.setattr(runner.score, "run", lambda season, refresh, rounds: calls.append(("score", rounds)) or pd.DataFrame({"a": [1]}))
     monkeypatch.setattr(runner.config, "PROCESSED_DIR", tmp_path)
     (tmp_path / "entries.parquet").touch()
     monkeypatch.setattr(runner.build, "run", lambda: calls.append("build"))
@@ -115,7 +115,7 @@ def test_run_predicts_through_weekend(calls):
 
 def test_run_after_race_fetches_odds_then_scores(calls):
     runner.run(2026, now=at("2026-11-08 21:00"))
-    assert calls == [("market", [20]), "score", "site"]
+    assert calls == [("market", [20]), ("score", [20]), "site"]
 
 
 def test_run_regrid_repredicts_without_refetching(calls, tmp_path):

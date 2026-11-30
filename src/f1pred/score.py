@@ -67,13 +67,14 @@ def is_pre_race(pred: pd.DataFrame) -> bool:
     return "PreRace" in pred and bool(pred["PreRace"].all())
 
 
-def run(season: int | None = None, refresh: bool = False, include_backfilled: bool = False) -> pd.DataFrame:
+def run(season: int | None = None, refresh: bool = False, include_backfilled: bool = False,
+        rounds: list[int] | None = None) -> pd.DataFrame:
     predictions = load_predictions(season)
     if not predictions:
         raise SystemExit(f"No saved predictions in {config.PREDICTIONS_DIR}")
     if refresh:
         for s in sorted({s for s, _, _ in predictions}):
-            fetch.run([s], rounds=sorted({r for s2, r, _ in predictions if s2 == s}))
+            fetch.run([s], rounds=rounds or sorted({r for s2, r, _ in predictions if s2 == s}))
         build.run()
 
     entries = build.load_processed()[0]

@@ -5,7 +5,7 @@
     <span class="pod-pos">P{{ loop.index }}</span>
     <span class="pod-code">{{ row.code }}</span>
     <span class="pod-team">{{ row.team or "Unknown team" }}</span>
-    <span class="pod-win"><b>{{ row.win|pct(0) }}%</b> to win</span>
+    <span class="pod-win"><b>{{ row.win|pct(race.podium_digits) }}%</b> to win</span>
     {% if row.finish %}
     <span class="pod-fin">{{ row.finish_text }}</span>
     {% endif %}

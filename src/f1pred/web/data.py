@@ -137,6 +137,11 @@ class Race:
         return self.rows[:3]
 
     @property
+    def podium_digits(self) -> int:
+        shown = [f"{r.win:.0f}" for r in self.podium]
+        return 1 if len(set(shown)) < len(shown) else 0
+
+    @property
     def pick_hit(self) -> bool:
         return self.winner is not None and self.winner == self.favourite.code
 

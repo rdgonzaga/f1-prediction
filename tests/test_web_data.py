@@ -228,3 +228,9 @@ def test_market_summary_only_counts_races_with_odds():
     assert m.model_loss == pytest.approx(1.495) and not m.model_better
     assert [r["name"] for r in m.rows] == ["A", "B"] and m.rows[0]["better"]
     assert data.market_summary(races.drop(columns=["MarketWinnerWinPct", "MarketWinnerLogLoss"])) is None
+
+
+def test_podium_gets_a_decimal_only_when_win_chances_round_level():
+    assert make_race().podium_digits == 0
+    close = pred_frame(pre_race=True).assign(WinPct=[30.4, 29.8, 9.2, 5.0])
+    assert make_race(pred=close).podium_digits == 1

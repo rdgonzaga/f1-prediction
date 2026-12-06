@@ -63,16 +63,13 @@ def dumbbell(races: pd.DataFrame) -> str:
     for i, r in enumerate(races.itertuples(index=False)):
         y = head + i * row_h + 13
         name = html.escape(str(r.EventName).removesuffix(" Grand Prix"))
-        tip = (f"R{r.RoundNumber} {name}: model {r.Spearman:.2f}, grid {r.GridSpearman:.2f}"
-               f"{'' if r.Live else ' (made after the race)'}")
+        tip = f"R{r.RoundNumber} {name}: model {r.Spearman:.2f}, grid {r.GridSpearman:.2f}"
         parts.append(f"<g><title>{tip}</title>")
         parts.append(f'<text class="axis" x="22" y="{y + 4}" text-anchor="end">{r.RoundNumber}</text>')
         parts.append(f'<text class="label" x="30" y="{y + 5}">{name}</text>')
         parts.append(f'<line class="link" x1="{x(r.GridSpearman):.1f}" y1="{y}" x2="{x(r.Spearman):.1f}" y2="{y}" />')
         parts.append(f'<circle class="gridpt" cx="{x(r.GridSpearman):.1f}" cy="{y}" r="5" />')
         parts.append(f'<circle class="model" cx="{x(r.Spearman):.1f}" cy="{y}" r="5" />')
-        if r.Live:
-            parts.append(f'<text class="live" x="{width - 2}" y="{y + 4}" text-anchor="end">LIVE</text>')
         parts.append("</g>")
     parts.append("</svg>")
     return "".join(parts)

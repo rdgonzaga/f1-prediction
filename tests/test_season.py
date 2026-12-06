@@ -33,9 +33,8 @@ def test_podium_calibration_compares_said_and_did():
     assert cal.loc["0–5%", "N"] == 2
 
 
-def test_run_writes_page_with_live_races_marked(saved):
+def test_run_writes_season_page(saved):
     path = season.run(2026, png=False)
     page = path.read_text(encoding="utf-8")
     assert path.name == "2026_season.html"
-    assert "LIVE" in page
     assert "2/2" in page

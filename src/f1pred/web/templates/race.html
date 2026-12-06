@@ -7,11 +7,7 @@
 <header class="race-head">
   <p class="eyebrow"><span>Round {{ race.rnd }} · {{ race.season }} season</span></p>
   <h1>{{ race.name }}</h1>
-  <p class="race-meta">
-    {% if race.live %}<span class="badge-live">LIVE</span><span>Predicted before the race</span>
-    {% else %}<span class="badge-after">Made after the race</span>{% endif %}
-    {% if race.made %}<span class="made">{{ race.made }}</span>{% endif %}
-  </p>
+  {% if race.made %}<p class="race-meta"><span class="made">{{ race.made }}</span></p>{% endif %}
 </header>
 {{ podium(race) }}
 {{ verdict(race) }}

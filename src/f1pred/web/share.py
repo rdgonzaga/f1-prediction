@@ -50,13 +50,11 @@ def render(race: data.Race) -> Image.Image:
     draw.rectangle([0, 0, SIZE[0], 10], fill=ACCENT)
 
     wordmark(draw, (PAD, 40), 38)
-    status = "LIVE · predicted before the race" if race.live else "Made after the race"
     eyebrow = f"ROUND {race.rnd} · {race.season}"
     draw.text((SIZE[0] - PAD, 52), eyebrow, font=_font("Medium", 26), fill=INK_3, anchor="ra")
 
     name = race.name.upper()
     draw.text((PAD, 104), name, font=_fit(draw, name, "Bold", 84, SIZE[0] - 2 * PAD), fill=INK)
-    draw.text((PAD, 206), status, font=_font("Medium", 28), fill=ACCENT if race.live else INK_3)
 
     gap, top, bottom = 24, 270, 500
     width = (SIZE[0] - 2 * PAD - 2 * gap) // 3
@@ -66,7 +64,7 @@ def render(race: data.Race) -> Image.Image:
         draw.rectangle([x, top, x + width, top + 8], fill=row.color)
         draw.text((x + 24, top + 26), f"P{row.pos}", font=_font("Medium", 26), fill=INK_3)
         draw.text((x + 24, top + 52), row.code, font=_font("Bold", 76), fill=INK)
-        draw.text((x + 24, top + 150), f"{data.chance(row.win)} to win", font=_font("Bold", 32), fill=INK_2)
+        draw.text((x + 24, top + 150), f"{row.win:.{race.podium_digits}f}% to win" if race.podium_digits else f"{data.chance(row.win)} to win", font=_font("Bold", 32), fill=INK_2)
         if row.finish:
             draw.text((x + 24, top + 190), row.finish_text, font=_font("Medium", 24), fill=INK_3)
 
@@ -84,7 +82,7 @@ def _inputs(race: data.Race) -> str:
     podium = [(r.pos, r.code, r.color, r.win, r.finish, r.finish_text) for r in race.podium]
     verdict = race.verdict.lines[0] if race.verdict is not None else None
     fav = (race.favourite.code, race.favourite.win)
-    parts = (race.season, race.rnd, race.name, race.live, podium, verdict, race.winner, fav)
+    parts = (race.season, race.rnd, race.name, podium, verdict, race.winner, fav)
     return hashlib.sha1(repr(parts).encode()).hexdigest()
 
 

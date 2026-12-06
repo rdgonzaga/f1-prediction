@@ -63,10 +63,10 @@ def test_pending_race_has_no_result_tab(built):
     assert "A won as favourite at 50%" in scored
 
 
-def test_backfilled_race_is_labelled(built):
-    assert "Made after the race" in read(built, "2026/round-01")
-    live = read(built, "2026/round-02")
-    assert "Made after the race" not in live and ">LIVE<" in live
+def test_races_carry_no_live_label(built):
+    for path in ("2026/round-01", "2026/round-02", "", "2026/scorecard"):
+        page = read(built, path)
+        assert "Made after the race" not in page and ">LIVE<" not in page
 
 
 def test_home_leads_with_the_latest_race_and_escapes_names(built):

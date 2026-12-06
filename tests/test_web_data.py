@@ -131,11 +131,11 @@ def test_summary_marks_where_the_model_beats_the_grid():
         "PodiumHitRate": [1.0, 2 / 3], "GridPodiumHitRate": [2 / 3, 2 / 3],
         "MAE": [1.0, 2.0], "GridMAE": [1.5, 1.5], "WinnerWinPct": [50.0, 30.0]})
     heads, rows = data.summary(races)
-    assert heads == ["All races (2)", "Live only (1)"]
+    assert heads == ["All races (2)"]
     assert rows[0]["label"] == "Order match"
     assert rows[0]["cells"][0] == {"model": "0.70", "grid": "0.60", "better": True}
     assert rows[3]["cells"][0]["better"] is False
-    assert rows[-1]["cells"][1] == {"model": "50%", "grid": "—", "better": False}
+    assert rows[-1]["cells"] == [{"model": "40%", "grid": "—", "better": False}]
 
 
 def test_load_groups_races_and_counts_picks(saved):
@@ -148,7 +148,7 @@ def test_load_groups_races_and_counts_picks(saved):
     assert season.latest.rnd == 3 and season.latest.pending
     assert len(season.scored) == 2 and season.picks_right == 2
     assert season.next_race.rnd == 4
-    assert season.scorecard.beat == 2 and season.scorecard.live_count == 1
+    assert season.scorecard.beat == 2
     assert site.scorecard_season is season and season.scorecard_path == "2026/scorecard/"
     assert season.races[0].rows[0].driver_id == "alpha"
     assert data.scorecard(2030) is None

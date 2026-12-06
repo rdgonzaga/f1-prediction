@@ -47,13 +47,12 @@
   <p>A ranking model (XGBoost, pairwise) learns to order drivers within a race. Each race is then simulated 20,000 times from those scores, with the spread tuned on how the top three actually finished recently. A separate model estimates each driver's chance of retiring.</p>
   <p>Everything is walk-forward: a race is only ever predicted from races that happened before it.</p>
 
-  <h2>Live, or made after the race</h2>
-  <p>Races marked <span class="badge-live">LIVE</span> were real forecasts, made after qualifying and before lights out. The earlier 2026 races were filled in afterwards, still using only the races before them, so the season has a full record. Only live ones count as a real test.</p>
+  <p>Rounds 1 to 14 of 2026 were filled in afterwards, still only from earlier races. From round 15 on, each prediction was made after qualifying and before the race.</p>
 
   <h2>Grid penalties</h2>
   <p>Penalties never appear in the timing data. They are entered by hand after qualifying, so a missed one means the model assumes that driver starts where they qualified.</p>
 
-  <p>Code, tests and the full write-up are on <a href="https://github.com/rdgonzaga/f1-prediction">GitHub</a>.</p>
+  <p>Code and tests are on <a href="https://github.com/rdgonzaga/f1-prediction">GitHub</a>, with the full <a href="https://github.com/rdgonzaga/f1-prediction/blob/main/WRITEUP.md">write-up</a>.</p>
 </div>
 </main>
 <footer class="wrap sitefoot">

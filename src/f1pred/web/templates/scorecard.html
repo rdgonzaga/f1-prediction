@@ -8,7 +8,6 @@
 </header>
 <section class="teaser">
   <p class="teaser-head"><span class="big">{{ card.beat }}/{{ card.races|length }}</span> races where the model's order beat the grid's</p>
-  <p>{% if card.live_count %}Live, before the race: <b>{{ card.live_beat }} of {{ card.live_count }}</b> beat grid order.{% else %}No live predictions scored yet.{% endif %}</p>
 </section>
 
 <h2 class="section-title">Totals</h2>
@@ -54,7 +53,6 @@
 {{ charts.calibration(card.calibration)|safe }}
 
 <section class="note">
-  <p>Races marked <strong>LIVE</strong> were predicted after qualifying, before the race. The rest were made afterwards, but each one only used races that came before it.</p>
   <p>If the percentages are honest, the two bars in each band come out about the same length. Bands with few drivers in them bounce around, so read the small ones loosely.</p>
 </section>
 {% endblock %}

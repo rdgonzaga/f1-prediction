@@ -43,6 +43,6 @@ def test_scorecard_charts():
     races = pd.DataFrame({"RoundNumber": [1, 2], "EventName": ["Bahrain & Co Grand Prix", "Saudi Grand Prix"],
                           "Live": [False, True], "Spearman": [.8, .4], "GridSpearman": [.6, .5]})
     svg = charts.dumbbell(races)
-    assert "Bahrain &amp; Co" in svg and svg.count(">LIVE<") == 1
+    assert "Bahrain &amp; Co" in svg and ">LIVE<" not in svg
     cal = season.podium_calibration(pd.DataFrame({"PodiumPct": [90.0, 90.0, 2.0], "OnPodium": [True, False, False]}))
     assert "n=2" in charts.calibration(cal)

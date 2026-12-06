@@ -43,8 +43,6 @@ h1 a:hover { color: #fff; }
 .eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; color: var(--ink-3); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; }
 .lede { color: var(--ink-2); max-width: 62ch; margin: 12px 0 0; }
 .lede a, .more a, .prose a, .note a { color: var(--ink); text-decoration-color: var(--accent); text-underline-offset: 3px; }
-.badge-live { display: inline-block; background: var(--accent); color: #fff; font-weight: 700; font-size: 11px; letter-spacing: .1em; line-height: 1.6; padding: 0 7px; border-radius: 2px; }
-.badge-after { border: 1px solid var(--line-2); color: var(--ink-2); font-weight: 600; font-size: 12px; padding: 1px 8px; border-radius: 2px; }
 .race-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 14px 0 0; color: var(--ink-2); font-size: 14px; }
 .made { color: var(--ink-3); font-family: var(--mono); font-size: 12px; }
 
@@ -141,7 +139,6 @@ svg .axis { fill: var(--ink-3); font: 12px var(--mono); }
 svg .code { fill: var(--ink); font: 700 16px var(--sans); }
 svg .val { font: 700 12px var(--mono); }
 svg .label { fill: var(--ink-2); font: 600 14px var(--sans); }
-svg .live { fill: var(--accent); font: 700 11px var(--mono); }
 svg .link { stroke: var(--line-2); stroke-width: 2; }
 svg .model { fill: var(--accent); stroke: var(--bg); stroke-width: 2; }
 svg .gridpt { fill: var(--bg); stroke: var(--ink-3); stroke-width: 2; }

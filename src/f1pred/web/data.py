@@ -282,7 +282,7 @@ def next_race(year: int, last_round: int, schedule: Callable[[int], pd.DataFrame
 
 
 def summary(races: pd.DataFrame) -> tuple[list[str], list[dict]]:
-    groups = [("All races", races), ("Live only", races[races["Live"]])]
+    groups = [("All races", races)]
     rows = []
     for metric, label, fmt in SUMMARY_ROWS:
         cells = []
@@ -337,8 +337,6 @@ class Scorecard:
     heads: list[str]
     rows: list[dict]
     beat: int
-    live_beat: int
-    live_count: int
     market: MarketSummary | None = None
 
 
@@ -348,10 +346,8 @@ def scorecard(year: int) -> Scorecard | None:
     except SystemExit:
         return None
     heads, rows = summary(races)
-    live = races[races["Live"]]
     return Scorecard(races, season_scores.podium_calibration(drivers_), heads, rows,
                      beat=int((races["Spearman"] > races["GridSpearman"]).sum()),
-                     live_beat=int((live["Spearman"] > live["GridSpearman"]).sum()), live_count=len(live),
                      market=market_summary(races))
 
 

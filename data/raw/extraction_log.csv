@@ -569,3 +569,8 @@ SessionKey,Season,RoundNumber,EventName,SessionCode,Status,Source,Attempts,Resul
 2026_R22_FP3,2026,22,Qatar Grand Prix,FP3,ERROR,,3,0,0,2026-11-30 14:17:59,DataNotLoadedError: The data you are trying to access has not been loaded yet. See `Session.load`
 2026_R22_Q,2026,22,Qatar Grand Prix,Q,DONE,official,0,22,0,2026-11-30 14:18:06,formula1.com first; FastF1 fills laps later
 2026_R22_R,2026,22,Qatar Grand Prix,R,DONE,official,0,22,0,2026-11-30 14:18:12,formula1.com first; FastF1 fills laps later
+2026_R23_FP1,2026,23,Abu Dhabi Grand Prix,FP1,ERROR,,1,0,0,2026-12-06 18:14:29,DataNotLoadedError: The data you are trying to access has not been loaded yet. See `Session.load`
+2026_R23_FP2,2026,23,Abu Dhabi Grand Prix,FP2,ERROR,,0,0,0,2026-12-06 18:14:29,skipped: FastF1 has no data this run
+2026_R23_FP3,2026,23,Abu Dhabi Grand Prix,FP3,ERROR,,0,0,0,2026-12-06 18:14:29,skipped: FastF1 has no data this run
+2026_R23_Q,2026,23,Abu Dhabi Grand Prix,Q,DONE,official,0,22,0,2026-12-06 18:14:31,formula1.com first; FastF1 fills laps later
+2026_R23_R,2026,23,Abu Dhabi Grand Prix,R,DONE,official,0,22,0,2026-12-06 18:14:33,formula1.com first; FastF1 fills laps later

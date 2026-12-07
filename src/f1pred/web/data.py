@@ -124,6 +124,20 @@ class Race:
     warnings: list[str] = field(default_factory=list)
     location: str = ""
     grid_note: str = ""
+    race_utc: pd.Timestamp | None = None
+
+    @property
+    def countdown(self) -> str:
+        """UTC start for the home countdown, only while the race is still to come."""
+        if not self.pending or self.race_utc is None or self.race_utc <= pd.Timestamp.now("UTC").tz_localize(None):
+            return ""
+        return f"{self.race_utc:%Y-%m-%dT%H:%M:%S}Z"
+
+    @property
+    def start_text(self) -> str:
+        if self.race_utc is None:
+            return ""
+        return f"{self.race_utc:%a %H:%M} UTC · {self.race_utc + MANILA_OFFSET:%H:%M} Manila"
 
     @property
     def track(self) -> str:
@@ -133,6 +147,8 @@ class Race:
     def summary(self) -> str:
         fav = self.favourite
         if self.pending:
+            if fav.grid:
+                return f"{fav.surname} starts {ordinal(int(fav.grid))}. We make {fav.code} favourite at {fav.win:.0f}%."
             return f"{fav.surname} is our favourite at {fav.win:.0f}%."
         if self.pick_hit:
             return f"{fav.surname} won as our favourite."
@@ -341,12 +357,14 @@ def next_race(year: int, last_round: int, schedule: Callable[[int], pd.DataFrame
     return NextRace(rnd, str(first["EventName"]), _quali_utc(year, rnd), _text(first.get("Location")))
 
 
-def _quali_utc(year: int, rnd: int) -> pd.Timestamp | None:
+def _quali_utc(year: int, rnd: int, col: str = "QualiUTC") -> pd.Timestamp | None:
     path = config.RAW_DIR / f"sessions_{year}.csv"
     if not path.exists():
         return None
     sessions = pd.read_csv(path)
-    match = sessions.loc[sessions["RoundNumber"] == rnd, "QualiUTC"]
+    if col not in sessions:
+        return None
+    match = sessions.loc[sessions["RoundNumber"] == rnd, col]
     stamp = pd.to_datetime(match.iloc[0], errors="coerce") if not match.empty else pd.NaT
     return None if pd.isna(stamp) else stamp
 
@@ -637,6 +655,7 @@ def load(predictions: list[tuple[int, int, pd.DataFrame]], entries: pd.DataFrame
             actual = season_entries[season_entries["RoundNumber"] == rnd]
             location = _text(actual["Location"].iloc[0]) if "Location" in actual and not actual.empty else ""
             races.append(race(year, rnd, pred, actual, ids, market.load_market(year, rnd), names, location))
+            races[-1].race_utc = _quali_utc(year, rnd, "RaceUTC")
         seasons.append(Season(year, races, scorecard=scorecard(year)))
     seasons[0].next_race = next_race(seasons[0].year, seasons[0].latest.rnd, schedule)
     return Site(seasons, drivers(seasons))

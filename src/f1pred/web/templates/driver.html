@@ -2,15 +2,19 @@
 {% block title %}{{ driver.name }}{% endblock %}
 {% block content %}
 <header class="driver-head">
-  <h1>{{ driver.name }}</h1>
-  <p class="team-line"><i class="chip" style="--team: {{ driver.color }}"></i>{{ driver.team or "Unknown team" }} · <b>{{ driver.code }}</b></p>
-  <ul class="stats">
-    <li><b>{{ driver.wins }}</b>wins</li>
-    <li><b>{{ driver.podiums }}</b>podiums</li>
-    <li><b>{{ driver.favourite_races }}</b>races as favourite</li>
-    <li><b>{% if driver.favourite_scored %}{{ driver.favourite_right }}/{{ driver.favourite_scored }}{% else %}—{% endif %}</b>favourite and won</li>
-    <li><b>{% if driver.places_off is none %}—{% else %}{{ "%.1f"|format(driver.places_off) }}{% endif %}</b>places off, average</li>
-  </ul>
+  <div class="card driver-card" style="--team: {{ driver.color }}">
+    <span class="card-bg" aria-hidden="true">{{ driver.code }}</span>
+    {% if driver.first_name %}<span class="card-fn">{{ driver.first_name }}</span>{% endif %}
+    <h1 class="card-ln">{{ driver.last_name or driver.name }}</h1>
+    <span class="card-tm">{{ driver.team or "Unknown team" }} · {{ driver.code }}</span>
+    <ul class="stats">
+      <li><b>{{ driver.wins }}</b>wins</li>
+      <li><b>{{ driver.podiums }}</b>podiums</li>
+      <li><b>{{ driver.favourite_races }}</b>races as favourite</li>
+      <li><b>{% if driver.favourite_scored %}{{ driver.favourite_right }}/{{ driver.favourite_scored }}{% else %}—{% endif %}</b>favourite and won</li>
+      <li class="hide-sm"><b>{% if driver.places_off is none %}—{% else %}{{ "%.1f"|format(driver.places_off) }}{% endif %}</b>places off, average</li>
+    </ul>
+  </div>
 </header>
 
 <h2 class="section-title">{{ driver.chart_entries[0].race.season }} season</h2>

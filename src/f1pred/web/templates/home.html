@@ -5,7 +5,7 @@
 {% set season = site.current %}
 {% set sc = site.scorecard_season %}
 {% block hero %}
-{% call hero(race, root, kicker="Latest", link=True) %}
+{% call hero(race, root, kicker="Race day" if race.countdown else "Latest", link=True, countdown=True) %}
 {% if season.scored %}<li><b>{{ season.picks_right }}/{{ season.scored|length }}</b>winners called in {{ season.year }}</li>{% endif %}
 {% endcall %}
 {% endblock %}

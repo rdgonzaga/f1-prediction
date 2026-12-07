@@ -77,9 +77,10 @@ a.card:hover { filter: brightness(1.08); }
 .next > div { min-width: 0; }
 .next h3 { margin: 6px 0 4px; font: 700 32px/1.05 var(--sans); text-transform: uppercase; }
 .next p { margin: 0; color: var(--ink-2); }
-.next .countdown { display: flex; gap: 22px; margin-top: 18px; }
-.next .countdown b { display: block; font: 700 30px var(--mono); }
-.next .countdown span { color: var(--ink-3); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+.countdown { display: flex; gap: 22px; margin-top: 18px; }
+.countdown b { display: block; color: var(--ink); font: 700 30px var(--mono); }
+.countdown-note { margin: 6px 0 0; color: var(--ink-3); font-size: 14px; white-space: nowrap; }
+.countdown span { color: var(--ink-3); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
 
 .tbl { background: var(--panel); overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font: 15px var(--sans); font-variant-numeric: tabular-nums; }
@@ -123,6 +124,10 @@ tr.next-row td { color: var(--ink-3); }
 .call-list b { color: var(--ink); }
 
 .driver-head { padding: 40px 0 0; }
+.driver-card { min-height: 230px; }
+.driver-card .card-ln { font-size: 44px; }
+.driver-card .stats { margin-top: 18px; color: rgba(255,255,255,.75); }
+.driver-card .card-bg { font-size: 150px; }
 .driver-head .team-line { margin: 10px 0 0; color: var(--ink-2); font-size: 16px; }
 .driver-head .team-line b { font-family: var(--mono); }
 

@@ -1,4 +1,4 @@
-{% macro hero(race, root, kicker="", link=False) %}
+{% macro hero(race, root, kicker="", link=False, countdown=False) %}
 <section class="hero">
   <div class="wrap">
     <div class="hero-text">
@@ -9,8 +9,12 @@
         {% if caller %}{{ caller() }}{% endif %}
         {% if race.verdict %}<li><b>{{ race.verdict.podium_called }}/3</b>podium spots called</li>{% endif %}
         {% if race.market_pair %}<li><b>{{ race.market_pair[0]|pct(0) }}% / {{ race.market_pair[1]|pct(0) }}%</b>Polymarket / us on {{ race.winner }}</li>{% endif %}
-        {% if race.pending %}<li><b>{{ race.favourite.code }}</b>our pick to win</li>{% endif %}
+        {% if race.pending and not countdown %}<li><b>{{ race.favourite.code }}</b>our pick to win</li>{% endif %}
       </ul>
+      {% if countdown and race.countdown %}
+      <div class="countdown" data-countdown="{{ race.countdown }}"></div>
+      <p class="countdown-note">to lights out · {{ race.start_text }}</p>
+      {% endif %}
     </div>
     {% if race.track %}<div class="hero-art">{{ race.track|safe }}</div>{% endif %}
   </div>

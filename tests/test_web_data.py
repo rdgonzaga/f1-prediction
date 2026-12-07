@@ -251,7 +251,19 @@ def test_summary_when_favourite_wins():
 
 def test_summary_pending():
     assert make_race(actual=actual_frame().assign(Classified=""), names=NAMES).summary == \
-        "Alpha is our favourite at 50%."
+        "Alpha starts 2nd. We make A favourite at 50%."
+    no_grid = make_race(pred=pred_frame(pre_race=True).drop(columns="Grid"), actual=actual_frame().assign(Classified=""),
+                        names=NAMES)
+    assert no_grid.summary == "Alpha is our favourite at 50%."
+
+
+def test_load_reads_race_start_times(saved, tmp_path, monkeypatch):
+    monkeypatch.setattr(data.config, "RAW_DIR", tmp_path)
+    pd.DataFrame({"RoundNumber": [3], "EventName": ["X"], "QualiUTC": ["2026-03-21 06:00:00"],
+                  "RaceUTC": ["2026-03-22 05:00:00"]}).to_csv(tmp_path / "sessions_2026.csv", index=False)
+    site = data.load(score.load_predictions(), saved, no_schedule)
+    assert site.current.latest.race_utc == pd.Timestamp("2026-03-22 05:00:00")
+    assert site.current.races[0].race_utc is None
 
 
 def test_summary_when_winner_was_not_predicted():

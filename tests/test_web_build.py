@@ -77,7 +77,7 @@ def test_pending_race_sorts_by_our_call(built):
     pending = read(built, "2026/round-03")
     assert ">Pos<" not in pending and ">+/−<" not in pending
     assert rows_of(pending) == ["alpha", "bravo", "charlie", "delta"]
-    assert "is our favourite at 50%" in pending and "Finished" not in pending
+    assert "We make A favourite at 50%" in pending and "Finished" not in pending
 
 
 def test_race_without_outline_has_no_track(built):
@@ -143,7 +143,10 @@ def test_offseason_home_points_at_next_year(tmp_path, monkeypatch):
 def test_driver_page_has_stats_and_log(built):
     page = read(built, "drivers/alpha")
     assert "Alpha" in page and "as favourite" in page and 'class="stat"' not in page
-    assert 'class="stats"' in page and '<svg class="chart"' in page
+    start = page.index('class="driver-head"')
+    head = page[start:page.index("</header>", start)]
+    assert 'class="card' in head and "--team:" in head and 'class="stats"' in head
+    assert '<svg class="chart"' in page
     assert page.count('href="../../2026/round-') >= 3
 
 
@@ -232,7 +235,7 @@ def test_live_record_averages_only_live_races():
     assert rec["winner"] == {"model": 50, "grid": 100}
 
 
-def build_rounds(tmp_path, monkeypatch, rounds, schedule=None):
+def build_rounds(tmp_path, monkeypatch, rounds, schedule=None, pending=()):
     monkeypatch.setattr(score.config, "PREDICTIONS_DIR", tmp_path / "predictions")
     rounds = list(rounds)
     for rnd in rounds:
@@ -241,7 +244,8 @@ def build_rounds(tmp_path, monkeypatch, rounds, schedule=None):
         pred_frame(pre_race=rnd > 1).assign(
             EventName=f"Race {rnd} Grand Prix", TeamName="Ferrari", PointsPct=50.0, DnfPct=10.0,
             DriverId=IDS).to_csv(path, index=False)
-    entries = pd.concat([actual_frame(rnd=r) for r in rounds], ignore_index=True).assign(DriverId=IDS * len(rounds))
+    entries = pd.concat([actual_frame(rnd=r).assign(Classified="") if r in pending else actual_frame(rnd=r)
+                         for r in rounds], ignore_index=True).assign(DriverId=IDS * len(rounds))
     monkeypatch.setattr(score.build, "load_processed", lambda: (entries, None, None))
     return web.build_site(tmp_path / "site", schedule=schedule or (lambda year: pd.DataFrame(
         {"RoundNumber": pd.Series([], dtype=int), "EventName": pd.Series([], dtype=str)})))
@@ -289,3 +293,20 @@ def test_old_review_link_keeps_its_share_preview(tmp_path, monkeypatch):
     assert f'og:image" content="{web.SITE_URL}2026/share.png"' in stub
     assert 'og:title" content="2026 season' in stub and f'rel="canonical" href="{web.SITE_URL}2026/"' in stub
     assert "og:image" not in read(out, "2026/scorecard") or "share.png" in read(out, "2026/scorecard")
+
+
+def test_home_counts_down_to_a_pending_race(tmp_path, monkeypatch):
+    monkeypatch.setattr(score.config, "RAW_DIR", tmp_path)
+    start = (pd.Timestamp.now("UTC") + pd.Timedelta(hours=5)).tz_localize(None).floor("min")
+    pd.DataFrame({"RoundNumber": [2], "EventName": ["Race 2 Grand Prix"], "QualiUTC": [start - pd.Timedelta(days=1)],
+                  "RaceUTC": [start]}).to_csv(tmp_path / "sessions_2026.csv", index=False)
+    out = build_rounds(tmp_path, monkeypatch, (1, 2), pending=(2,))
+    home = read(out, "")
+    hero = home[home.index('class="hero"'):home.index("</section>")]
+    assert ">Race day<" in hero and f'data-countdown="{start:%Y-%m-%dT%H:%M:%S}Z"' in hero
+    assert "to lights out" in hero
+
+
+def test_past_race_start_has_no_countdown(built):
+    home = read(built, "")
+    assert "data-countdown" not in home[:home.index("</section>")]

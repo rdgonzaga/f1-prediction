@@ -149,7 +149,7 @@ def test_load_groups_races_and_counts_picks(saved):
     assert len(season.scored) == 2 and season.picks_right == 2
     assert season.next_race.rnd == 4
     assert season.scorecard.beat == 2
-    assert site.scorecard_season is season and season.scorecard_path == "2026/scorecard/"
+    assert site.scorecard_season is season and season.scorecard_path == "2026/"
     assert season.races[0].rows[0].driver_id == "alpha"
     assert data.scorecard(2030) is None
 
@@ -234,3 +234,107 @@ def test_podium_gets_a_decimal_only_when_win_chances_round_level():
     assert make_race().podium_digits == 0
     close = pred_frame(pre_race=True).assign(WinPct=[30.4, 29.8, 9.2, 5.0])
     assert make_race(pred=close).podium_digits == 1
+
+
+NAMES = {"A": ("Ann", "Alpha"), "B": ("Bo", "Bravo"), "C": ("Cy", "Charlie"), "D": ("Di", "Delta")}
+
+
+def test_summary_when_favourite_beaten():
+    race = make_race(actual=actual_frame().assign(Classified=["3", "1", "2", "R"]), names=NAMES)
+    assert race.summary == "Alpha was our favourite. Bravo won from 2nd."
+
+
+def test_summary_when_favourite_wins():
+    assert make_race(names=NAMES).summary == "Alpha won as our favourite."
+
+
+def test_summary_pending():
+    assert make_race(actual=actual_frame().assign(Classified=""), names=NAMES).summary == \
+        "Alpha is our favourite at 50%."
+
+
+def test_summary_when_winner_was_not_predicted():
+    race = make_race(actual=actual_frame().assign(Abbreviation=["Z", "B", "C", "D"]), names=NAMES)
+    assert race.summary == "Alpha was our favourite."
+
+
+def test_rows_carry_names_and_surnames():
+    rows = make_race(names=NAMES, ids={"B": "bo_bravo_jr"}).rows
+    assert (rows[0].first_name, rows[0].last_name, rows[0].surname) == ("Ann", "Alpha", "Alpha")
+    assert make_race(ids={"B": "max_verstappen"}).rows[1].surname == "Verstappen"
+
+
+def test_surprise_is_none_while_pending():
+    assert make_race(actual=actual_frame().assign(Classified="")).surprise is None
+    assert make_race().surprise.code == "D"
+
+
+def test_market_pair_on_the_winner():
+    odds = pd.DataFrame({"Abbreviation": ["A", "B"], "MarketWinPct": [62.4, 0.2]})
+    assert make_race(odds=odds).market_pair == (62.4, 50.0)
+    assert make_race().market_pair is None
+
+
+def write_q(tmp_path, rnd, first):
+    path = tmp_path / "2026" / f"R{rnd:02d}_Q_results.parquet"
+    path.parent.mkdir(exist_ok=True)
+    pd.DataFrame({"Abbreviation": ["A", "B"], "FirstName": [first, "Bo"],
+                  "LastName": ["Alpha", "Bravo"]}).to_parquet(path)
+
+
+def test_driver_names_prefers_latest_round(tmp_path, monkeypatch):
+    monkeypatch.setattr(data.config, "RAW_DIR", tmp_path)
+    assert data.driver_names(2026) == {}
+    write_q(tmp_path, 1, "Old")
+    write_q(tmp_path, 12, "New")
+    assert data.driver_names(2026) == {"A": ("New", "Alpha"), "B": ("Bo", "Bravo")}
+
+
+def test_driver_name_uses_first_and_last_name(saved, tmp_path, monkeypatch):
+    monkeypatch.setattr(data.config, "RAW_DIR", tmp_path)
+    write_q(tmp_path, 1, "Ann")
+    site = data.load(score.load_predictions(), saved, no_schedule)
+    drivers = {d.driver_id: d for d in site.drivers}
+    assert drivers["alpha"].name == "Ann Alpha" and drivers["charlie"].name == "Charlie"
+
+
+def test_driver_name_falls_back_to_id():
+    d = data.Driver("max_verstappen", "VER", "Red Bull", "#000")
+    assert d.name == "Max Verstappen"
+
+
+def test_next_race_reads_sessions_csv(tmp_path, monkeypatch):
+    monkeypatch.setattr(data.config, "RAW_DIR", tmp_path)
+    pd.DataFrame({"RoundNumber": [1, 2], "EventName": ["One Grand Prix", "Abu Dhabi Grand Prix"],
+                  "QualiUTC": ["2026-03-07 05:00:00", "2026-12-05 14:00:00"]}).to_csv(
+        tmp_path / "sessions_2026.csv", index=False)
+    schedule = pd.DataFrame({"RoundNumber": [2], "EventName": ["Abu Dhabi Grand Prix"], "Location": ["Yas Marina"]})
+    nxt = data.next_race(2026, 1, lambda year: schedule)
+    assert nxt.rnd == 2 and nxt.quali_utc == pd.Timestamp("2026-12-05 14:00:00")
+    assert nxt.location == "Yas Marina" and nxt.track.startswith("<svg")
+    assert data.next_race(2026, 2, lambda year: schedule) is None
+
+
+def test_next_race_without_sessions_has_no_time(tmp_path, monkeypatch):
+    monkeypatch.setattr(data.config, "RAW_DIR", tmp_path)
+    nxt = data.next_race(2026, 0, lambda year: pd.DataFrame({"RoundNumber": [1], "EventName": ["X Grand Prix"]}))
+    assert nxt.quali_utc is None and nxt.track == ""
+
+
+def test_offseason_when_complete_and_nothing_next(saved):
+    site = data.load(score.load_predictions(), saved, no_schedule)
+    assert not site.offseason
+    for r in site.current.races:
+        r.verdict = r.verdict or data.Verdict(r.rows[0], 0, None)
+    assert site.current.complete and site.offseason
+
+
+def test_season_page_paths():
+    season = data.Season(2026, [])
+    assert season.path == "2026/" and season.scorecard_path == "2026/"
+
+
+def test_race_carries_track_for_known_location():
+    assert make_race(location="yas marina").track.startswith("<svg")
+    assert make_race(location="Yas Marina").location == "Yas Marina"
+    assert make_race(location="nowhere").track == ""

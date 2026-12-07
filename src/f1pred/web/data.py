@@ -7,6 +7,7 @@ from dataclasses import dataclass, field
 import pandas as pd
 
 from f1pred import config, grid, market, report, score
+from f1pred.web import tracks
 from f1pred import season as season_scores
 
 MANILA_OFFSET = pd.Timedelta(hours=8)
@@ -45,6 +46,12 @@ class Row:
     points: float | None
     dnf: float | None
     finish: str | None = None
+    first_name: str = ""
+    last_name: str = ""
+
+    @property
+    def surname(self) -> str:
+        return self.last_name or display_name(self.driver_id).split()[-1]
 
     @property
     def grid_label(self) -> str:
@@ -115,6 +122,34 @@ class Race:
     made: str = ""
     notes: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
+    location: str = ""
+
+    @property
+    def track(self) -> str:
+        return tracks.track_svg(self.location)
+
+    @property
+    def summary(self) -> str:
+        fav = self.favourite
+        if self.pending:
+            return f"{fav.surname} is our favourite at {fav.win:.0f}%."
+        if self.pick_hit:
+            return f"{fav.surname} won as our favourite."
+        won = next((r for r in self.rows if r.code == self.winner), None)
+        tail = f" {won.surname} won from {ordinal(won.pos)}." if won else ""
+        return f"{fav.surname} was our favourite.{tail}"
+
+    @property
+    def surprise(self) -> Row | None:
+        return None if self.verdict is None else self.verdict.surprise
+
+    @property
+    def market_pair(self) -> tuple[float, float] | None:
+        """Polymarket's and our win chance on the winner."""
+        ours = next((r.win for r in self.rows if r.code == self.winner), None)
+        if self.market_winner is None or ours is None:
+            return None
+        return self.market_winner, ours
 
     @property
     def short_name(self) -> str:
@@ -178,8 +213,9 @@ def driver_ids(season_entries: pd.DataFrame) -> dict[str, str]:
 
 
 def race(season: int, rnd: int, pred: pd.DataFrame, actual: pd.DataFrame,
-         ids: dict[str, str] | None = None, odds: pd.DataFrame | None = None) -> Race:
-    ids = ids or {}
+         ids: dict[str, str] | None = None, odds: pd.DataFrame | None = None,
+         names: dict[str, tuple[str, str]] | None = None, location: str = "") -> Race:
+    ids, names = ids or {}, names or {}
     result = score.race_result(actual)
     rows = []
     for r in pred.sort_values("PredictedPosition").to_dict("records"):
@@ -190,12 +226,13 @@ def race(season: int, rnd: int, pred: pd.DataFrame, actual: pd.DataFrame,
             team=team, color=report.team_colors(team)[1], grid=_num(r.get("Grid")),
             win=float(r["WinPct"]), podium=float(r["PodiumPct"]),
             points=_num(r.get("PointsPct")), dnf=_num(r.get("DnfPct")),
-            finish=None if result is None else result.get(code)))
+            finish=None if result is None else result.get(code),
+            first_name=names.get(code, ("", ""))[0], last_name=names.get(code, ("", ""))[1]))
 
     first = pred.iloc[0]
     name = (_text(first.get("EventName"))
             or (_text(actual["EventName"].iloc[0]) if not actual.empty else "") or f"Round {rnd}")
-    out = Race(season, rnd, name, score.is_pre_race(pred), rows)
+    out = Race(season, rnd, name, score.is_pre_race(pred), rows, location=location)
 
     if result is not None:
         out.verdict = _verdict(rows, result)
@@ -239,6 +276,12 @@ SUMMARY_ROWS = [
 class NextRace:
     rnd: int
     name: str
+    quali_utc: pd.Timestamp | None = None
+    location: str = ""
+
+    @property
+    def track(self) -> str:
+        return tracks.track_svg(self.location)
 
     @property
     def short_name(self) -> str:
@@ -264,7 +307,8 @@ def fetch_schedule(year: int, loader: Callable[[int], pd.DataFrame] = _fastf1_sc
         if age < SCHEDULE_MAX_AGE:
             return pd.read_csv(path)
     try:
-        events = loader(year)[["RoundNumber", "EventName"]]
+        events = loader(year)
+        events = events[[c for c in ("RoundNumber", "EventName", "Location") if c in events]]
     except Exception:
         if path.exists():
             return pd.read_csv(path)
@@ -283,7 +327,19 @@ def next_race(year: int, last_round: int, schedule: Callable[[int], pd.DataFrame
         return None
     if upcoming.empty:
         return None
-    return NextRace(int(upcoming["RoundNumber"].iloc[0]), str(upcoming["EventName"].iloc[0]))
+    first = upcoming.iloc[0]
+    rnd = int(first["RoundNumber"])
+    return NextRace(rnd, str(first["EventName"]), _quali_utc(year, rnd), _text(first.get("Location")))
+
+
+def _quali_utc(year: int, rnd: int) -> pd.Timestamp | None:
+    path = config.RAW_DIR / f"sessions_{year}.csv"
+    if not path.exists():
+        return None
+    sessions = pd.read_csv(path)
+    match = sessions.loc[sessions["RoundNumber"] == rnd, "QualiUTC"]
+    stamp = pd.to_datetime(match.iloc[0], errors="coerce") if not match.empty else pd.NaT
+    return None if pd.isna(stamp) else stamp
 
 
 def summary(races: pd.DataFrame) -> tuple[list[str], list[dict]]:
@@ -380,8 +436,12 @@ class Season:
         return sum(r.pick_hit for r in self.scored)
 
     @property
+    def path(self) -> str:
+        return f"{self.year}/"
+
+    @property
     def scorecard_path(self) -> str:
-        return f"{self.year}/scorecard/"
+        return self.path
 
     @property
     def complete(self) -> bool:
@@ -432,7 +492,7 @@ class Review:
 
     @property
     def path(self) -> str:
-        return f"{self.year}/review/"
+        return f"{self.year}/"
 
 
 def review(season_: Season) -> Review | None:
@@ -444,6 +504,15 @@ def review(season_: Season) -> Review | None:
     calls.sort(key=lambda c: c.winner.win, reverse=True)
     return Review(season_.year, len(season_.races), season_.picks_right, full, card.market,
                   calls[:3], calls[::-1][:3])
+
+
+def driver_names(year: int) -> dict[str, tuple[str, str]]:
+    """First and last name by code, from the season's qualifying results; later rounds win."""
+    names: dict[str, tuple[str, str]] = {}
+    for path in sorted((config.RAW_DIR / str(year)).glob("R*_Q_results.parquet")):
+        df = pd.read_parquet(path, columns=["Abbreviation", "FirstName", "LastName"]).dropna()
+        names.update({str(a): (str(f), str(l)) for a, f, l in df.itertuples(index=False)})
+    return names
 
 
 def display_name(driver_id: str) -> str:
@@ -463,9 +532,13 @@ class Driver:
     team: str
     color: str
     entries: list[Entry] = field(default_factory=list)
+    first_name: str = ""
+    last_name: str = ""
 
     @property
     def name(self) -> str:
+        if self.first_name and self.last_name:
+            return f"{self.first_name} {self.last_name}"
         return display_name(self.driver_id)
 
     @property
@@ -513,6 +586,8 @@ def drivers(seasons: list[Season]) -> list[Driver]:
             for row in race_.rows:
                 d = by_id.setdefault(row.driver_id, Driver(row.driver_id, row.code, row.team, row.color))
                 d.code, d.team, d.color = row.code, row.team, row.color
+                if row.last_name:
+                    d.first_name, d.last_name = row.first_name, row.last_name
                 d.entries.append(Entry(race_, row))
     return sorted(by_id.values(), key=lambda d: (d.team, d.name))
 
@@ -527,6 +602,10 @@ class Site:
         return self.seasons[0]
 
     @property
+    def offseason(self) -> bool:
+        return self.current.complete and self.current.next_race is None
+
+    @property
     def scorecard_season(self) -> Season | None:
         return next((s for s in self.seasons if s.scorecard), None)
 
@@ -536,10 +615,14 @@ def load(predictions: list[tuple[int, int, pd.DataFrame]], entries: pd.DataFrame
     seasons = []
     for year in sorted({s for s, _, _ in predictions}, reverse=True):
         season_entries = entries[entries["Season"] == year]
-        ids = driver_ids(season_entries)
-        races = [race(year, rnd, pred, season_entries[season_entries["RoundNumber"] == rnd], ids,
-                      market.load_market(year, rnd))
-                 for s, rnd, pred in sorted(predictions, key=lambda p: p[1]) if s == year]
+        ids, names = driver_ids(season_entries), driver_names(year)
+        races = []
+        for s, rnd, pred in sorted(predictions, key=lambda p: p[1]):
+            if s != year:
+                continue
+            actual = season_entries[season_entries["RoundNumber"] == rnd]
+            location = _text(actual["Location"].iloc[0]) if "Location" in actual and not actual.empty else ""
+            races.append(race(year, rnd, pred, actual, ids, market.load_market(year, rnd), names, location))
         seasons.append(Season(year, races, scorecard=scorecard(year)))
     seasons[0].next_race = next_race(seasons[0].year, seasons[0].latest.rnd, schedule)
     return Site(seasons, drivers(seasons))

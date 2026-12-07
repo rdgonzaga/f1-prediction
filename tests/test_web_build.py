@@ -111,8 +111,33 @@ def test_races_carry_no_live_label(built):
 def test_home_leads_with_the_latest_race_and_escapes_names(built):
     home = read(built, "")
     assert "Race 3 &amp; Co Grand Prix" in home and "Race 3 & Co" not in home
-    assert "Next" in home and "2026/scorecard/" in home
     assert home.index("Race 3 &amp; Co") < home.index("Race 1 &amp; Co")
+    order = [home.index(m) for m in ('class="hero"', 'class="cards"', 'class="next"', 'class="tbl"',
+                                     'class="season-line"')]
+    assert order == sorted(order)
+    assert 'class="surprise"' not in home
+    assert ">Latest<" in home and "Next Grand Prix" in home
+    assert 'href="./races/">All 3 →</a>' in home and 'href="./2026/"' in home
+    table = home[home.index('class="tbl"'):]
+    assert table[:table.index("</table>")].count("<tr") == 4
+    assert "✓ Called" in home and "Pending" in home
+    for gone in ('class="record"', "season-done", "Odds, locked after qualifying. Every race"):
+        assert gone not in home
+
+
+def test_home_keeps_at_most_five_recent_races(tmp_path, monkeypatch):
+    out = build_rounds(tmp_path, monkeypatch, range(1, 8), schedule=lambda year: pd.DataFrame(
+        {"RoundNumber": [8], "EventName": ["Next Grand Prix"]}))
+    home = read(out, "")
+    table = home[home.index('class="tbl"'):]
+    assert table[:table.index("</table>")].count("<tr") == 6 and "All 7 →" in home
+
+
+def test_offseason_home_points_at_next_year(tmp_path, monkeypatch):
+    out = build_rounds(tmp_path, monkeypatch, (1, 2))
+    home = read(out, "")
+    assert "2027 season opener" in home and "data-countdown" not in home
+    assert 'class="surprise"' in home and "P4 → P3" in home
 
 
 def test_driver_page_has_stats_and_log(built):
@@ -184,18 +209,23 @@ def test_live_record_averages_only_live_races():
     assert rec["winner"] == {"model": 50, "grid": 100}
 
 
-def test_finished_season_gets_a_review_page(tmp_path, monkeypatch):
+def build_rounds(tmp_path, monkeypatch, rounds, schedule=None):
     monkeypatch.setattr(score.config, "PREDICTIONS_DIR", tmp_path / "predictions")
-    for rnd in (1, 2):
+    rounds = list(rounds)
+    for rnd in rounds:
         path = score.config.prediction_path(2026, rnd, ".csv")
         path.parent.mkdir(parents=True)
-        pred_frame(pre_race=rnd == 2).assign(
+        pred_frame(pre_race=rnd > 1).assign(
             EventName=f"Race {rnd} Grand Prix", TeamName="Ferrari", PointsPct=50.0, DnfPct=10.0,
             DriverId=IDS).to_csv(path, index=False)
-    entries = pd.concat([actual_frame(rnd=1), actual_frame(rnd=2)], ignore_index=True).assign(DriverId=IDS * 2)
+    entries = pd.concat([actual_frame(rnd=r) for r in rounds], ignore_index=True).assign(DriverId=IDS * len(rounds))
     monkeypatch.setattr(score.build, "load_processed", lambda: (entries, None, None))
-    out = web.build_site(tmp_path / "site", schedule=lambda year: pd.DataFrame(
-        {"RoundNumber": pd.Series([], dtype=int), "EventName": pd.Series([], dtype=str)}))
+    return web.build_site(tmp_path / "site", schedule=schedule or (lambda year: pd.DataFrame(
+        {"RoundNumber": pd.Series([], dtype=int), "EventName": pd.Series([], dtype=str)})))
+
+
+def test_finished_season_gets_a_review_page(tmp_path, monkeypatch):
+    out = build_rounds(tmp_path, monkeypatch, (1, 2))
     review = read(out, "2026/review")
     assert "2026 in review" in review and "Best calls" in review and "Biggest misses" in review
     assert "live" not in review.lower()

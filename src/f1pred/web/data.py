@@ -289,6 +289,12 @@ class NextRace:
     def short_name(self) -> str:
         return self.name.removesuffix(" Grand Prix")
 
+    @property
+    def quali_text(self) -> str:
+        if self.quali_utc is None:
+            return ""
+        return f"{self.quali_utc:%a %d %b, %H:%M} UTC · {self.quali_utc + MANILA_OFFSET:%H:%M} Manila"
+
 
 SCHEDULE_MAX_AGE = pd.Timedelta(days=7)
 

@@ -312,6 +312,7 @@ def test_next_race_reads_sessions_csv(tmp_path, monkeypatch):
     nxt = data.next_race(2026, 1, lambda year: schedule)
     assert nxt.rnd == 2 and nxt.quali_utc == pd.Timestamp("2026-12-05 14:00:00")
     assert nxt.location == "Yas Marina" and nxt.track.startswith("<svg")
+    assert nxt.quali_text == "Sat 05 Dec, 14:00 UTC · 22:00 Manila"
     assert data.next_race(2026, 2, lambda year: schedule) is None
 
 

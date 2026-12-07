@@ -1,32 +1,59 @@
 {% extends "base.html" %}
-{% from "_hero.html" import podium_cards %}
-{% from "_card.html" import season_cards %}
-{% block content %}
+{% from "_hero.html" import hero, podium_cards %}
+{% from "_recent.html" import recent_table %}
 {% set race = site.current.latest %}
+{% set season = site.current %}
 {% set sc = site.scorecard_season %}
+{% block hero %}
+{% call hero(race, root, kicker="Latest", link=True) %}
+{% if season.scored %}<li><b>{{ season.picks_right }}/{{ season.scored|length }}</b>winners called in {{ season.year }}</li>{% endif %}
+{% endcall %}
+{% endblock %}
+{% block content %}
+<h2 class="section-title">Predicted podium<a href="{{ root }}{{ race.path }}">Full result →</a></h2>
+{{ podium_cards(race, root) }}
+
+{% set s = race.surprise %}
+{% if s %}
+<h2 class="section-title">Biggest surprise</h2>
+<section class="surprise" style="--team: {{ s.color }}">
+  <span class="code">{{ s.code }}</span>
+  <div>
+    <p>{% if s.finish == "1" %}{{ s.surname }} won {{ race.short_name }}.{% else %}{{ s.surname }} finished {{ ordinal(s.finish|int) }}.{% endif %}</p>
+    <div class="mv">P{{ s.pos }} → P{{ s.finish }}</div>
+  </div>
+</section>
+{% endif %}
+
+{% set nxt = season.next_race %}
+{% if nxt %}
+<h2 class="section-title">Next race</h2>
+<section class="next">
+  <div>
+    <p class="kick"><em>Round {{ nxt.rnd }}</em>Predictions land after qualifying</p>
+    <h3>{{ nxt.name }}</h3>
+    {% if nxt.quali_text %}<p>Qualifying {{ nxt.quali_text }}</p>
+    <div class="countdown" data-countdown="{{ nxt.quali_utc.strftime('%Y-%m-%dT%H:%M:%SZ') }}"></div>{% endif %}
+  </div>
+  {% if nxt.track %}<div class="art">{{ nxt.track|safe }}</div>{% endif %}
+</section>
+{% elif site.offseason %}
+<h2 class="section-title">Next race</h2>
+<section class="next">
+  <div>
+    <p class="kick"><em>{{ season.year + 1 }}</em>Predictions land after qualifying</p>
+    <h3>{{ season.year + 1 }} season opener</h3>
+  </div>
+</section>
+{% endif %}
+
+<h2 class="section-title">Recent races<a href="{{ root }}races/">All {{ season.races|length }} →</a></h2>
+{{ recent_table(season.newest_first[:5], root) }}
+
 {% if sc %}
-{% set m = sc.scorecard.market %}
-<section class="record" aria-label="Track record">
-  <a class="stat" href="{{ root }}{{ sc.scorecard_path }}"><b>{{ sc.picks_right }}/{{ sc.scored|length }}</b><span>winners picked in {{ sc.year }}</span></a>
-  {% if m %}
-  <a class="stat" href="{{ root }}{{ sc.scorecard_path }}"><b{% if m.model_better %} class="hi"{% endif %}>{{ m.model_pct|pct(0) }}%</b><span>average chance we gave the winner</span><em>Polymarket {{ m.market_pct|pct(0) }}%{% if not m.model_better %}, and better overall{% endif %}</em></a>
-  {% endif %}
-  <a class="stat" href="{{ root }}{{ sc.scorecard_path }}"><b>{{ sc.scorecard.beat }}/{{ sc.scorecard.races|length }}</b><span>races where its order beat plain grid order</span></a>
-</section>
+<div class="season-line">
+  <a href="{{ root }}{{ sc.path }}"><b>{{ sc.picks_right }}/{{ sc.scored|length }}</b>winners called in {{ sc.year }}</a>
+  <a href="{{ root }}{{ sc.path }}"><b>{{ sc.scorecard.beat }}/{{ sc.scorecard.races|length }}</b>races our order beat the grid</a>
+</div>
 {% endif %}
-{% if review %}
-<a class="season-done" href="{{ root }}{{ review.path }}">The {{ review.year }} season is over. Read the review →<span>{{ review.races }} races, best calls, biggest misses</span></a>
-{% endif %}
-
-<section class="hero">
-  <p class="eyebrow"><span>Latest · Round {{ race.rnd }} · {{ race.season }}</span></p>
-  <h1><a href="{{ root }}{{ race.path }}">{{ race.name }}</a></h1>
-  <p class="lede">Odds, locked after qualifying. Every race is predicted once qualifying is done: the likely podium, and each driver's chance to win, checked against the result and the betting market. <a href="{{ root }}how-it-works/">How it works</a></p>
-  {{ podium_cards(race, root) }}
-  <p class="more"><a href="{{ root }}{{ race.path }}">Full timing tower →</a></p>
-</section>
-
-<h2 class="section-title">{{ site.current.year }} season</h2>
-{{ season_cards(site.current, root) }}
-
 {% endblock %}

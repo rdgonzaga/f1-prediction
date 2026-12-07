@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 in review · Parc Fermé</title>
+<meta name="description" content="F1 race predictions made after qualifying: finishing order plus win, podium, points and retirement chances.">
+<meta property="og:site_name" content="Parc Fermé">
+<meta name="theme-color" content="#0a0a0d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2026 in review">
+<meta property="og:description" content="23 races, every call made from qualifying data only. How the odds held up against the grid and the betting market.">
+<meta property="og:image" content="https://f1.raigon.dev/2026/review/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Chakra+Petch:wght@400;500;600;700&display=swap">
+<link rel="icon" href="../../static/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../static/apple-touch-icon.png">
+<link rel="stylesheet" href="../../static/site.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../../" aria-label="Parc Fermé home">PARC<b>FERMÉ</b><span class="brand-tag">odds, locked after qualifying</span></a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="../../">Home</a>
+      <a href="../../races/">Races</a>
+      <a href="../../drivers/">Drivers</a>
+      <a href="../../2026/scorecard/" aria-current="page">Scorecard</a>
+      <a href="../../how-it-works/">How it works</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<header>
+  <p class="eyebrow"><span>2026 season · 23 races</span></p>
+  <h1>2026 in review</h1>
+  <p class="lede">Every race this season was called from qualifying data only: the model trains on earlier races, sees the grid, and puts a chance on every driver. Here is how those odds held up.</p>
+</header>
+
+<section class="record review-record" aria-label="Season totals">
+  <div class="stat"><b>15/23</b><span>winners picked</span><em>grid order 15/23</em></div>
+  <div class="stat"><b>67%</b><span>podium spots called</span><em>grid order 59%</em></div>
+  <div class="stat"><b>0.74</b><span>order match, 1 is perfect</span><em>grid order 0.67</em></div>
+  <div class="stat"><b>3.0</b><span>places off per driver</span><em>grid order 3.3</em></div>
+</section>
+
+<h2 class="section-title">Best calls</h2>
+<p class="legend"><span>Highest chance the model gave a driver who went on to win</span></p>
+<div class="calls">
+  <a class="call" href="../../2026/round-15/" style="--team: #27f4d2">
+    <span class="call-race">R15 Azerbaijan</span>
+    <span class="call-code">RUS</span>
+    <span class="call-line"><b class="num">78%</b> to win, and won</span>
+  </a>
+  <a class="call" href="../../2026/round-01/" style="--team: #27f4d2">
+    <span class="call-race">R01 Australian</span>
+    <span class="call-code">RUS</span>
+    <span class="call-line"><b class="num">72%</b> to win, and won</span>
+  </a>
+  <a class="call" href="../../2026/round-04/" style="--team: #27f4d2">
+    <span class="call-race">R04 Miami</span>
+    <span class="call-code">ANT</span>
+    <span class="call-line"><b class="num">65%</b> to win, and won</span>
+  </a>
+</div>
+
+<h2 class="section-title">Biggest misses</h2>
+<p class="legend"><span>Winners the model barely saw coming</span></p>
+<div class="calls">
+  <a class="call miss-call" href="../../2026/round-19/" style="--team: #8582f7">
+    <span class="call-race">R19 Mexico City</span>
+    <span class="call-code">VER</span>
+    <span class="call-line"><b class="num">1.9%</b> to win, predicted 6th</span>
+  </a>
+  <a class="call miss-call" href="../../2026/round-13/" style="--team: #27f4d2">
+    <span class="call-race">R13 Italian</span>
+    <span class="call-code">ANT</span>
+    <span class="call-line"><b class="num">4.0%</b> to win, predicted 7th</span>
+  </a>
+  <a class="call miss-call" href="../../2026/round-09/" style="--team: #ef4c63">
+    <span class="call-race">R09 British</span>
+    <span class="call-code">LEC</span>
+    <span class="call-line"><b class="num">7.1%</b> to win, predicted 2nd</span>
+  </a>
+</div>
+
+<h2 class="section-title">Against the betting market</h2>
+<section class="note">
+  <p>On average the model gave the eventual winner <strong>37%</strong>. Polymarket, an hour before the start, gave them <strong>43%</strong>. The model rated the winner higher in 11 of 23 races, and on the fair score (winner log loss, lower is better) the market comes out ahead, 1.06 to 1.31. The market knows things qualifying doesn't: car upgrades, tyre strategy, rain forecasts.</p>
+</section>
+
+<h2 class="section-title">What I learned</h2>
+<section class="note prose">
+  <p><strong>Grid order is a hard baseline.</strong> Over full past seasons the predicted order is about as good as "everyone finishes where they start". Some races it wins, some it loses.</p>
+  <p><strong>The probabilities are the point.</strong> A grid can't tell you a pole sitter is 70% to win or 30%. The chances it gave held up: podium calls in each band landed about as often as it said.</p>
+  <p><strong>Less was more.</strong> Tyre wear, power unit and most pace features made it worse. With about 100 races to learn from, the model that stuck is small: the grid, qualifying gaps and a few track effects.</p>
+</section>
+
+<p class="more"><a href="../../2026/scorecard/">Race-by-race scorecard →</a> &nbsp; <a href="../../how-it-works/">How it works →</a></p>
+</main>
+<footer class="wrap sitefoot">
+  <p>Built from FastF1 timing data. Code and method on <a href="https://github.com/rdgonzaga/f1-prediction">GitHub</a>. Not affiliated with Formula 1.</p>
+</footer>
+<script src="../../static/site.js"></script>
+</body>
+</html>

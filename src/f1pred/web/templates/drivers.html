@@ -1,16 +1,27 @@
 {% extends "base.html" %}
 {% block title %}Drivers{% endblock %}
 {% block content %}
-<h1>Drivers</h1>
-<p class="lede">Each driver's predictions against how their races went.</p>
-<div class="teams">
-{% for team, group in site.drivers|groupby("team") %}
-  <section class="team-block" style="--team: {{ group[0].color }}">
-    <h2>{{ team or "Unknown team" }}</h2>
-    <ul class="driver-list">
-      {% for d in group %}<li><a href="{{ root }}{{ d.path }}"><b>{{ d.code }}</b>{{ d.name }}</a></li>{% endfor %}
-    </ul>
-  </section>
+<header class="page-head">
+  <h1>Drivers</h1>
+</header>
+<h2 class="section-title">Standings</h2>
+<div class="tbl">
+<table>
+<thead><tr><th class="l">Driver</th><th class="l hide-sm">Team</th><th>Wins</th><th>Podiums</th><th class="hide-sm">Favourite</th><th>Right</th><th class="hide-sm">Places off</th></tr></thead>
+<tbody>
+{% for d in site.drivers %}
+<tr>
+  <td class="drv"><i class="chip" style="--team: {{ d.color }}"></i><a href="{{ root }}{{ d.path }}">{{ d.code }}</a><span class="tm">{{ d.name }}</span></td>
+  <td class="l dim hide-sm">{{ d.team }}</td>
+  <td class="num big">{{ d.wins }}</td>
+  <td class="num">{{ d.podiums }}</td>
+  <td class="num hide-sm">{{ d.favourite_races }}</td>
+  <td class="num">{% if d.favourite_scored %}{{ d.favourite_right }}/{{ d.favourite_scored }}{% else %}<span class="dim">—</span>{% endif %}</td>
+  <td class="num dim hide-sm">{% if d.places_off is none %}—{% else %}{{ "%.1f"|format(d.places_off) }}{% endif %}</td>
+</tr>
 {% endfor %}
+</tbody>
+</table>
 </div>
+<p class="note"><span>Favourite: races where we gave them the best win chance. Right: how many of those they won.</span></p>
 {% endblock %}

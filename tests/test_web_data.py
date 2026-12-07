@@ -340,3 +340,9 @@ def test_race_carries_track_for_known_location():
     assert make_race(location="yas marina").track.startswith("<svg")
     assert make_race(location="Yas Marina").location == "Yas Marina"
     assert make_race(location="nowhere").track == ""
+
+
+def test_drivers_sort_by_wins_then_name(saved):
+    site = data.load(score.load_predictions(), saved, no_schedule)
+    assert [d.driver_id for d in site.drivers] == ["alpha", "bravo", "charlie", "delta"]
+    assert site.drivers[0].wins == 2

@@ -142,8 +142,31 @@ def test_offseason_home_points_at_next_year(tmp_path, monkeypatch):
 
 def test_driver_page_has_stats_and_log(built):
     page = read(built, "drivers/alpha")
-    assert "Alpha" in page and "Races as favourite" in page
+    assert "Alpha" in page and "as favourite" in page and 'class="stat"' not in page
+    assert 'class="stats"' in page and '<svg class="chart"' in page
     assert page.count('href="../../2026/round-') >= 3
+
+
+def test_races_page_is_one_table_per_season(built):
+    page = read(built, "races")
+    assert page.count("<table") == 1 and "card" not in page
+    body = page[page.index("<tbody>"):page.index("</tbody>")]
+    assert body.index("Next") < body.index("Race 3 &amp; Co") < body.index("Race 1 &amp; Co")
+    assert body.count("<tr") == 4
+
+
+def test_drivers_page_is_a_standings_table(built):
+    page = read(built, "drivers")
+    heads = re.findall(r"<th[^>]*>([^<]*)</th>", page)
+    assert heads == ["Driver", "Team", "Wins", "Podiums", "Favourite", "Right", "Places off"]
+    assert rows_of(page) == ["alpha", "bravo", "charlie", "delta"]
+
+
+def test_how_it_works_holds_the_caveats(built):
+    page = read(built, "how-it-works")
+    assert "any better than assuming everyone finishes where they started" in page
+    assert "Penalties never appear in the timing data" in page
+    assert "the model" not in page.lower().replace("ranking model", "")
 
 
 def test_failed_build_leaves_the_old_site_alone(built, monkeypatch):

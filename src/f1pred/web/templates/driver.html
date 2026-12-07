@@ -1,40 +1,43 @@
 {% extends "base.html" %}
 {% block title %}{{ driver.name }}{% endblock %}
 {% block content %}
-<header class="driver-head" style="--team: {{ driver.color }}">
-  <p class="eyebrow"><span>{{ driver.team or "Unknown team" }}</span></p>
+<header class="driver-head">
   <h1>{{ driver.name }}</h1>
-  <p class="driver-code">{{ driver.code }}</p>
+  <p class="team-line"><i class="chip" style="--team: {{ driver.color }}"></i>{{ driver.team or "Unknown team" }} · <b>{{ driver.code }}</b></p>
+  <ul class="stats">
+    <li><b>{{ driver.wins }}</b>wins</li>
+    <li><b>{{ driver.podiums }}</b>podiums</li>
+    <li><b>{{ driver.favourite_races }}</b>races as favourite</li>
+    <li><b>{% if driver.favourite_scored %}{{ driver.favourite_right }}/{{ driver.favourite_scored }}{% else %}—{% endif %}</b>favourite and won</li>
+    <li><b>{% if driver.places_off is none %}—{% else %}{{ "%.1f"|format(driver.places_off) }}{% endif %}</b>places off, average</li>
+  </ul>
 </header>
-<section class="stats">
-  <div class="stat"><b>{{ driver.wins }}</b><span>Wins</span></div>
-  <div class="stat"><b>{{ driver.podiums }}</b><span>Podiums</span></div>
-  <div class="stat"><b>{{ driver.favourite_races }}</b><span>Races as favourite</span></div>
-  <div class="stat"><b>{% if driver.favourite_scored %}{{ driver.favourite_right }}/{{ driver.favourite_scored }}{% else %}—{% endif %}</b><span>Favourite pick right</span></div>
-  <div class="stat"><b>{% if driver.places_off is none %}—{% else %}{{ "%.1f"|format(driver.places_off) }}{% endif %}</b><span>Places off, average</span></div>
-</section>
 
 <h2 class="section-title">{{ driver.chart_entries[0].race.season }} season</h2>
-<p class="legend" style="--team: {{ driver.color }}"><span><i class="line-pred"></i>Predicted</span><span><i class="line-act"></i>Finished</span><span>Gaps: retired or result pending</span></p>
+<div class="chart-box">
+<p class="legend" style="--team: {{ driver.color }}"><span><i class="line-pred"></i>Our call</span><span><i class="line-act"></i>Finished</span><span>Gaps: retired or pending</span></p>
 {{ charts.driver_season(driver.chart_entries, driver.color)|safe }}
+</div>
 
 <h2 class="section-title">Race log</h2>
-<div class="scroller">
+<div class="tbl" style="max-width: 720px">
 <table>
-<thead><tr><th>Rd</th><th class="l">Race</th><th class="l hide-sm">Team</th><th>Grid</th><th>Pred</th><th>Win</th><th>Finish</th></tr></thead>
+<thead><tr><th>Rd</th><th class="l">Race</th><th class="l hide-sm">Team</th><th>Grid</th><th>Our call</th><th>Win %</th><th>Finish</th></tr></thead>
 <tbody>
 {% for e in driver.entries|reverse %}
+{% set fav = e.race.favourite.driver_id == driver.driver_id %}
 <tr>
-  <td class="pos">{{ e.race.rnd }}</td>
+  <td class="num dim">{{ e.race.rnd }}</td>
   <td class="l"><a href="{{ root }}{{ e.race.path }}">{{ e.race.short_name }}</a></td>
-  <td class="l team hide-sm">{{ e.row.team }}</td>
-  <td class="num">{{ e.row.grid_label }}</td>
+  <td class="l dim hide-sm">{{ e.row.team }}</td>
+  <td class="num dim">{{ e.row.grid_label }}</td>
   <td class="num">{{ e.row.pos }}</td>
-  <td class="num">{{ e.row.win|pct }}%</td>
-  <td class="num">{% if e.row.classified %}{{ e.row.finish }}{% elif e.row.finish %}<span class="out">{{ e.row.finish }}</span>{% else %}<span class="muted">pending</span>{% endif %}</td>
+  <td class="num">{{ e.row.win|pct }}</td>
+  <td class="num big">{% if e.row.classified %}{{ e.row.finish }}{% elif e.row.finish %}<span class="miss">{{ e.row.finish }}</span>{% else %}<span class="miss">—</span>{% endif %}{% if fav and not e.race.pending %} {% if e.row.finish == "1" %}<span class="hit">✓</span>{% else %}<span class="miss">✗</span>{% endif %}{% endif %}</td>
 </tr>
 {% endfor %}
 </tbody>
 </table>
 </div>
+<p class="note"><span>✓ / ✗: races where we made them favourite.</span></p>
 {% endblock %}

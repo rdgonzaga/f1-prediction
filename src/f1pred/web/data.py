@@ -603,7 +603,7 @@ def drivers(seasons: list[Season]) -> list[Driver]:
                 if row.last_name:
                     d.first_name, d.last_name = row.first_name, row.last_name
                 d.entries.append(Entry(race_, row))
-    return sorted(by_id.values(), key=lambda d: (d.team, d.name))
+    return sorted(by_id.values(), key=lambda d: (-d.wins, d.name))
 
 
 @dataclass

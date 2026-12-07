@@ -33,7 +33,7 @@ those 9 races:
 | Winners picked | 5 of 9 | 6 of 9 |
 
 Nine races is too few to say it beats the grid, and the full-season backtests above say it doesn't.
-Polymarket an hour before the start priced the winner better: 0.76 log loss against the model's
+Polymarket an hour before the start priced the winner better: 0.95 log loss against the model's
 1.55. The market knows about upgrades, strategy and weather, which qualifying doesn't.
 
 Rounds 1 to 14 were filled in afterwards, still only from earlier races, so the whole season has a

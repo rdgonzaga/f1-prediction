@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% set card = season.scorecard %}
+{% set h = season.highlights %}
+{% set n = card.races|length %}
+{% block title %}{{ season.year }} season{% endblock %}
+{% block og_description %}{{ n }} races, every call made from qualifying data only. How the odds held up against the grid and the betting market.{% endblock %}
+{% block content %}
+<header class="page-head">
+  <p class="kick">{{ n }} races scored · {{ season.year }}</p>
+  <h1>{{ season.year }} season</h1>
+  <p class="summary">Every race called from qualifying data only.</p>
+</header>
+
+{% if h %}
+{% set f = h.full %}
+<h2 class="section-title">Scoreboard</h2>
+<section class="scoreboard" aria-label="Season totals">
+  <div><b>{{ (f.winner[0] * n / 100)|round|int }}/{{ n }}</b><span>winners called</span><em>grid order {{ (f.winner[1] * n / 100)|round|int }}/{{ n }}</em></div>
+  <div><b>{{ f.podium[0]|pct(0) }}%</b><span>podium spots called</span><em>grid order {{ f.podium[1]|pct(0) }}%</em></div>
+  <div><b>{{ "%.2f"|format(f.spearman[0]) }}</b><span>order match</span><em>grid order {{ "%.2f"|format(f.spearman[1]) }}</em></div>
+  <div><b>{{ "%.1f"|format(f.mae[0]) }}</b><span>places off per driver</span><em>grid order {{ "%.1f"|format(f.mae[1]) }}</em></div>
+</section>
+
+{% if h.best %}
+<h2 class="section-title">Calls</h2>
+<div class="cards calls">
+  {% for label, c, line in (("Best call", h.best[0], "to win, and won"), ("Worst miss", h.worst[0], "to win, won anyway")) %}
+  <a class="card" href="{{ root }}{{ c.race.path }}" style="--team: {{ c.winner.color }}">
+    <span class="card-k">{{ label }} · R{{ c.race.rnd }} {{ c.race.short_name }}</span>
+    <span class="card-ln">{{ c.winner.surname }}</span>
+    <span class="card-w">{{ c.winner.win|pct(0 if c.winner.win >= 10 else 1) }}%<small>{{ line }}</small></span>
+  </a>
+  {% endfor %}
+</div>
+{% if h.best|length > 1 %}
+<ul class="call-list">
+  {% for c in h.best[1:] %}<li><a href="{{ root }}{{ c.race.path }}"><b>{{ c.winner.code }}</b> R{{ c.race.rnd }} {{ c.race.short_name }}, {{ c.winner.win|pct(0) }}% and won</a></li>{% endfor %}
+  {% for c in h.worst[1:] %}<li><a href="{{ root }}{{ c.race.path }}"><b>{{ c.winner.code }}</b> R{{ c.race.rnd }} {{ c.race.short_name }}, {{ c.winner.win|pct(1) }}% and won anyway</a></li>{% endfor %}
+</ul>
+{% endif %}
+{% endif %}
+{% endif %}
+
+<h2 class="section-title">Race by race</h2>
+<div class="chart-box">
+<p class="legend"><span><i class="dot-model"></i>Us</span><span><i class="dot-grid"></i>Grid order</span><span>Order match, 1 is perfect</span></p>
+{{ charts.dumbbell(card.races)|safe }}
+</div>
+
+<h2 class="section-title">Do the odds hold up?</h2>
+<div class="chart-box">
+<p class="legend"><span><i class="said"></i>Podium chance we gave</span><span><i class="did"></i>How often it happened</span></p>
+{{ charts.calibration(card.calibration)|safe }}
+</div>
+
+{% if card.market %}
+{% set m = card.market %}
+<h2 class="section-title">Against Polymarket</h2>
+<section class="prose">
+  <p>On average we gave the winner <strong>{{ m.model_pct|pct(0) }}%</strong>, Polymarket <strong>{{ m.market_pct|pct(0) }}%</strong>. Winner log loss, lower is better: us {{ "%.2f"|format(m.model_loss) }}, Polymarket {{ "%.2f"|format(m.market_loss) }}. {% if m.model_better %}We edge it{% else %}The market is ahead{% endif %} over {{ m.races }} races.</p>
+</section>
+{% endif %}
+
+{% if season.complete %}
+<h2 class="section-title">What I learned</h2>
+<section class="prose">
+  <p><strong>Grid order is a hard baseline.</strong> Over full past seasons our order is about as good as "everyone finishes where they start". Some races we win, some we lose.</p>
+  <p><strong>The probabilities are the point.</strong> A grid can't tell you a pole sitter is 70% to win or 30%. Our chances held up: podium calls in each band landed about as often as we said.</p>
+  <p><strong>Less was more.</strong> Tyre wear, power unit and most pace features made it worse. With about 100 races to learn from, what stuck is small: the grid, qualifying gaps and a few track effects.</p>
+</section>
+{% endif %}
+<p class="note"><span></span><a href="{{ root }}how-it-works/">How it works</a></p>
+{% endblock %}

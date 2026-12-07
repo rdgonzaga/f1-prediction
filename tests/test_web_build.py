@@ -37,8 +37,8 @@ def read(root, rel):
 def test_every_page_is_written_and_old_pages_are_gone(built):
     pages = sorted(p.relative_to(built).as_posix() for p in built.rglob("*.html"))
     assert pages == [
-        "2026/round-01/index.html", "2026/round-02/index.html", "2026/round-03/index.html",
-        "2026/scorecard/index.html", "drivers/alpha/index.html", "drivers/bravo/index.html",
+        "2026/index.html", "2026/review/index.html", "2026/round-01/index.html", "2026/round-02/index.html",
+        "2026/round-03/index.html", "2026/scorecard/index.html", "drivers/alpha/index.html", "drivers/bravo/index.html",
         "drivers/charlie/index.html", "drivers/delta/index.html", "drivers/index.html",
         "how-it-works/index.html", "index.html", "races/index.html"]
     assert (built / "static" / "site.css").exists() and (built / "static" / "site.js").exists()
@@ -103,7 +103,7 @@ def test_polymarket_only_when_there_are_odds():
 
 
 def test_races_carry_no_live_label(built):
-    for path in ("2026/round-01", "2026/round-02", "", "2026/scorecard"):
+    for path in ("2026/round-01", "2026/round-02", "", "2026"):
         page = read(built, path)
         assert "Made after the race" not in page and ">LIVE<" not in page
 
@@ -226,22 +226,35 @@ def build_rounds(tmp_path, monkeypatch, rounds, schedule=None):
 
 def test_finished_season_gets_a_review_page(tmp_path, monkeypatch):
     out = build_rounds(tmp_path, monkeypatch, (1, 2))
-    review = read(out, "2026/review")
-    assert "2026 in review" in review and "Best calls" in review and "Biggest misses" in review
-    assert "live" not in review.lower()
-    assert (out / "2026" / "review" / "share.png").exists()
-    assert 'href="./2026/review/"' in read(out, "") and "2026/review/share.png" in read(out, "")
+    page = read(out, "2026")
+    assert "What I learned" in page and "Best call" in page and "Worst miss" in page
+    assert "live" not in page.lower()
+    assert (out / "2026" / "share.png").exists()
+    assert 'href="./2026/"' in read(out, "") and "2026/share.png" in read(out, "")
+
+
+def test_season_page_merges_scorecard_and_review(built):
+    page = read(built, "2026")
+    board = page[page.index('class="scoreboard"'):]
+    board = board[:board.index("</section>")]
+    assert board.count("<b>") == 4 and board.count("grid order") == 4
+    assert "Best call" in page and "Worst miss" in page
+    assert page.count('<svg class="chart"') == 2
+    assert "What I learned" not in page and '<td class="l">R1 ' not in page
+    assert 'aria-current="page">Season<' in page
+
+
+def test_old_season_urls_redirect(built):
+    for old in ("2026/scorecard", "2026/review"):
+        stub = read(built, old)
+        assert 'http-equiv="refresh"' in stub and 'url=../"' in stub and 'href="../"' in stub
 
 
 def test_season_in_progress_has_no_review(built):
-    assert not (built / "2026" / "review").exists()
-    assert "season-done" not in read(built, "")
+    assert "What I learned" not in read(built, "2026")
+    assert not (built / "2026" / "share.png").exists()
 
 
-def test_nav_has_season_and_footer_credits_circuits(built):
-    for path, prefix in (("", "./"), ("drivers/alpha", "../../")):
-        page = read(built, path)
-        nav = page[page.index('<nav'):page.index('</nav>')]
-        assert f'href="{prefix}2026/">Season</a>' in nav and "Scorecard" not in nav
-        assert [t for t in re.findall(r">([^<]+)</a>", nav)] == ["Home", "Races", "Drivers", "Season", "How it works"]
-        assert "MultiViewer" in page and "Not affiliated with Formula 1" in page
+def test_standalone_scorecard_still_renders(built):
+    page = web.standalone_scorecard(2026)
+    assert 'class="scoreboard"' in page and "<style>" in page

@@ -28,7 +28,7 @@ def test_run_writes_a_standalone_page_and_asks_for_a_png(saved):
     assert "<style>" in page and "static/site.css" not in page and "static/site.js" not in page
     assert 'href="https://f1.raigon.dev/races/"' in page
     assert "Azerbaijan Grand Prix" in page
-    assert "VER +5" in page and "Result pending" in page
+    assert "VER +5" in page and "is our favourite at" in page
     assert "scorecard/" not in page
 
 

@@ -84,6 +84,7 @@ def test_notes_and_stamp_come_from_the_csv():
     assert race.notes == ["Starting grid: quali order with manual overrides", "Grid overrides: ALO +30",
                           "Probability spread 0.42, calibrated on 12 earlier races."]
     assert race.warnings == ["no weather", "no track status"]
+    assert race.grid_note == "Grid: quali order with manual overrides (ALO +30)"
 
 
 IDS = ["alpha", "bravo", "charlie", "delta"]

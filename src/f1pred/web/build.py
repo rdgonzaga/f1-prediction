@@ -122,10 +122,12 @@ def _render_all(site: data.Site, page: Callable[..., None], image: Callable[...,
             page(race.path, "race.html", "../../", active="races", race=race, share_race=race,
                  prev_race=races[i - 1] if i else None, next_race=races[i + 1] if i + 1 < len(races) else None)
         if season.scorecard:
-            page(season.scorecard_path, "scorecard.html", "../../", active="scorecard", season=season)
-        if (review := season.review) is not None:
-            image(review)
-            page(review.path, "review.html", "../../", active="scorecard", review=review, share_race=review)
+            review = season.review
+            if review is not None:
+                image(review)
+            page(season.path, "season.html", "../", active="season", season=season, share_race=review)
+            for old in ("scorecard", "review"):
+                page(f"{season.path}{old}/", "redirect.html", "../../", target="../")
     for driver in site.drivers:
         page(driver.path, "driver.html", "../../", active="drivers", driver=driver)
 
@@ -145,7 +147,7 @@ def standalone_race(season: int, rnd: int) -> str:
     season_entries = entries[entries["Season"] == season]
     race = data.race(season, rnd, pred, season_entries[season_entries["RoundNumber"] == rnd],
                      data.driver_ids(season_entries), market.load_market(season, rnd))
-    scorecard_path = f"{season}/scorecard/" if data.scorecard(season) else None
+    scorecard_path = f"{season}/" if data.scorecard(season) else None
     return _standalone("race.html", scorecard_path, active="races", race=race, share_race=race,
                        prev_race=None, next_race=None)
 
@@ -154,5 +156,5 @@ def standalone_scorecard(season: int) -> str:
     card = data.scorecard(season)
     if card is None:
         raise SystemExit(f"No scored predictions for {season} yet.")
-    return _standalone("scorecard.html", f"{season}/scorecard/", active="scorecard",
+    return _standalone("season.html", f"{season}/", active="season",
                        season=data.Season(season, [], scorecard=card))

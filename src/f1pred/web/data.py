@@ -257,6 +257,7 @@ def race(season: int, rnd: int, pred: pd.DataFrame, actual: pd.DataFrame,
     overrides = _text(first.get("GridOverrides")).strip()
     if overrides:
         out.notes.append(overrides)
+        out.grid_note = f"{out.grid_note or 'Grid overrides'} ({overrides.removeprefix('Grid overrides:').strip()})"
     temperature = _num(first.get("Temperature"))
     if temperature is not None:
         races = _num(first.get("CalibrationRaces"))
@@ -459,6 +460,11 @@ class Season:
     @property
     def review(self) -> Review | None:
         return review(self) if self.complete else None
+
+    @property
+    def highlights(self) -> Review | None:
+        """Season totals and best and worst calls, mid-season too."""
+        return review(self) if self.scorecard is not None else None
 
 
 @dataclass

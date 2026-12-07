@@ -37,3 +37,9 @@ def test_every_2026_location_has_an_outline():
 def test_raw_schedule_locations_find_their_outline():
     for raw in ("Montréal", "Monte Carlo", "São Paulo", "Miami Gardens"):
         assert tracks.track_svg(raw).startswith("<svg"), raw
+
+
+def test_fallback_outlines_use_f1_orientation():
+    import json
+    for key, rotation in ((153, 268.8), (12, 354.9)):
+        assert json.loads((tracks.TRACK_DIR / f"{key}.json").read_text())["rotation"] == rotation

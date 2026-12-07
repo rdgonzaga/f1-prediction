@@ -7,7 +7,8 @@ import urllib.request
 from f1pred.web.tracks import CIRCUITS, TRACK_DIR
 
 YEAR = 2026
-GEOJSON = {153: ("es-2026", "Madring"), 12: ("my-1999", "Sepang")}
+# Rotations fitted by eye-checked overlay on F1's 2026 track maps.
+GEOJSON = {153: ("es-2026", "Madring", 268.8), 12: ("my-1999", "Sepang", 354.9)}
 
 
 def fetch(key: int, year: int = YEAR) -> dict:
@@ -19,14 +20,14 @@ def fetch(key: int, year: int = YEAR) -> dict:
 
 
 def fetch_geojson(key: int) -> dict:
-    """bacinger/f1-circuits (MIT), north-up, for circuits MultiViewer lacks."""
-    slug, name = GEOJSON[key]
+    """bacinger/f1-circuits (MIT) for circuits MultiViewer lacks."""
+    slug, name, rotation = GEOJSON[key]
     url = f"https://raw.githubusercontent.com/bacinger/f1-circuits/master/circuits/{slug}.geojson"
     with urllib.request.urlopen(url, timeout=60) as resp:
         coords = json.load(resp)["features"][0]["geometry"]["coordinates"]
     lat0 = math.radians(sum(c[1] for c in coords) / len(coords))
     return {"x": [c[0] * math.cos(lat0) for c in coords], "y": [c[1] for c in coords],
-            "rotation": 0, "name": name}
+            "rotation": rotation, "name": name}
 
 
 def main(keys: list[int]) -> None:

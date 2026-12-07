@@ -9,10 +9,13 @@
 <section class="record" aria-label="Track record">
   <a class="stat" href="{{ root }}{{ sc.scorecard_path }}"><b>{{ sc.picks_right }}/{{ sc.scored|length }}</b><span>winners picked in {{ sc.year }}</span></a>
   {% if m %}
-  <a class="stat" href="{{ root }}{{ sc.scorecard_path }}"><b{% if m.model_better %} class="hi"{% endif %}>{{ m.model_pct|pct(0) }}%</b><span>average chance given to the winner, Polymarket {{ m.market_pct|pct(0) }}%</span></a>
+  <a class="stat" href="{{ root }}{{ sc.scorecard_path }}"><b{% if m.model_better %} class="hi"{% endif %}>{{ m.model_pct|pct(0) }}%</b><span>average chance we gave the winner. Polymarket gave {{ m.market_pct|pct(0) }}%{% if not m.model_better %}, and called winners better overall{% endif %}</span></a>
   {% endif %}
   <a class="stat" href="{{ root }}{{ sc.scorecard_path }}"><b>{{ sc.scorecard.beat }}/{{ sc.scorecard.races|length }}</b><span>races where its order beat plain grid order</span></a>
 </section>
+{% endif %}
+{% if review %}
+<a class="season-done" href="{{ root }}{{ review.path }}">The {{ review.year }} season is over. Read the review →<span>{{ review.races }} races, best calls, biggest misses</span></a>
 {% endif %}
 
 <section class="hero">

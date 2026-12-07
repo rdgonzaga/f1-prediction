@@ -32,3 +32,8 @@ def test_missing_circuit_gives_no_svg():
 def test_every_2026_location_has_an_outline():
     for loc in LOCATIONS_2026:
         assert tracks.track_svg(loc).startswith("<svg"), loc
+
+
+def test_raw_schedule_locations_find_their_outline():
+    for raw in ("Montréal", "Monte Carlo", "São Paulo", "Miami Gardens"):
+        assert tracks.track_svg(raw).startswith("<svg"), raw

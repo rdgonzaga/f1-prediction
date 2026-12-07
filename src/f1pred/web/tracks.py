@@ -6,6 +6,8 @@ import math
 from html import escape
 from pathlib import Path
 
+from f1pred.build import normalize_location
+
 TRACK_DIR = Path(__file__).parent / "static" / "tracks"
 
 CIRCUITS = {
@@ -29,7 +31,7 @@ def outline_svg(x: list[float], y: list[float], rotation: float, label: str) -> 
 
 
 def track_svg(location: str) -> str:
-    key = CIRCUITS.get(location.lower())
+    key = CIRCUITS.get(normalize_location(location))
     path = TRACK_DIR / f"{key}.json"
     if key is None or not path.exists():
         return ""

@@ -127,7 +127,8 @@ def _render_all(site: data.Site, page: Callable[..., None], image: Callable[...,
                 image(review)
             page(season.path, "season.html", "../", active="season", season=season, share_race=review)
             for old in ("scorecard", "review"):
-                page(f"{season.path}{old}/", "redirect.html", "../../", target="../")
+                page(f"{season.path}{old}/", "redirect.html", "../../", target="../", season=season,
+                     share_race=review)
     for driver in site.drivers:
         page(driver.path, "driver.html", "../../", active="drivers", driver=driver)
 

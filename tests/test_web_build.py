@@ -281,3 +281,11 @@ def test_season_in_progress_has_no_review(built):
 def test_standalone_scorecard_still_renders(built):
     page = web.standalone_scorecard(2026)
     assert 'class="scoreboard"' in page and "<style>" in page
+
+
+def test_old_review_link_keeps_its_share_preview(tmp_path, monkeypatch):
+    out = build_rounds(tmp_path, monkeypatch, (1, 2))
+    stub = read(out, "2026/review")
+    assert f'og:image" content="{web.SITE_URL}2026/share.png"' in stub
+    assert 'og:title" content="2026 season' in stub and f'rel="canonical" href="{web.SITE_URL}2026/"' in stub
+    assert "og:image" not in read(out, "2026/scorecard") or "share.png" in read(out, "2026/scorecard")

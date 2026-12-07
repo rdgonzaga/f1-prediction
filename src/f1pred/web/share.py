@@ -78,6 +78,40 @@ def render(race: data.Race) -> Image.Image:
     return img
 
 
+def render_review(review: data.Review) -> Image.Image:
+    img = Image.new("RGB", SIZE, BG)
+    draw = ImageDraw.Draw(img)
+    draw.rectangle([0, 0, SIZE[0], 10], fill=ACCENT)
+    wordmark(draw, (PAD, 40), 38)
+    draw.text((SIZE[0] - PAD, 52), f"{review.races} RACES", font=_font("Medium", 26), fill=INK_3, anchor="ra")
+    draw.text((PAD, 104), f"{review.year} IN REVIEW", font=_font("Bold", 92), fill=INK)
+
+    f = review.full
+    stats = [(f"{review.picks}/{review.races}", "winners picked", None),
+             (f"{f.podium[0]:.0f}%", "podium spots called", f"grid order {f.podium[1]:.0f}%"),
+             (f"{f.spearman[0]:.2f}", "order match", f"grid order {f.spearman[1]:.2f}")]
+    gap, top, bottom = 24, 260, 500
+    width = (SIZE[0] - 2 * PAD - 2 * gap) // 3
+    for i, (big, label, sub) in enumerate(stats):
+        x = PAD + i * (width + gap)
+        draw.rectangle([x, top, x + width, bottom], fill=PANEL)
+        draw.rectangle([x, top, x + width, top + 8], fill=ACCENT)
+        draw.text((x + 24, top + 40), big, font=_font("Bold", 84), fill=INK)
+        draw.text((x + 24, top + 150), label, font=_font("Bold", 30), fill=INK_2)
+        if sub:
+            draw.text((x + 24, top + 190), sub, font=_font("Medium", 24), fill=INK_3)
+
+    foot = "Every call made from qualifying data only"
+    draw.text((PAD, 532), foot, font=_fit(draw, foot, "Bold", 34, SIZE[0] - 2 * PAD), fill=INK)
+    return img
+
+
+def save_review(review: data.Review, path: Path, previous: Path | None = None) -> Path:
+    f = review.full
+    key = hashlib.sha1(repr((review.year, review.races, review.picks, f.podium, f.spearman)).encode()).hexdigest()
+    return save_png(lambda: render_review(review), key, path, previous)
+
+
 def _inputs(race: data.Race) -> str:
     podium = [(r.pos, r.code, r.color, r.win, r.finish, r.finish_text) for r in race.podium]
     verdict = race.verdict.lines[0] if race.verdict is not None else None

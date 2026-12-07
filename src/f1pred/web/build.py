@@ -60,8 +60,9 @@ def build_site(out_dir: Path | None = None,
     def page(rel: str, template: str, root: str, **context) -> None:
         _write(staging, rel, render_page(env, template, root, site=site, **context))
 
-    def image(race: data.Race) -> None:
-        share.save(race, staging / race.path / "share.png", out_dir / race.path / "share.png")
+    def image(item: data.Race | data.Review) -> None:
+        save = share.save_review if isinstance(item, data.Review) else share.save
+        save(item, staging / item.path / "share.png", out_dir / item.path / "share.png")
 
     try:
         _render_all(site, page, image)
@@ -108,8 +109,9 @@ def live_record(card: data.Scorecard) -> dict | None:
     }
 
 
-def _render_all(site: data.Site, page: Callable[..., None], image: Callable[[data.Race], None]) -> None:
-    page("", "home.html", "./", active="home", share_race=site.current.latest)
+def _render_all(site: data.Site, page: Callable[..., None], image: Callable[..., None]) -> None:
+    review = site.current.review
+    page("", "home.html", "./", active="home", review=review, share_race=review or site.current.latest)
     page("races", "races.html", "../", active="races")
     page("drivers", "drivers.html", "../", active="drivers")
     page("how-it-works", "how.html", "../", active="how")
@@ -121,6 +123,9 @@ def _render_all(site: data.Site, page: Callable[..., None], image: Callable[[dat
                  prev_race=races[i - 1] if i else None, next_race=races[i + 1] if i + 1 < len(races) else None)
         if season.scorecard:
             page(season.scorecard_path, "scorecard.html", "../../", active="scorecard", season=season)
+        if (review := season.review) is not None:
+            image(review)
+            page(review.path, "review.html", "../../", active="scorecard", review=review, share_race=review)
     for driver in site.drivers:
         page(driver.path, "driver.html", "../../", active="drivers", driver=driver)
 

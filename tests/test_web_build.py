@@ -144,3 +144,27 @@ def test_live_record_averages_only_live_races():
     assert rec["races"] == 2 and rec["since"] == "Baku"
     assert rec["podium"] == {"model": 75, "grid": 50} and rec["spearman"] == {"model": 0.7, "grid": 0.6}
     assert rec["winner"] == {"model": 50, "grid": 100}
+
+
+def test_finished_season_gets_a_review_page(tmp_path, monkeypatch):
+    monkeypatch.setattr(score.config, "PREDICTIONS_DIR", tmp_path / "predictions")
+    for rnd in (1, 2):
+        path = score.config.prediction_path(2026, rnd, ".csv")
+        path.parent.mkdir(parents=True)
+        pred_frame(pre_race=rnd == 2).assign(
+            EventName=f"Race {rnd} Grand Prix", TeamName="Ferrari", PointsPct=50.0, DnfPct=10.0,
+            DriverId=IDS).to_csv(path, index=False)
+    entries = pd.concat([actual_frame(rnd=1), actual_frame(rnd=2)], ignore_index=True).assign(DriverId=IDS * 2)
+    monkeypatch.setattr(score.build, "load_processed", lambda: (entries, None, None))
+    out = web.build_site(tmp_path / "site", schedule=lambda year: pd.DataFrame(
+        {"RoundNumber": pd.Series([], dtype=int), "EventName": pd.Series([], dtype=str)}))
+    review = read(out, "2026/review")
+    assert "2026 in review" in review and "Best calls" in review and "Biggest misses" in review
+    assert "live" not in review.lower()
+    assert (out / "2026" / "review" / "share.png").exists()
+    assert 'href="./2026/review/"' in read(out, "") and "2026/review/share.png" in read(out, "")
+
+
+def test_season_in_progress_has_no_review(built):
+    assert not (built / "2026" / "review").exists()
+    assert "season-done" not in read(built, "")

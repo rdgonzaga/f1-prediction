@@ -129,6 +129,11 @@ class Race:
         return self.verdict is None
 
     @property
+    def result_rows(self) -> list[Row]:
+        """Finishing order, unclassified drivers last in predicted order."""
+        return sorted(self.rows, key=lambda r: (0, int(r.finish)) if r.classified else (1, r.pos))
+
+    @property
     def favourite(self) -> Row:
         return max(self.rows, key=lambda r: r.win)
 
@@ -377,6 +382,68 @@ class Season:
     @property
     def scorecard_path(self) -> str:
         return f"{self.year}/scorecard/"
+
+    @property
+    def complete(self) -> bool:
+        return self.next_race is None and self.scorecard is not None and bool(self.races) \
+            and not any(r.pending for r in self.races)
+
+    @property
+    def review(self) -> Review | None:
+        return review(self) if self.complete else None
+
+
+@dataclass
+class Record:
+    races: int
+    since: str
+    spearman: tuple[float, float]
+    podium: tuple[float, float]
+    winner: tuple[float, float]
+    mae: tuple[float, float]
+
+
+def record(races: pd.DataFrame) -> Record | None:
+    """Model against the starting grid, averaged over the given races."""
+    if races.empty:
+        return None
+    races = races.sort_values("RoundNumber")
+    def pair(metric: str, scale: float = 1) -> tuple[float, float]:
+        return float(races[metric].mean()) * scale, float(races[f"Grid{metric}"].mean()) * scale
+    return Record(len(races), str(races.iloc[0]["EventName"]).removesuffix(" Grand Prix"),
+                  pair("Spearman"), pair("PodiumHitRate", 100), pair("WinnerHit", 100), pair("MAE"))
+
+
+@dataclass
+class Call:
+    race: Race
+    winner: Row
+
+
+@dataclass
+class Review:
+    year: int
+    races: int
+    picks: int
+    full: Record
+    market: MarketSummary | None
+    best: list[Call]
+    worst: list[Call]
+
+    @property
+    def path(self) -> str:
+        return f"{self.year}/review/"
+
+
+def review(season_: Season) -> Review | None:
+    card = season_.scorecard
+    full = record(card.races)
+    if full is None:
+        return None
+    calls = [Call(r, w) for r in season_.races for w in r.rows if w.finish == "1"]
+    calls.sort(key=lambda c: c.winner.win, reverse=True)
+    return Review(season_.year, len(season_.races), season_.picks_right, full, card.market,
+                  calls[:3], calls[::-1][:3])
 
 
 def display_name(driver_id: str) -> str:

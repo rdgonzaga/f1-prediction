@@ -178,6 +178,6 @@ svg .act { fill: none; stroke-width: 3; stroke-linejoin: round; }
   .next .hero-art, .next > .art { display: none; }
   .scoreboard { grid-template-columns: 1fr 1fr; }
   td, th { padding-left: 8px; padding-right: 8px; }
-  .hide-sm { display: none; }
+  .hide-sm, td.drv .pct { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

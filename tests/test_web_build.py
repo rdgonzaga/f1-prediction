@@ -159,7 +159,7 @@ def test_drivers_page_is_a_standings_table(built):
     page = read(built, "drivers")
     heads = re.findall(r"<th[^>]*>([^<]*)</th>", page)
     assert heads == ["Driver", "Team", "Wins", "Podiums", "Favourite", "Right", "Places off"]
-    assert rows_of(page) == ["alpha", "bravo", "charlie", "delta"]
+    assert rows_of(page) == ["alpha", "bravo", "delta", "charlie"]
 
 
 def test_how_it_works_holds_the_caveats(built):

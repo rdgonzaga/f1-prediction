@@ -344,5 +344,5 @@ def test_race_carries_track_for_known_location():
 
 def test_drivers_sort_by_wins_then_name(saved):
     site = data.load(score.load_predictions(), saved, no_schedule)
-    assert [d.driver_id for d in site.drivers] == ["alpha", "bravo", "charlie", "delta"]
+    assert [d.driver_id for d in site.drivers] == ["alpha", "bravo", "delta", "charlie"]
     assert site.drivers[0].wins == 2

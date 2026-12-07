@@ -7,7 +7,7 @@
 {% set description = "F1 race predictions made after qualifying: finishing order plus win, podium, points and retirement chances." %}
 <meta name="description" content="{{ description }}">
 <meta property="og:site_name" content="Parc Fermé">
-<meta name="theme-color" content="#0a0a0d">
+<meta name="theme-color" content="#0b0b0e">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{{ self.title() }}">
 <meta property="og:description" content="{% block og_description %}{{ description }}{% endblock %}">
@@ -32,23 +32,24 @@
 <body>
 <header class="topbar">
   <div class="wrap topbar-inner">
-    <a class="brand" href="{{ root }}" aria-label="Parc Fermé home">PARC<b>FERMÉ</b><span class="brand-tag">odds, locked after qualifying</span></a>
+    <a class="brand" href="{{ root }}" aria-label="Parc Fermé home">PARC <b>FERMÉ</b></a>
     <nav class="mainnav" aria-label="Main">
       <a href="{{ root }}"{% if active == "home" %} aria-current="page"{% endif %}>Home</a>
       <a href="{{ root }}races/"{% if active == "races" %} aria-current="page"{% endif %}>Races</a>
       <a href="{{ root }}drivers/"{% if active == "drivers" %} aria-current="page"{% endif %}>Drivers</a>
       {% if scorecard_path %}
-      <a href="{{ root }}{{ scorecard_path }}"{% if active == "scorecard" %} aria-current="page"{% endif %}>Scorecard</a>
+      <a href="{{ root }}{{ scorecard_path }}"{% if active == "season" %} aria-current="page"{% endif %}>Season</a>
       {% endif %}
       <a href="{{ root }}how-it-works/"{% if active == "how" %} aria-current="page"{% endif %}>How it works</a>
     </nav>
   </div>
 </header>
+{% block hero %}{% endblock %}
 <main class="wrap">
 {% block content %}{% endblock %}
 </main>
 <footer class="wrap sitefoot">
-  <p>Built from FastF1 timing data. Code and method on <a href="https://github.com/rdgonzaga/f1-prediction">GitHub</a>. Not affiliated with Formula 1.</p>
+  <p>Code on <a href="https://github.com/rdgonzaga/f1-prediction">GitHub</a>. Circuit maps from MultiViewer and f1-circuits. Not affiliated with Formula 1.</p>
 </footer>
 {% if inline_js %}
 <script>{{ inline_js|safe }}</script>

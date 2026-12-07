@@ -53,7 +53,7 @@ def build_site(out_dir: Path | None = None,
 
     staging = out_dir.with_name(out_dir.name + ".new")
     shutil.rmtree(staging, ignore_errors=True)
-    shutil.copytree(STATIC_DIR, staging / "static")
+    shutil.copytree(STATIC_DIR, staging / "static", ignore=shutil.ignore_patterns("tracks"))
     for size, name in ((32, "favicon-32.png"), (180, "apple-touch-icon.png")):
         share.save_icon(size, staging / "static" / name, out_dir / "static" / name)
 

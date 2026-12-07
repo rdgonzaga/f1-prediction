@@ -109,11 +109,10 @@ def test_each_race_gets_a_share_image_and_preview_tags(built):
     assert "og:image" not in read(built, "drivers/alpha")
 
 
-def test_pages_carry_the_brand_and_home_leads_with_the_record(built):
+def test_pages_carry_the_brand(built):
     home = read(built, "")
     assert "· Parc Fermé</title>" in home and 'og:site_name" content="Parc Fermé"' in home
     assert "F1 Pred" not in home and "Titillium" not in home
-    assert home.index('class="record"') < home.index('class="hero"')
     from PIL import Image
     with Image.open(built / "static" / "apple-touch-icon.png") as img:
         assert img.size == (180, 180)
@@ -168,3 +167,12 @@ def test_finished_season_gets_a_review_page(tmp_path, monkeypatch):
 def test_season_in_progress_has_no_review(built):
     assert not (built / "2026" / "review").exists()
     assert "season-done" not in read(built, "")
+
+
+def test_nav_has_season_and_footer_credits_circuits(built):
+    for path, prefix in (("", "./"), ("drivers/alpha", "../../")):
+        page = read(built, path)
+        nav = page[page.index('<nav'):page.index('</nav>')]
+        assert f'href="{prefix}2026/">Season</a>' in nav and "Scorecard" not in nav
+        assert [t for t in re.findall(r">([^<]+)</a>", nav)] == ["Home", "Races", "Drivers", "Season", "How it works"]
+        assert "MultiViewer" in page and "Not affiliated with Formula 1" in page

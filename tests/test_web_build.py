@@ -19,7 +19,7 @@ def built(tmp_path, monkeypatch):
         path.parent.mkdir(parents=True)
         pred_frame(pre_race=pre_race).assign(
             EventName=f"Race {rnd} & Co Grand Prix", TeamName="Ferrari", PointsPct=50.0, DnfPct=10.0,
-            DriverId=IDS).to_csv(path, index=False)
+            DriverId=IDS, GridSource="official" if rnd == 2 else "").to_csv(path, index=False)
     entries = pd.concat([actual_frame(rnd=1), actual_frame(rnd=2), actual_frame(rnd=3).assign(Classified="")],
                         ignore_index=True).assign(DriverId=IDS * 3)
     monkeypatch.setattr(score.build, "load_processed", lambda: (entries, None, None))
@@ -55,12 +55,51 @@ def test_every_internal_link_resolves(built):
             assert target.resolve().exists(), f"{page.relative_to(built)} -> {ref}"
 
 
-def test_pending_race_has_no_result_tab(built):
-    pending = read(built, "2026/round-03")
-    assert 'id="tab-result"' not in pending and "Result pending" in pending
+def rows_of(page):
+    body = page[page.index("<tbody>"):page.index("</tbody>")]
+    return re.findall(r'drivers/(\w+)/', body)
+
+
+def test_scored_race_has_one_merged_table(built):
     scored = read(built, "2026/round-02")
-    assert 'id="tab-result"' in scored and ">DNF<" in scored
-    assert "A won as favourite at 50%" in scored
+    assert 'role="tab"' not in scored and scored.count("<table") == 1
+    for head in (">Our call<", ">+/−<", ">Win %<", ">DNF %<", ">Pos<"):
+        assert head in scored, head
+    assert rows_of(scored) == ["alpha", "bravo", "delta", "charlie"]
+    assert scored.count('class="card"') == 3
+    for gone in ("Probability spread", "Data check", "not</strong> been shown", "market-line"):
+        assert gone not in scored
+    assert "Grid: official (formula1.com)" in scored and "how-it-works/" in scored
+    assert "Alpha won as our favourite." in scored
+
+
+def test_pending_race_sorts_by_our_call(built):
+    pending = read(built, "2026/round-03")
+    assert ">Pos<" not in pending and ">+/−<" not in pending
+    assert rows_of(pending) == ["alpha", "bravo", "charlie", "delta"]
+    assert "is our favourite at 50%" in pending and "Finished" not in pending
+
+
+def test_race_without_outline_has_no_track(built):
+    page = read(built, "2026/round-02")
+    assert 'class="track"' not in page and "hero-art" not in page
+
+
+def render_race(race):
+    env = web.environment()
+    return web.render_page(env, "race.html", "../../", race=race, share_race=race,
+                           prev_race=None, next_race=None, active="races", site=None)
+
+
+def test_polymarket_only_when_there_are_odds():
+    from f1pred.web import data
+    plain = data.race(2026, 1, pred_frame(pre_race=True), actual_frame(), location="yas marina")
+    assert "Polymarket" not in render_race(plain)
+    assert 'class="track"' in render_race(plain)
+    odds = pd.DataFrame({"Abbreviation": ["A"], "MarketWinPct": [62.4]})
+    page = render_race(data.race(2026, 1, pred_frame(pre_race=True), actual_frame(), odds=odds))
+    hero = page[page.index('class="hero"'):page.index("</section>")]
+    assert "Polymarket" in hero and "62%" in hero
 
 
 def test_races_carry_no_live_label(built):
@@ -104,7 +143,7 @@ def test_each_race_gets_a_share_image_and_preview_tags(built):
             assert img.size == (1200, 630)
     page = read(built, "2026/round-02")
     assert f'content="{web.SITE_URL}2026/round-02/share.png"' in page
-    assert 'content="Predicted podium: A 50%, B 30%, C 15%. A won as favourite at 50%."' in page
+    assert 'content="Predicted podium: A 50%, B 30%, C 15%. Alpha won as our favourite."' in page
     assert f'og:image" content="{web.SITE_URL}2026/round-03/share.png"' in read(built, "")
     assert "og:image" not in read(built, "drivers/alpha")
 

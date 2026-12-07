@@ -123,6 +123,7 @@ class Race:
     notes: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
     location: str = ""
+    grid_note: str = ""
 
     @property
     def track(self) -> str:
@@ -252,6 +253,7 @@ def race(season: int, rnd: int, pred: pd.DataFrame, actual: pd.DataFrame,
     source = _text(first.get("GridSource")).strip()
     if source in grid.LABELS:
         out.notes.append(grid.LABELS[source])
+        out.grid_note = grid.LABELS[source].replace("Starting grid:", "Grid:")
     overrides = _text(first.get("GridOverrides")).strip()
     if overrides:
         out.notes.append(overrides)

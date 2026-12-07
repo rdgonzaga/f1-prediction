@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_hero.html" import podium, verdict %}
+{% from "_hero.html" import podium_cards %}
 {% from "_card.html" import season_cards %}
 {% block content %}
 {% set race = site.current.latest %}
@@ -22,8 +22,7 @@
   <p class="eyebrow"><span>Latest · Round {{ race.rnd }} · {{ race.season }}</span></p>
   <h1><a href="{{ root }}{{ race.path }}">{{ race.name }}</a></h1>
   <p class="lede">Odds, locked after qualifying. Every race is predicted once qualifying is done: the likely podium, and each driver's chance to win, checked against the result and the betting market. <a href="{{ root }}how-it-works/">How it works</a></p>
-  {{ podium(race) }}
-  {{ verdict(race) }}
+  {{ podium_cards(race, root) }}
   <p class="more"><a href="{{ root }}{{ race.path }}">Full timing tower →</a></p>
 </section>
 

@@ -10,19 +10,6 @@ def make_race(classified=("1", "2", "R", "3"), **pred_cols):
                      actual_frame().assign(Classified=list(classified)))
 
 
-def test_chance_bars_draw_two_bars_per_driver():
-    svg = charts.chance_bars(make_race().rows)
-    assert svg.startswith('<svg class="chart"') and svg.endswith("</svg>")
-    assert svg.count("<rect") == 8
-    assert ">A</text>" in svg
-    assert charts.chance_bars([]) == ""
-
-
-def test_names_are_escaped():
-    svg = charts.chance_bars(make_race(Abbreviation=["<X>", "B", "C", "D"]).rows)
-    assert "&lt;X&gt;" in svg and "<X>" not in svg
-
-
 def test_driver_season_leaves_gaps_for_retirements():
     finishes = [("1", "2", "R", "3"), ("2", "1", "R", "3"), ("R", "1", "2", "3"), ("3", "1", "2", "R")]
     entries = [data.Entry(r, r.rows[0]) for r in (make_race(c) for c in finishes)]

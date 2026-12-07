@@ -2,11 +2,10 @@
 from __future__ import annotations
 
 import html
-import math
 
 import pandas as pd
 
-from f1pred.web.data import Entry, Row
+from f1pred.web.data import Entry
 
 
 def _open(label: str, width: int, height: float) -> str:
@@ -15,35 +14,6 @@ def _open(label: str, width: int, height: float) -> str:
 
 def _vline(x: float, y1: float, y2: float) -> str:
     return f'<line class="gridline" x1="{x:.1f}" y1="{y1}" x2="{x:.1f}" y2="{y2}" />'
-
-
-def chance_bars(rows: list[Row]) -> str:
-    if not rows:
-        return ""
-    ceiling = max(max(r.podium for r in rows), max(r.win for r in rows))
-    scale = max(20, math.ceil(ceiling / 20) * 20)
-    width, row_h, pad_l, pad_r, head = 640, 28, 64, 48, 24
-    plot = width - pad_l - pad_r
-    height = head + row_h * len(rows)
-    parts = [_open(f"Win and podium chance for the leading {len(rows)} drivers", width, height)]
-    for step in range(5):
-        x = pad_l + plot * step / 4
-        parts.append(_vline(x, head - 6, height - 4))
-        parts.append(f'<text class="axis" x="{x:.1f}" y="{head - 12}" text-anchor="middle">{scale * step // 4}</text>')
-    for i, r in enumerate(rows):
-        y = head + i * row_h
-        podium, win = plot * min(r.podium, scale) / scale, plot * min(r.win, scale) / scale
-        parts.append(f'<text class="axis" x="14" y="{y + 17}" text-anchor="end">{r.pos}</text>')
-        parts.append(f'<text class="code" x="22" y="{y + 18}">{html.escape(r.code)}</text>')
-        parts.append(f'<rect x="{pad_l}" y="{y + 4}" width="{podium:.1f}" height="16" fill="{r.color}" '
-                     f'fill-opacity=".3" />')
-        parts.append(f'<rect x="{pad_l}" y="{y + 4}" width="{win:.1f}" height="16" fill="{r.color}" />')
-        parts.append(f'<text class="axis" x="{pad_l + podium + 6:.1f}" y="{y + 17}">{r.podium:.0f}</text>')
-        if win >= 30:
-            parts.append(f'<text class="val" x="{pad_l + win - 6:.1f}" y="{y + 17}" text-anchor="end" '
-                         f'fill="{r.on_color}">{r.win:.0f}</text>')
-    parts.append("</svg>")
-    return "".join(parts)
 
 
 def dumbbell(races: pd.DataFrame) -> str:

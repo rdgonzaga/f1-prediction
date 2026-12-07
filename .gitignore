@@ -17,6 +17,7 @@ data/processed/*
 *.csv
 *.parquet
 *.json
+!src/f1pred/web/static/tracks/*.json
 !reference/*.csv
 
 # ignore hidden autosave folders 

@@ -185,7 +185,7 @@ svg .act { fill: none; stroke-width: 3; stroke-linejoin: round; }
 .sitefoot a { color: var(--ink-2); }
 
 .review-record { margin-top: 28px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
-.review-record em { display: block; margin-top: 2px; color: var(--ink-2); font-style: normal; font-size: 13px; font-family: var(--mono); }
+.stat em { display: block; margin-top: 2px; color: var(--ink-2); font-style: normal; font-size: 13px; font-family: var(--mono); }
 .section-title + .note { margin-top: 0; }
 .calls { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
 .call { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px 16px; background: var(--panel); border-top: 4px solid var(--team); text-decoration: none; }

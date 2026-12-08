@@ -169,6 +169,14 @@ svg .act { fill: none; stroke-width: 3; stroke-linejoin: round; }
 .sitefoot { padding-top: 18px; padding-bottom: 40px; border-top: 1px solid var(--line); color: var(--ink-3); font-size: 13px; }
 .sitefoot a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
 
+@media (min-width: 1000px) {
+  .tbl table { table-layout: fixed; }
+  th.n { width: 64px; }
+  th.key { width: 26%; }
+  th.wide { width: 16%; }
+  th.go { width: 40px; }
+}
+
 @media (max-width: 640px) {
   .topbar-inner { flex-wrap: wrap; gap: 0; }
   .brand { padding: 12px 0 0; }

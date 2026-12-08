@@ -24,9 +24,9 @@
 </div>
 
 <h2 class="section-title">Race log</h2>
-<div class="tbl" style="max-width: 720px">
+<div class="tbl">
 <table class="linked">
-<thead><tr><th>Rd</th><th class="l">Race</th><th class="l hide-sm">Team</th><th class="hide-sm">Grid</th><th class="hide-sm">Our call</th><th>Win %</th><th>Finish</th><th class="l"><span class="hide-sm">As favourite</span><span class="only-sm">Fav</span></th><th class="go"></th></tr></thead>
+<thead><tr><th class="n">Rd</th><th class="l key">Race</th><th class="l hide-sm wide">Team</th><th class="hide-sm">Grid</th><th class="hide-sm">Our call</th><th>Win %</th><th>Finish</th><th class="l"><span class="hide-sm">Favourite</span><span class="only-sm">Fav</span></th><th class="go"></th></tr></thead>
 <tbody>
 {% for e in driver.entries|reverse %}
 {% set fav = e.race.favourite.driver_id == driver.driver_id %}

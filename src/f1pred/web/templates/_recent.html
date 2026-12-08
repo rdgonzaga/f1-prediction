@@ -13,7 +13,7 @@
   <td class="l"><a href="{{ root }}{{ race.path }}">{{ race.short_name }}</a></td>
   <td class="drv"><i class="chip" style="--team: {{ fav.color }}"></i>{{ fav.code }}<span class="pct">{{ fav.win|pct(0) }}%</span></td>
   <td class="drv">{% if race.winner %}<i class="chip" style="--team: {{ race.winner_color }}"></i>{{ race.winner }}{% else %}<span class="dim">—</span>{% endif %}</td>
-  <td class="l">{% if race.pending %}<span class="miss">Pending</span>{% elif race.pick_hit %}<span class="hit">✓ Called</span>{% else %}<span class="miss">✗ Missed</span>{% endif %}</td>
+  <td class="l">{% if race.pending %}<span class="miss">Pending</span>{% elif race.pick_hit %}<span class="hit">Called</span>{% else %}<span class="miss">Missed</span>{% endif %}</td>
 </tr>
 {% endfor %}
 </tbody>

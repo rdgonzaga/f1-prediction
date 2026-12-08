@@ -120,7 +120,10 @@ def test_home_leads_with_the_latest_race_and_escapes_names(built):
     assert 'href="./races/">All 3 →</a>' in home and 'href="./2026/"' in home
     table = home[home.index('class="tbl"'):]
     assert table[:table.index("</table>")].count("<tr") == 4
-    assert "✓ Called" in home and "Pending" in home
+    assert ">Called<" in home and "Pending" in home
+    for path in ("", "races", "drivers/alpha"):
+        page = read(built, path)
+        assert "✓" not in page and "✗" not in page, path
     for gone in ('class="record"', "season-done", "Odds, locked after qualifying. Every race"):
         assert gone not in home
 

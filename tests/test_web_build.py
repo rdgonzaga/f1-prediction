@@ -140,7 +140,7 @@ def test_offseason_home_points_at_next_year(tmp_path, monkeypatch):
     out = build_rounds(tmp_path, monkeypatch, (1, 2))
     home = read(out, "")
     assert "2027 season opener" in home and "data-countdown" not in home
-    assert 'class="surprise"' in home and "P4 → P3" in home
+    assert 'class="surprise"' in home and "Predicted P4 → P3" in home
 
 
 def test_driver_page_has_stats_and_log(built):

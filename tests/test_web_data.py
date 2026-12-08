@@ -241,8 +241,8 @@ NAMES = {"A": ("Ann", "Alpha"), "B": ("Bo", "Bravo"), "C": ("Cy", "Charlie"), "D
 
 
 def test_summary_when_favourite_beaten():
-    race = make_race(actual=actual_frame().assign(Classified=["3", "1", "2", "R"]), names=NAMES)
-    assert race.summary == "Alpha was our favourite. Bravo won from 2nd."
+    actual = actual_frame().assign(Classified=["3", "1", "2", "R"])
+    assert make_race(actual=actual, names=NAMES).summary == "Alpha was our favourite. Bravo won from 1st on the grid."
 
 
 def test_summary_when_favourite_wins():

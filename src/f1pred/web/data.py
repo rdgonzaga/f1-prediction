@@ -54,6 +54,12 @@ class Row:
         return self.last_name or display_name(self.driver_id).split()[-1]
 
     @property
+    def start_phrase(self) -> str:
+        if self.grid is None:
+            return ""
+        return " from the pit lane" if self.grid == 0 else f" from {ordinal(int(self.grid))} on the grid"
+
+    @property
     def grid_label(self) -> str:
         if self.grid is None:
             return "—"
@@ -153,7 +159,7 @@ class Race:
         if self.pick_hit:
             return f"{fav.surname} won as our favourite."
         won = next((r for r in self.rows if r.code == self.winner), None)
-        tail = f" {won.surname} won from {ordinal(won.pos)}." if won else ""
+        tail = f" {won.surname} won{won.start_phrase}." if won else ""
         return f"{fav.surname} was our favourite.{tail}"
 
     @property

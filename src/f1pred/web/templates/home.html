@@ -20,7 +20,7 @@
   <span class="code">{{ s.code }}</span>
   <div>
     <p>{% if s.finish == "1" %}{{ s.surname }} won {{ race.short_name }}.{% else %}{{ s.surname }} finished {{ ordinal(s.finish|int) }}.{% endif %}</p>
-    <div class="mv">P{{ s.pos }} → P{{ s.finish }}</div>
+    <div class="mv">Predicted P{{ s.pos }} → P{{ s.finish }}</div>
   </div>
 </section>
 {% endif %}

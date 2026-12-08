@@ -9,7 +9,7 @@ from f1pred.web.data import Entry
 
 
 def _open(label: str, width: int, height: float, kind: str = "") -> str:
-    return f'<svg class="chart {kind}" viewBox="0 0 {width} {height:.0f}" role="img" aria-label="{html.escape(label)}">'
+    return f'<svg class="{f"chart {kind}".strip()}" viewBox="0 0 {width} {height:.0f}" role="img" aria-label="{html.escape(label)}">'
 
 
 def _vline(x: float, y1: float, y2: float) -> str:

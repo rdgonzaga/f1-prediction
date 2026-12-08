@@ -149,7 +149,7 @@ def test_driver_page_has_stats_and_log(built):
     start = page.index('class="driver-head"')
     head = page[start:page.index("</header>", start)]
     assert 'class="card' in head and "--team:" in head and 'class="stats"' in head
-    assert '<svg class="chart"' in page
+    assert '<svg class="chart' in page
     assert page.count('href="../../2026/round-') >= 3
 
 
@@ -269,7 +269,7 @@ def test_season_page_merges_scorecard_and_review(built):
     board = board[:board.index("</section>")]
     assert board.count("<b>") == 4 and board.count("grid order") == 4
     assert "Best call" in page and "Worst miss" in page
-    assert page.count('<svg class="chart"') == 2
+    assert page.count('<svg class="chart') == 2
     assert "What I learned" not in page and '<td class="l">R1 ' not in page
     assert 'aria-current="page">Season<' in page
 

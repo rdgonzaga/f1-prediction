@@ -74,7 +74,14 @@ def run(season: int | None = None, refresh: bool = False, include_backfilled: bo
         raise SystemExit(f"No saved predictions in {config.PREDICTIONS_DIR}")
     if refresh:
         for s in sorted({s for s, _, _ in predictions}):
-            fetch.run([s], rounds=rounds or sorted({r for s2, r, _ in predictions if s2 == s}))
+            todo = rounds or sorted({r for s2, r, _ in predictions if s2 == s})
+            fetch.run([s], rounds=todo)
+            missing = [r for r in todo if market.load_market(s, r) is None]
+            if missing:
+                try:
+                    market.run(s, missing)
+                except Exception as exc:
+                    print(f"Polymarket odds not saved: {type(exc).__name__}: {exc}")
         build.run()
 
     entries = build.load_processed()[0]

@@ -69,7 +69,8 @@ def price_at(token: str, at: pd.Timestamp) -> float | None:
     history = requests.get(HISTORY_URL, headers=HEADERS, timeout=30, params={
         "market": token, "startTs": end - 12 * 3600, "endTs": end, "fidelity": 10,
     }).json().get("history", [])
-    return float(history[-1]["p"]) if history else None
+    before = [h for h in history if h["t"] <= end]
+    return float(max(before, key=lambda h: h["t"])["p"]) if before else None
 
 
 def name_key(name: str) -> str:

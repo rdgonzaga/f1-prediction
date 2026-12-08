@@ -23,6 +23,8 @@ DNF_CURRENT_ERA_WEIGHT = 10.0
 
 # Win/podium probability spread is fitted on the order of the first k finishers only.
 CALIBRATION_TOP_K = 3
+# Share of win/podium odds taken from how often each grid slot has won or podiumed.
+GRID_PRIOR_WEIGHT = 0.3
 
 # Sprint formats vary by year, so sessions are read from each event's schedule.
 SESSION_CODES = {
@@ -40,6 +42,7 @@ SESSION_CODES = {
 LOCATION_ALIASES = {
     "miami gardens": "miami",
     "monte carlo": "monaco",
+    "yas island": "yas marina",
 }
 
 # Events confirmed to have moved to a different track (not just renamed).

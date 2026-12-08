@@ -23,3 +23,17 @@ def test_event_for_takes_nearest_slug_date():
     events = {pd.Timestamp("2026-03-07"): "aus", pd.Timestamp("2026-03-15"): "chn"}
     assert market.event_for(events, pd.Timestamp("2026-03-08")) == "aus"
     assert market.event_for(events, pd.Timestamp("2026-03-11")) is None
+
+
+def test_price_at_ignores_prices_after_the_cutoff(monkeypatch):
+    at = pd.Timestamp("2026-12-06 12:00", tz="UTC")
+    end = int(at.timestamp())
+    history = [{"t": end - 600, "p": 0.305}, {"t": end + 3 * 3600, "p": 0.999}]
+
+    class Reply:
+        def json(self):
+            return {"history": history}
+    monkeypatch.setattr(market.requests, "get", lambda *a, **k: Reply())
+    assert market.price_at("token", at) == 0.305
+    history[:] = [{"t": end + 60, "p": 0.999}]
+    assert market.price_at("token", at) is None

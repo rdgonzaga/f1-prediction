@@ -1,41 +1,26 @@
-{% macro driver_link(row, root) %}<a href="{{ root }}drivers/{{ row.driver_id }}/">{{ row.code }}</a>{% endmacro %}
-
-{% macro tower(race, root) %}
-<p class="tower-key">Finishing order, with where we had each driver before the race. Δ is places gained on our call.</p>
-<div class="scroller">
-<table class="tower">
-<thead><tr><th>Pos</th><th class="l">Driver</th><th class="l hide-sm">Team</th><th>Pred</th><th>Δ</th></tr></thead>
-<tbody>
-{% for row in race.result_rows %}
-<tr{% if row.classified and row.finish in ("3", "10") %} class="cut"{% endif %}>
-  <td class="pos fin">{% if row.classified %}{{ row.finish }}{% elif row.finish %}<span class="out">{{ row.finish }}</span>{% else %}—{% endif %}</td>
-  <td class="drv">{{ driver_link(row, root) }}</td>
-  <td class="l team hide-sm">{{ row.team }}</td>
-  <td class="num pred">{{ row.pos }}</td>
-  <td class="num gap{% if row.gain is not none and row.gain|abs >= 3 %} far{% endif %}">{% if row.gain is none %}{% elif row.gain == 0 %}={% else %}{{ "%+d"|format(row.gain) }}{% endif %}</td>
-</tr>
-{% endfor %}
-</tbody>
-</table>
-</div>
-{% endmacro %}
-
-{% macro field_table(race, root) %}
-<div class="scroller">
+{% macro result_table(race, root) %}
+{% set done = not race.pending %}
+<div class="tbl">
 <table>
-<thead><tr><th>Pred</th><th></th><th class="l">Driver</th><th class="l hide-sm">Team</th><th>Grid</th><th>Win</th><th>Podium</th><th>Points</th><th>DNF</th></tr></thead>
+<thead><tr>
+  {% if done %}<th class="n">Pos</th>{% endif %}
+  <th class="l key">Driver</th><th class="hide-sm">Grid</th><th>Our call</th>
+  {% if done %}<th>+/−</th>{% endif %}
+  <th>Win %</th><th class="hide-sm">Podium %</th><th class="hide-sm">Points %</th><th>DNF %</th>
+</tr></thead>
 <tbody>
-{% for row in race.rows %}
-<tr>
-  <td class="pos">{{ row.pos }}</td>
-  <td class="stripe" style="--team: {{ row.color }}"><i></i></td>
-  <td class="drv">{{ driver_link(row, root) }}</td>
-  <td class="l team hide-sm">{{ row.team }}</td>
-  <td class="num">{{ row.grid_label }}{% if row.move %}<span class="move">{{ "%+d"|format(row.move) }}</span>{% endif %}</td>
-  <td class="num win">{{ row.win|pct }}</td>
-  <td class="num">{{ row.podium|pct }}</td>
-  <td class="num">{{ row.points|pct }}</td>
-  <td class="num{% if row.dnf and row.dnf >= 20 %} risk{% endif %}">{{ row.dnf|pct }}</td>
+{% for row in (race.result_rows if done else race.rows) %}
+{% set place = row.finish if done else row.pos|string %}
+<tr{% if row.classified or not done %}{% if place in ("3", "10") %} class="cut"{% endif %}{% endif %}>
+  {% if done %}<td class="pos{% if not row.classified %} out{% endif %}">{{ row.finish if row.classified else (row.finish or "—") }}</td>{% endif %}
+  <td class="drv"><i class="chip" style="--team: {{ row.color }}"></i><a href="{{ root }}drivers/{{ row.driver_id }}/">{{ row.code }}</a>{% if row.team %}<span class="tm hide-sm">{{ row.team }}</span>{% endif %}</td>
+  <td class="num dim hide-sm">{{ row.grid_label }}</td>
+  <td class="num{% if not done %} big{% endif %}">{{ row.pos }}</td>
+  {% if done %}<td class="num{% if row.gain is not none and row.gain|abs >= 3 %} big{% else %} dim{% endif %}">{% if row.gain is none %}{% elif row.gain == 0 %}={% else %}{{ "%+d"|format(row.gain) }}{% endif %}</td>{% endif %}
+  <td class="num big">{{ row.win|pct }}</td>
+  <td class="num hide-sm">{{ row.podium|pct }}</td>
+  <td class="num hide-sm">{{ row.points|pct }}</td>
+  <td class="num dim">{{ row.dnf|pct }}</td>
 </tr>
 {% endfor %}
 </tbody>

@@ -1,13 +1,12 @@
-document.querySelectorAll("[data-tabs]").forEach(function (list) {
-  var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
-  function show(tab) {
-    tabs.forEach(function (t) {
-      var on = t === tab;
-      t.setAttribute("aria-selected", on ? "true" : "false");
-      t.tabIndex = on ? 0 : -1;
-      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
-    });
+document.querySelectorAll("[data-countdown]").forEach(function (el) {
+  var at = Date.parse(el.getAttribute("data-countdown"));
+  if (isNaN(at)) return;
+  function tick() {
+    var left = at - Date.now();
+    if (left <= 0) { el.hidden = true; if (el.nextElementSibling && el.nextElementSibling.className === "countdown-note") el.nextElementSibling.hidden = true; return; }
+    var d = Math.floor(left / 864e5), h = Math.floor(left / 36e5) % 24, m = Math.floor(left / 6e4) % 60;
+    el.innerHTML = "<span><b>" + d + "</b>days</span><span><b>" + h + "</b>hours</span><span><b>" + m + "</b>min</span>";
   }
-  tabs.forEach(function (t) { t.addEventListener("click", function () { show(t); }); });
-  if (tabs.length) show(tabs[0]);
+  tick();
+  setInterval(tick, 30000);
 });

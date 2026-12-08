@@ -10,6 +10,8 @@ import pandas as pd
 
 from f1pred import config, official, openf1
 
+LAP_FALLBACK_SESSIONS = ("FP1", "FP2", "FP3", "S", "R")
+
 LOG_COLUMNS = [
     "SessionKey", "Season", "RoundNumber", "EventName", "SessionCode",
     "Status", "Source", "Attempts", "ResultsRows", "LapsRows", "UpdatedAtUTC", "Error",
@@ -190,6 +192,23 @@ def purge_event_cache(season: int, event_name: str) -> None:
         shutil.rmtree(folder, ignore_errors=True)
 
 
+def fill_missing_laps(queue: pd.DataFrame) -> None:
+    """Laps from OpenF1 for sessions FastF1 never delivered; a later FastF1 fetch overwrites them."""
+    for job in queue[queue["SessionCode"].isin(LAP_FALLBACK_SESSIONS)].itertuples(index=False):
+        path = config.RAW_DIR / str(job.Season) / f"R{int(job.RoundNumber):02d}_{job.SessionCode}_laps.parquet"
+        if path.exists():
+            continue
+        try:
+            laps = openf1.session_laps(int(job.Season), job.SessionCode, job.Country, job.Location, job.EventName)
+        except Exception as exc:
+            print(f"  no OpenF1 laps for {job.SessionKey}: {exc}")
+            continue
+        for k, v in _meta(job).items():
+            laps[k] = v
+        save_tables(job, {"laps": laps})
+        print(f"  {job.SessionKey:<14} laps from OpenF1 ({len(laps)})")
+
+
 def run(seasons: list[int], max_events: int | None = None, rounds: list[int] | None = None,
         retry_errors: bool = True, keep_cache: bool = False) -> pd.DataFrame:
     enable_cache()
@@ -265,4 +284,5 @@ def run(seasons: list[int], max_events: int | None = None, rounds: list[int] | N
         if not keep_cache:
             purge_event_cache(int(season), event_jobs["EventName"].iloc[0])
 
+    fill_missing_laps(todo)
     return log_df

@@ -6,7 +6,7 @@
 <title>How it works · Parc Fermé</title>
 <meta name="description" content="F1 race predictions made after qualifying: finishing order plus win, podium, points and retirement chances.">
 <meta property="og:site_name" content="Parc Fermé">
-<meta name="theme-color" content="#0a0a0d">
+<meta name="theme-color" content="#0b0b0e">
 <meta property="og:type" content="website">
 <meta property="og:title" content="How it works">
 <meta property="og:description" content="F1 race predictions made after qualifying: finishing order plus win, podium, points and retirement chances.">
@@ -21,42 +21,44 @@
 <body>
 <header class="topbar">
   <div class="wrap topbar-inner">
-    <a class="brand" href="../" aria-label="Parc Fermé home">PARC<b>FERMÉ</b><span class="brand-tag">odds, locked after qualifying</span></a>
+    <a class="brand" href="../" aria-label="Parc Fermé home">PARC <b>FERMÉ</b></a>
     <nav class="mainnav" aria-label="Main">
       <a href="../">Home</a>
       <a href="../races/">Races</a>
       <a href="../drivers/">Drivers</a>
-      <a href="../2026/scorecard/">Scorecard</a>
+      <a href="../2026/">Season</a>
       <a href="../how-it-works/" aria-current="page">How it works</a>
     </nav>
   </div>
 </header>
 <main class="wrap">
-<h1>How it works</h1>
+<header class="page-head">
+  <h1>How it works</h1>
+  <p class="summary">Every race is predicted once qualifying is done.</p>
+</header>
 <div class="prose">
-  <p class="lede">Each race is predicted once qualifying is done: the likely finishing order, and every driver's chance to win, reach the podium, score points or retire.</p>
+  <h2>What you get</h2>
+  <p>The likely finishing order, and every driver's chance to win, reach the podium, score points or retire.</p>
 
   <h2>Is it any good?</h2>
-  <p>Straight answer: it doesn't predict the finishing order any better than assuming everyone finishes where they started. That was tested across 48 races in 2024 and 2025, model against grid, race by race.</p>
-  <p>The percentages are the real output, and a starting grid can't give you those. The grid tells you who starts first. It can't tell you he's 31% to win, or that someone has a 33% chance of not finishing. Checked against races that already happened, those numbers come out about right. The <a href="../2026/scorecard/">season scorecard</a> tracks it race by race.</p>
+  <p>Straight answer: our order doesn't predict the finish any better than assuming everyone finishes where they started. We tested that across 48 races in 2024 and 2025, race by race against the grid.</p>
+  <p>The percentages are the real output, and a starting grid can't give you those. The grid tells you who starts first. It can't tell you he's 31% to win, or that someone has a 33% chance of not finishing. Checked against races that already happened, those numbers come out about right. The <a href="../2026/">season page</a> tracks it race by race.</p>
 
   <h2>What goes in</h2>
-  <p>Mostly the grid and qualifying: grid slot, pit-lane start, qualifying position, gap to pole, gap to teammate. On top of that, one pace estimate from practice lap times, recent finishes and the team's recent qualifying, for the fast car stuck at the back. It also knows the track: how well grid order has held there before and how often it brings out a safety car.</p>
+  <p>Mostly the grid and qualifying: grid slot, pit-lane start, qualifying position, gap to pole, gap to teammate. On top of that, one pace estimate from practice lap times, recent finishes and the team's recent qualifying, for the fast car stuck at the back. We also use the track: how well grid order has held there before and how often it brings out a safety car.</p>
 
   <h2>How the chances are made</h2>
-  <p>A ranking model (XGBoost, pairwise) learns to order drivers within a race. Each race is then simulated 20,000 times from those scores, with the spread tuned on how the top three actually finished recently. A separate model estimates each driver's chance of retiring.</p>
-  <p>Everything is walk-forward: a race is only ever predicted from races that happened before it.</p>
-
-  <p>Rounds 1 to 14 of 2026 were filled in afterwards, still only from earlier races. From round 15 on, each prediction was made after qualifying and before the race.</p>
+  <p>A ranking model (XGBoost, pairwise) learns to order drivers within a race. We then simulate each race 20,000 times from those scores, with the spread tuned on how the top three actually finished recently. A separate model estimates each driver's chance of retiring. Win and podium chances are then mixed 70/30 with how often that grid slot has won or podiumed before, so a pole sitter is never too sure a thing.</p>
+  <p>Everything is walk-forward: a race is only ever predicted from races that happened before it. Rounds 1 to 14 of 2026 were filled in afterwards, still only from earlier races. From round 15 on, each prediction was made after qualifying and before the race.</p>
 
   <h2>Grid penalties</h2>
-  <p>Penalties never appear in the timing data. They are entered by hand after qualifying, so a missed one means the model assumes that driver starts where they qualified.</p>
+  <p>Penalties never appear in the timing data. We enter them by hand after qualifying, so a missed one means we assume that driver starts where they qualified.</p>
 
   <p>Code and tests are on <a href="https://github.com/rdgonzaga/f1-prediction">GitHub</a>, with the full <a href="https://github.com/rdgonzaga/f1-prediction/blob/main/WRITEUP.md">write-up</a>.</p>
 </div>
 </main>
 <footer class="wrap sitefoot">
-  <p>Built from FastF1 timing data. Code and method on <a href="https://github.com/rdgonzaga/f1-prediction">GitHub</a>. Not affiliated with Formula 1.</p>
+  <p>Code on <a href="https://github.com/rdgonzaga/f1-prediction">GitHub</a>. Circuit maps from MultiViewer and f1-circuits. Not affiliated with Formula 1.</p>
 </footer>
 <script src="../static/site.js"></script>
 </body>

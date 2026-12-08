@@ -27,18 +27,18 @@ those 9 races:
 
 | | Model | Starting grid |
 |---|---|---|
-| Order match (Spearman, 1 is perfect) | 0.78 | 0.65 |
+| Order match (Spearman, 1 is perfect) | 0.77 | 0.65 |
 | Podium spots called | 67% | 56% |
-| Places off per driver | 3.0 | 3.7 |
+| Places off per driver | 3.1 | 3.7 |
 | Winners picked | 5 of 9 | 6 of 9 |
 
 Nine races is too few to say it beats the grid, and the full-season backtests above say it doesn't.
-Polymarket an hour before the start priced the winner better: 0.76 log loss against the model's
+Polymarket an hour before the start priced the winner better: 0.95 log loss against the model's
 1.55. The market knows about upgrades, strategy and weather, which qualifying doesn't.
 
 Rounds 1 to 14 were filled in afterwards, still only from earlier races, so the whole season has a
 page. Treat those as a replay, not a test: the feature set was picked partly by backtesting on
-rounds 4 to 14, so they flatter the model. All 23 together come to 0.74 against 0.67 on order and
+rounds 4 to 14, so they flatter the model. All 23 together come to 0.73 against 0.67 on order and
 15 of 23 winners for both. The [season review](https://f1.raigon.dev/2026/review/) has the best
 calls and the biggest misses. The running tally is in `data/processed/predictions/scorecard.csv`.
 
@@ -62,7 +62,9 @@ model memorises those features instead of learning from them.
 Underneath it's an `XGBRanker` in pairwise mode, so it learns to order drivers within a race rather
 than guess each position on its own. The percentages come from simulating each race 20,000 times
 from those scores, with the spread tuned on how the top three actually finished recently. A separate
-model estimates each driver's chance of retiring and drops them to the back.
+model estimates each driver's chance of retiring and drops them to the back. Win and podium chances
+are then mixed 70/30 with how often that grid slot has won or podiumed before, which reins in an
+overconfident favourite. It helped winner and podium scores in every season from 2024 to 2026.
 
 Every measurement is walk-forward, so predicting a race only ever uses races that happened before
 it. Tests in `tests/test_features.py` guard against leaking future information.

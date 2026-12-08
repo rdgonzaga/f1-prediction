@@ -10,7 +10,7 @@ your phone or send to someone.
 
 ![Win, podium, points and DNF chances for all 22 drivers](docs/site-field.png)
 
-The 2026 season is done: [2026 in review](https://f1.raigon.dev/2026/review/).
+The 2026 season is done: [2026 in review](https://f1.raigon.dev/2026/).
 
 It doesn't beat "everyone finishes where they started" on order. The useful part is the percentages,
 which hold up against past races. The full story, how the model works and every command are in

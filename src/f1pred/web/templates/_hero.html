@@ -1,23 +1,37 @@
-{% macro podium(race) %}
-<section class="podium" aria-label="Predicted podium">
-  {% for row in race.podium %}
-  <div class="pod pod-{{ loop.index }}" style="--team: {{ row.color }}">
-    <span class="pod-pos">P{{ loop.index }}</span>
-    <span class="pod-code">{{ row.code }}</span>
-    <span class="pod-team">{{ row.team or "Unknown team" }}</span>
-    <span class="pod-win"><b>{{ row.win|pct(race.podium_digits) }}%</b> to win</span>
-    {% if row.finish %}
-    <span class="pod-fin">{{ row.finish_text }}</span>
-    {% endif %}
+{% macro hero(race, root, kicker="", link=False, countdown=False) %}
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <p class="kick">{% if kicker %}<em>{{ kicker }}</em>{% endif %}Round {{ race.rnd }} · {{ race.season }}{% if race.location %} · {{ race.location|title }}{% endif %}</p>
+      <h1>{% if link %}<a href="{{ root }}{{ race.path }}">{{ race.name }}</a>{% else %}{{ race.name }}{% endif %}</h1>
+      <p class="summary">{{ race.summary }}</p>
+      <ul class="stats">
+        {% if caller %}{{ caller() }}{% endif %}
+        {% if race.verdict %}<li><b>{{ race.verdict.podium_called }}/3</b>podium spots called</li>{% endif %}
+        {% if race.market_pair %}<li><b>{{ race.market_pair[0]|pct(0) }}% / {{ race.market_pair[1]|pct(0) }}%</b>Polymarket / us on {{ race.winner }}</li>{% endif %}
+        {% if race.pending and not countdown %}<li><b>{{ race.favourite.code }}</b>our pick to win</li>{% endif %}
+      </ul>
+      {% if countdown and race.countdown %}
+      <div class="countdown" data-countdown="{{ race.countdown }}"></div>
+      <p class="countdown-note">to lights out · {{ race.start_text }}</p>
+      {% endif %}
+    </div>
+    {% if race.track %}<div class="hero-art">{{ race.track|safe }}</div>{% endif %}
   </div>
-  {% endfor %}
 </section>
 {% endmacro %}
 
-{% macro verdict(race) %}
-{% if race.pending %}
-<p class="verdict pending">Result pending</p>
-{% else %}
-<p class="verdict">{% for line in race.verdict.lines %}<span>{{ line }}</span>{% endfor %}</p>
-{% endif %}
+{% macro podium_cards(race, root) %}
+<section class="cards" aria-label="Predicted podium">
+  {% for row in race.podium %}
+  <a class="card" href="{{ root }}drivers/{{ row.driver_id }}/" style="--team: {{ row.color }}">
+    <span class="card-bg" aria-hidden="true">{{ loop.index }}</span>
+    {% if row.first_name %}<span class="card-fn">{{ row.first_name }}</span>{% endif %}
+    <span class="card-ln">{{ row.surname }}</span>
+    <span class="card-tm">{{ row.team or row.code }}</span>
+    <span class="card-w">{{ row.win|pct(race.podium_digits) }}%<small>to win</small></span>
+    {% if row.finish %}<span class="card-f{% if row.classified and row.finish|int <= 3 %} hit{% endif %}">{% if row.classified %}{{ row.finish_text }}{% else %}DNF{% endif %}</span>{% endif %}
+  </a>
+  {% endfor %}
+</section>
 {% endmacro %}

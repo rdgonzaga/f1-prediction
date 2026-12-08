@@ -88,9 +88,10 @@ def build_conditions(weather: pd.DataFrame, track_status: pd.DataFrame) -> pd.Da
 
 
 def build_race_pace(laps: pd.DataFrame) -> pd.DataFrame:
-    """Race pace per driver as % slower than the teammate on clean green-flag laps (lower is faster)."""
+    """Race pace per driver as % slower than the teammate and than the fastest driver on clean laps."""
+    cols = RACE_KEYS + ["Abbreviation", "RacePaceVsTm", "RacePacePct"]
     if laps.empty:
-        return pd.DataFrame(columns=RACE_KEYS + ["Abbreviation", "RacePaceVsTm"])
+        return pd.DataFrame(columns=cols)
     race = laps[laps["SessionCode"] == "R"]
     clean = race[
         race["IsAccurate"].eq(True) & ~race["Deleted"].eq(True)
@@ -102,9 +103,9 @@ def build_race_pace(laps: pd.DataFrame) -> pd.DataFrame:
     med = med[med["size"] >= 10]
     grp = med.groupby(RACE_KEYS + ["Team"])["median"]
     others = (grp.transform("sum") - med["median"]) / (grp.transform("count") - 1)
-    med["RacePaceVsTm"] = (med["median"] / others - 1) * 100
-    med = med[grp.transform("count") == 2]
-    return med.rename(columns={"Driver": "Abbreviation"})[RACE_KEYS + ["Abbreviation", "RacePaceVsTm"]]
+    med["RacePaceVsTm"] = ((med["median"] / others - 1) * 100).where(grp.transform("count") == 2)
+    med["RacePacePct"] = (med["median"] / med.groupby(RACE_KEYS)["median"].transform("min") - 1) * 100
+    return med.rename(columns={"Driver": "Abbreviation"})[cols]
 
 
 def build_laps(laps: pd.DataFrame) -> pd.DataFrame:

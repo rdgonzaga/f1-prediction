@@ -147,7 +147,9 @@ def run(season: int, event: str, refresh: bool = True, penalties: dict[str, int]
     race_idx = int(race["RaceIdx"].iloc[0])
     temperature, n_calibration = probabilities.calibrate(feats, race_idx)
     dnf_prob = dnf.race_dnf_probability(dnf.add_reliability_features(feats), race_idx, pred)
-    pred = pred.join(probabilities.finish_probabilities(pred["Score"], temperature, dnf_prob=dnf_prob))
+    probs = probabilities.finish_probabilities(pred["Score"], temperature, dnf_prob=dnf_prob)
+    prior = probabilities.grid_prior(feats[feats["RaceIdx"] < race_idx], pred["Grid"])
+    pred = pred.join(probabilities.blend_grid_prior(probs, prior))
     out = pred[OUTPUT_COLS].round(1)
 
     event_name = race["EventName"].iloc[0]

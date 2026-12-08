@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ season.year }} season · Parc Fermé</title>
+<meta http-equiv="refresh" content="0; url={{ target }}">
+<link rel="canonical" href="{{ site_url }}{{ season.path }}">
+<meta name="robots" content="noindex">
+<meta property="og:site_name" content="Parc Fermé">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ season.year }} season · Parc Fermé">
+<meta property="og:url" content="{{ site_url }}{{ season.path }}">
+<meta property="og:description" content="Every race called from qualifying data only. How the odds held up against the grid and the betting market.">
+{% if share_race %}
+<meta property="og:image" content="{{ site_url }}{{ share_race.path }}share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+{% endif %}
+</head>
+<body>
+<p>This page moved. <a href="{{ target }}">Go to the {{ season.year }} season page</a>.</p>
+</body>
+</html>

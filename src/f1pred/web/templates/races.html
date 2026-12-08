@@ -1,11 +1,12 @@
 {% extends "base.html" %}
-{% from "_card.html" import season_cards %}
+{% from "_recent.html" import recent_table %}
 {% block title %}Races{% endblock %}
 {% block content %}
-<h1>Races</h1>
-<p class="lede">Every saved prediction, newest first.</p>
+<header class="page-head">
+  <h1>Races</h1>
+</header>
 {% for season in site.seasons %}
 <h2 class="section-title">{{ season.year }}</h2>
-{{ season_cards(season, root, with_next=loop.first) }}
+{{ recent_table(season.newest_first, root, season.next_race if loop.first else None) }}
 {% endfor %}
 {% endblock %}

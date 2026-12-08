@@ -7,7 +7,7 @@ import pandas as pd
 from f1pred import config
 
 RACE_KEYS = ["Season", "RoundNumber"]
-OUTCOME_COLS = ["FinishPosition", "Classified", "Status", "Points", "RaceLaps", "RacePaceVsTm"]
+OUTCOME_COLS = ["FinishPosition", "Classified", "Status", "Points", "RaceLaps", "RacePaceVsTm", "RacePacePct"]
 CONDITION_OUTCOME_COLS = ["SCCount", "VSCCount", "RaceRain"]
 DNF_CODES = {"R", "D", "E", "N", "F"}
 
@@ -40,6 +40,7 @@ OOP_FEATURES = ["ExpectedRank", "OutOfPosition"]
 TRACK_FEATURES = ["GridXOvertaking", "OopXOvertaking", "GridXSafetyCar"]
 WET_FEATURES = ["DrvWetGain", "WetGainXRain"]
 WET_PACE_FEATURES = ["DrvWetPaceEdge", "WetPaceXRain"]
+RACE_PACE_FEATURES = ["DrvRacePaceLast3", "RacePaceOop"]
 DRV_TRACK_FEATURES = ["DrvTrackGain"]
 
 # Out-of-position pace and track interactions each improved 2024 and 2025 calibration; 2026 (11 races) was worse.
@@ -67,6 +68,7 @@ FEATURE_SETS = {
     "base_wet": FEATURES + WET_FEATURES,
     "base_drvtrack": FEATURES + DRV_TRACK_FEATURES,
     "base_wetpace": FEATURES + WET_PACE_FEATURES,
+    "base_racepace": FEATURES + RACE_PACE_FEATURES,
     "base_wet_drvtrack": FEATURES + WET_FEATURES + DRV_TRACK_FEATURES,
 }
 
@@ -203,6 +205,10 @@ def build_features(entries: pd.DataFrame, laps: pd.DataFrame, conditions: pd.Dat
     df["DryPaceAdv"] = adv.where(~wet)
     df["DrvWetPaceEdge"] = (_prior_rolling(df, ["DriverId"], "WetPaceAdv", None)
                             - _prior_rolling(df, ["DriverId"], "DryPaceAdv", None))
+    if "RacePacePct" not in df:
+        df["RacePacePct"] = np.nan
+    df["DrvRacePaceLast3"] = _prior_rolling(df, ["Season", "DriverId"], "RacePacePct", 3)
+    df["RacePaceOop"] = df["Grid"] - df.groupby(RACE_KEYS)["DrvRacePaceLast3"].rank()
     df["DrvTrackGain"] = _prior_rolling(df, ["DriverId", "Location"], "Gain", 4)
 
     team_race = df.groupby(RACE_KEYS + ["RaceIdx", "TeamId"]).agg(

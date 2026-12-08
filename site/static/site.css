@@ -22,7 +22,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 main.wrap { padding-top: 8px; padding-bottom: 72px; }
 .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 .muted { color: var(--ink-3); }
-.hit { color: var(--up); }
+.hit { color: var(--up); font-weight: 600; }
 .miss { color: var(--ink-3); }
 
 .topbar { background: #000; border-bottom: 1px solid var(--line); }

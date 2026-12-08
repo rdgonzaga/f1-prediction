@@ -52,3 +52,24 @@ def test_rolling_probabilities_skips_warmup_and_fits_on_recent_window(monkeypatc
     out = pb.rolling_probabilities(races, n_sims=100, warmup=3)
     assert [int(r["RaceIdx"].iloc[0]) for r in out] == list(range(3, len(races)))
     assert seen[-1] == pb.CALIBRATION_WINDOW
+
+
+def test_grid_prior_follows_history_and_sums():
+    history = pd.DataFrame({
+        "RaceIdx": [0, 0, 0, 1, 1, 1],
+        "Grid": [1, 2, 3, 1, 2, 3],
+        "FinishPosition": [1, 2, 3, 2, 1, 3],
+    })
+    prior = pb.grid_prior(history, pd.Series([1, 2, 3, 4], index=list("abcd")))
+    assert prior["WinPct"].sum() == pytest.approx(100)
+    assert prior["PodiumPct"].sum() == pytest.approx(300)
+    assert prior.loc["a", "WinPct"] == pytest.approx(prior.loc["b", "WinPct"])
+    assert prior.loc["c", "WinPct"] < prior.loc["a", "WinPct"]
+
+
+def test_blend_grid_prior_mixes_only_prior_columns():
+    probs = pd.DataFrame({"WinPct": [80.0, 20.0], "PointsPct": [99.0, 90.0]})
+    prior = pd.DataFrame({"WinPct": [50.0, 50.0]})
+    out = pb.blend_grid_prior(probs, prior, weight=0.5)
+    assert out["WinPct"].tolist() == [65.0, 35.0]
+    assert out["PointsPct"].tolist() == [99.0, 90.0]

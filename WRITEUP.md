@@ -62,7 +62,9 @@ model memorises those features instead of learning from them.
 Underneath it's an `XGBRanker` in pairwise mode, so it learns to order drivers within a race rather
 than guess each position on its own. The percentages come from simulating each race 20,000 times
 from those scores, with the spread tuned on how the top three actually finished recently. A separate
-model estimates each driver's chance of retiring and drops them to the back.
+model estimates each driver's chance of retiring and drops them to the back. Win and podium chances
+are then mixed 70/30 with how often that grid slot has won or podiumed before, which reins in an
+overconfident favourite. It helped winner and podium scores in every season from 2024 to 2026.
 
 Every measurement is walk-forward, so predicting a race only ever uses races that happened before
 it. Tests in `tests/test_features.py` guard against leaking future information.

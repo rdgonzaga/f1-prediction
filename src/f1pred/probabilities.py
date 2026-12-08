@@ -12,6 +12,8 @@ DEFAULT_TEMPERATURE = 1.0
 MIN_CALIBRATION_RACES = 5
 CALIBRATION_WINDOW = 12
 OUT_OF_POSITION = 6
+GRID_SLOTS = 20
+PRIOR_SMOOTHING = 0.1
 
 
 def simulate_positions(scores, temperature: float, n_sims: int = 20_000, seed: int = 0,
@@ -35,6 +37,29 @@ def finish_probabilities(scores: pd.Series, temperature: float, n_sims: int = 20
     }, index=scores.index)
     if dnf_prob is not None:
         out["DnfPct"] = np.asarray(dnf_prob, float) * 100
+    return out
+
+
+def grid_prior(history: pd.DataFrame, grid: pd.Series) -> pd.DataFrame:
+    """Win and podium rate of each grid slot in finished races, smoothed and scaled to 1 and 3 per race."""
+    done = history[history["FinishPosition"].notna()]
+    pos = done.groupby("RaceIdx")["FinishPosition"].rank(method="first")
+    slots = done["Grid"].fillna(GRID_SLOTS).clip(1, GRID_SLOTS)
+    slot = grid.fillna(GRID_SLOTS).clip(1, GRID_SLOTS)
+    out = {}
+    for col, top in (("WinPct", 1), ("PodiumPct", 3)):
+        hits = pos.le(top).groupby(slots)
+        rate = ((hits.sum().reindex(slot).fillna(0).to_numpy() + PRIOR_SMOOTHING * top / GRID_SLOTS)
+                / (hits.count().reindex(slot).fillna(0).to_numpy() + PRIOR_SMOOTHING))
+        out[col] = rate / rate.sum() * top * 100
+    return pd.DataFrame(out, index=grid.index)
+
+
+def blend_grid_prior(probs: pd.DataFrame, prior: pd.DataFrame,
+                     weight: float = config.GRID_PRIOR_WEIGHT) -> pd.DataFrame:
+    out = probs.copy()
+    for col in prior:
+        out[col] = (1 - weight) * probs[col] + weight * prior[col]
     return out
 
 
@@ -75,6 +100,8 @@ def rolling_probabilities(races: list[pd.DataFrame], feats: pd.DataFrame | None 
         dnf_prob = (dnf.race_dnf_probability(reliability, int(race["RaceIdx"].iloc[0]), race)
                     if reliability is not None else None)
         probs = finish_probabilities(race["Score"], temperature, n_sims, dnf_prob=dnf_prob)
+        if feats is not None:
+            probs = blend_grid_prior(probs, grid_prior(feats[feats["RaceIdx"] < race["RaceIdx"].iloc[0]], race["Grid"]))
         out.append(race.join(probs).assign(Temperature=temperature))
     return out
 

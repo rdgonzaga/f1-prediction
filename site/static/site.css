@@ -87,7 +87,7 @@ table { width: 100%; border-collapse: collapse; font: 15px var(--sans); font-var
 th { padding: 14px 12px 10px; border-bottom: 1px solid var(--line-2); color: var(--ink-3); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; text-align: right; white-space: nowrap; }
 td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
 tbody tr:last-child td { border-bottom: 0; }
-th.l, td.l { text-align: left; }
+th.l, td.l, th:first-child, td:first-child { text-align: left; }
 tbody tr { transition: background .15s; }
 tbody tr:hover { background: var(--panel-2); }
 td.num, td.pos { font-family: var(--mono); }
@@ -171,7 +171,7 @@ svg .act { fill: none; stroke-width: 3; stroke-linejoin: round; }
 
 @media (min-width: 1000px) {
   .tbl table { table-layout: fixed; }
-  th.n { width: 64px; }
+  th.n { width: 56px; }
   th.key { width: 26%; }
   th.wide { width: 16%; }
   th.go { width: 40px; }

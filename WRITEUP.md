@@ -55,6 +55,11 @@ win at Monza. It also knows the track: how well grid order has held there before
 brings out a safety car, so starting 16th in Baku counts for less than starting 16th in Monaco. Both
 improved the 2024 and 2025 backtests but not the (shorter) 2026 one.
 
+It also knows whether it rained in practice, qualifying or a sprint that weekend. A wet weekend
+tends to scramble qualifying, so the model leans on the grid less, and drivers who usually gain
+places in the wet get a nudge. It lowered winner log loss in every season from 2023 to 2026. The
+actual race-day rain didn't help on its own, so there's no forecast in it.
+
 Raw practice pace, recent form, career record and track history are all built and available, just
 switched off, because on their own they made things worse. With about 100 races to learn from, the
 model memorises those features instead of learning from them.

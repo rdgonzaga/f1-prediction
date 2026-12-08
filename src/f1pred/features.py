@@ -42,9 +42,10 @@ WET_FEATURES = ["DrvWetGain", "WetGainXRain"]
 WET_PACE_FEATURES = ["DrvWetPaceEdge", "WetPaceXRain"]
 RACE_PACE_FEATURES = ["DrvRacePaceLast3", "RacePaceOop"]
 DRV_TRACK_FEATURES = ["DrvTrackGain"]
+WEEKEND_RAIN_FEATURES = ["WeekendRain", "GridXWeekendRain", "WetGainXRain"]
 
-# Out-of-position pace and track interactions each improved 2024 and 2025 calibration; 2026 (11 races) was worse.
-FEATURES = QUALI_FEATURES + OOP_FEATURES + TRACK_FEATURES
+# Weekend rain improved winner log loss in every season 2023-2026; a wet weekend makes the grid a weaker guide.
+FEATURES = QUALI_FEATURES + OOP_FEATURES + TRACK_FEATURES + WEEKEND_RAIN_FEATURES
 
 _PACE = QUALI_FEATURES + [
     "LongRunPct", "LongRunRank", "LongRunTeammatePct", "LongRunLaps", "SprintPosition", "SprintGain",
@@ -69,8 +70,10 @@ FEATURE_SETS = {
     "base_drvtrack": FEATURES + DRV_TRACK_FEATURES,
     "base_wetpace": FEATURES + WET_PACE_FEATURES,
     "base_racepace": FEATURES + RACE_PACE_FEATURES,
+    "dry": QUALI_FEATURES + OOP_FEATURES + TRACK_FEATURES,
     "base_wet_drvtrack": FEATURES + WET_FEATURES + DRV_TRACK_FEATURES,
 }
+FEATURE_SETS = {name: list(dict.fromkeys(cols)) for name, cols in FEATURE_SETS.items()}
 
 
 def _clean_laps(laps: pd.DataFrame) -> pd.DataFrame:
@@ -250,6 +253,7 @@ def build_features(entries: pd.DataFrame, laps: pd.DataFrame, conditions: pd.Dat
     df = df.merge(conditions.drop(columns=CONDITION_OUTCOME_COLS, errors="ignore"), on=RACE_KEYS, how="left")
     df["WetPaceXRain"] = df["DrvWetPaceEdge"].fillna(0) * df["WeekendRain"]
     df["WetGainXRain"] = df["DrvWetGain"].fillna(0) * df["WeekendRain"]
+    df["GridXWeekendRain"] = df["Grid"] * df["WeekendRain"]
     df["EraIndex"] = df["Season"].map(config.era_index)
     era_first_idx = df.groupby("EraIndex")["RaceIdx"].transform("min")
     df["RacesIntoEra"] = (df["RaceIdx"] - era_first_idx).astype(float)

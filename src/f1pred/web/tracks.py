@@ -15,6 +15,7 @@ CIRCUITS = {
     "barcelona": 15, "spielberg": 19, "silverstone": 2, "budapest": 4, "spa-francorchamps": 7,
     "zandvoort": 55, "monza": 39, "baku": 144, "marina bay": 61, "austin": 9, "mexico city": 65,
     "sao paulo": 14, "las vegas": 152, "lusail": 150, "yas marina": 70, "yas island": 70, "madrid": 153,
+    "kuala lumpur": 12, "sepang": 12,
 }
 
 

@@ -25,8 +25,8 @@
 
 <h2 class="section-title">Race log</h2>
 <div class="tbl" style="max-width: 720px">
-<table>
-<thead><tr><th>Rd</th><th class="l">Race</th><th class="l hide-sm">Team</th><th class="hide-sm">Grid</th><th>Our call</th><th>Win %</th><th>Finish</th><th class="l">As favourite</th></tr></thead>
+<table class="linked">
+<thead><tr><th>Rd</th><th class="l">Race</th><th class="l hide-sm">Team</th><th class="hide-sm">Grid</th><th class="hide-sm">Our call</th><th>Win %</th><th>Finish</th><th class="l"><span class="hide-sm">As favourite</span><span class="only-sm">Fav</span></th><th class="go"></th></tr></thead>
 <tbody>
 {% for e in driver.entries|reverse %}
 {% set fav = e.race.favourite.driver_id == driver.driver_id %}
@@ -35,10 +35,11 @@
   <td class="l"><a href="{{ root }}{{ e.race.path }}">{{ e.race.short_name }}</a></td>
   <td class="l dim hide-sm">{{ e.row.team }}</td>
   <td class="num dim hide-sm">{{ e.row.grid_label }}</td>
-  <td class="num">{{ e.row.pos }}</td>
+  <td class="num hide-sm">{{ e.row.pos }}</td>
   <td class="num">{{ e.row.win|pct }}</td>
   <td class="num big">{% if e.row.classified %}{{ e.row.finish }}{% elif e.row.finish %}<span class="miss">{{ e.row.finish }}</span>{% else %}<span class="miss">—</span>{% endif %}</td>
   <td class="l">{% if fav and not e.race.pending %}{% if e.row.finish == "1" %}<span class="hit">Called</span>{% else %}<span class="miss">Missed</span>{% endif %}{% endif %}</td>
+  <td class="go"></td>
 </tr>
 {% endfor %}
 </tbody>

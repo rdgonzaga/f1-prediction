@@ -164,7 +164,7 @@ def test_races_page_is_one_table_per_season(built):
 def test_drivers_page_is_a_standings_table(built):
     page = read(built, "drivers")
     heads = re.findall(r"<th[^>]*>([^<]*)</th>", page)
-    assert heads == ["Driver", "Team", "Wins", "Podiums", "Favourite", "Right", "Places off"]
+    assert heads == ["Driver", "Team", "Wins", "Podiums", "Favourite", "Right", "Places off", ""]
     assert rows_of(page) == ["alpha", "bravo", "delta", "charlie"]
 
 

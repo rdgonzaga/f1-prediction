@@ -1,10 +1,10 @@
 {% macro recent_table(races, root, nxt=None) %}
 <div class="tbl">
-<table>
-<thead><tr><th>Rd</th><th class="l">Race</th><th class="l">Our pick</th><th class="l">Winner</th><th class="l">Result</th></tr></thead>
+<table class="linked">
+<thead><tr><th>Rd</th><th class="l">Race</th><th class="l">Our pick</th><th class="l">Winner</th><th class="l">Result</th><th class="go"></th></tr></thead>
 <tbody>
 {% if nxt %}
-<tr class="next-row"><td class="num">{{ nxt.rnd }}</td><td class="l">{{ nxt.short_name }}</td><td class="l" colspan="3">Predictions land after qualifying</td></tr>
+<tr class="next-row"><td class="num">{{ nxt.rnd }}</td><td class="l">{{ nxt.short_name }}</td><td class="l" colspan="4">Predictions land after qualifying</td></tr>
 {% endif %}
 {% for race in races %}
 {% set fav = race.favourite %}
@@ -14,6 +14,7 @@
   <td class="drv"><i class="chip" style="--team: {{ fav.color }}"></i>{{ fav.code }}<span class="pct">{{ fav.win|pct(0) }}%</span></td>
   <td class="drv">{% if race.winner %}<i class="chip" style="--team: {{ race.winner_color }}"></i>{{ race.winner }}{% else %}<span class="dim">—</span>{% endif %}</td>
   <td class="l">{% if race.pending %}<span class="miss">Pending</span>{% elif race.pick_hit %}<span class="hit">Called</span>{% else %}<span class="miss">Missed</span>{% endif %}</td>
+  <td class="go"></td>
 </tr>
 {% endfor %}
 </tbody>

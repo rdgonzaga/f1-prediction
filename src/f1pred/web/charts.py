@@ -8,8 +8,8 @@ import pandas as pd
 from f1pred.web.data import Entry
 
 
-def _open(label: str, width: int, height: float) -> str:
-    return f'<svg class="chart" viewBox="0 0 {width} {height:.0f}" role="img" aria-label="{html.escape(label)}">'
+def _open(label: str, width: int, height: float, kind: str = "") -> str:
+    return f'<svg class="chart {kind}" viewBox="0 0 {width} {height:.0f}" role="img" aria-label="{html.escape(label)}">'
 
 
 def _vline(x: float, y1: float, y2: float) -> str:
@@ -46,7 +46,7 @@ def dumbbell(races: pd.DataFrame) -> str:
 
 
 def calibration(cal: pd.DataFrame) -> str:
-    width, row_h, pad_l, pad_r, head = 520, 42, 74, 56, 26
+    width, row_h, pad_l, pad_r, head = 520, 42, 86, 56, 26
     plot = width - pad_l - pad_r
     height = head + row_h * len(cal)
     parts = [_open("Predicted podium chance against how often it happened", width, height)]
@@ -81,12 +81,12 @@ def driver_season(entries: list[Entry], color: str) -> str:
     def y(p: int) -> float:
         return top + plot_h * (p - 1) / (worst - 1)
 
-    parts = [_open("Predicted and actual finish by round", width, height)]
+    parts = [_open("Predicted and actual finish by round", width, height, "season")]
     for p in (1, 5, 10, 15, 20):
         parts.append(f'<line class="gridline" x1="{pad_l}" y1="{y(p):.1f}" x2="{width - pad_r}" y2="{y(p):.1f}" />')
         parts.append(f'<text class="axis" x="{pad_l - 8}" y="{y(p) + 4:.1f}" text-anchor="end">{p}</text>')
     for i, e in enumerate(entries):
-        parts.append(f'<text class="axis" x="{x(i):.1f}" y="{height - 6}" text-anchor="middle">{e.race.rnd}</text>')
+        parts.append(f'<text class="axis{" odd" if i % 2 else ""}" x="{x(i):.1f}" y="{height - 6}" text-anchor="middle">{e.race.rnd}</text>')
     predicted = " ".join(f"{x(i):.1f},{y(e.row.pos):.1f}" for i, e in enumerate(entries))
     parts.append(f'<polyline class="pred" points="{predicted}" />')
     segment: list[str] = []

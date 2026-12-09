@@ -1,4 +1,4 @@
-"""1200x630 link-preview image per race: the predicted podium, and the result once it's in."""
+"""1200x630 link-preview image per race and sprint: the predicted podium, and the result once it's in."""
 from __future__ import annotations
 
 import hashlib
@@ -50,10 +50,10 @@ def render(race: data.Race) -> Image.Image:
     draw.rectangle([0, 0, SIZE[0], 10], fill=ACCENT)
 
     wordmark(draw, (PAD, 40), 38)
-    eyebrow = f"ROUND {race.rnd} · {race.season}"
+    eyebrow = f"{'SPRINT · ' if race.is_sprint else ''}ROUND {race.rnd} · {race.season}"
     draw.text((SIZE[0] - PAD, 52), eyebrow, font=_font("Medium", 26), fill=INK_3, anchor="ra")
 
-    name = race.name.upper()
+    name = (race.name.replace(" Grand Prix", " Sprint") if race.is_sprint else race.name).upper()
     draw.text((PAD, 104), name, font=_fit(draw, name, "Bold", 84, SIZE[0] - 2 * PAD), fill=INK)
 
     gap, top, bottom = 24, 270, 500
@@ -116,7 +116,7 @@ def _inputs(race: data.Race) -> str:
     podium = [(r.pos, r.code, r.color, r.win, r.finish, r.finish_text) for r in race.podium]
     verdict = race.verdict.lines[0] if race.verdict is not None else None
     fav = (race.favourite.code, race.favourite.win)
-    parts = (race.season, race.rnd, race.name, podium, verdict, race.winner, fav)
+    parts = (race.season, race.rnd, race.name, podium, verdict, race.winner, fav) + (("sprint",) if race.is_sprint else ())
     return hashlib.sha1(repr(parts).encode()).hexdigest()
 
 

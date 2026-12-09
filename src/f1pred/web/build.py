@@ -63,6 +63,8 @@ def build_site(out_dir: Path | None = None,
     def image(item: data.Race | data.Review) -> None:
         save = share.save_review if isinstance(item, data.Review) else share.save
         save(item, staging / item.path / "share.png", out_dir / item.path / "share.png")
+        if isinstance(item, data.Race) and item.sprint is not None:
+            share.save(item.sprint, staging / item.path / "sprint.png", out_dir / item.path / "sprint.png")
 
     try:
         _render_all(site, page, image)

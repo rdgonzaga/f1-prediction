@@ -330,3 +330,20 @@ def test_sprints_get_a_tab_their_own_round_and_resolving_links(built, tmp_path, 
     assert 'id="show-sprint"' not in alone and "<em>Sprint</em>" in alone
     assert 'class="tag">Sprint' in read(out, "races")
     test_every_internal_link_resolves(out)
+
+
+def test_sprints_get_share_images(built, tmp_path, monkeypatch):
+    from PIL import Image
+    from f1pred import sprint
+    from f1pred.web import share
+    for rnd in (2, 4):
+        path = sprint.prediction_path(2026, rnd)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        pred_frame(pre_race=True).assign(EventName=f"Race {rnd} Grand Prix", TeamName="Ferrari",
+                                         PointsPct=50.0, DriverId=IDS).to_csv(path, index=False)
+    names = []
+    monkeypatch.setattr(share, "render", lambda race: names.append(race.is_sprint) or Image.new("RGB", share.SIZE))
+    out = web.build_site(tmp_path / "site2", schedule=lambda year: pd.DataFrame())
+    assert (out / "2026" / "round-02" / "sprint.png").exists()
+    assert (out / "2026" / "round-04" / "share.png").exists()
+    assert names.count(True) == 2

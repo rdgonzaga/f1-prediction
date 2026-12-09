@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_recent.html" import recent_table %}
 {% set card = season.scorecard %}
 {% set h = season.highlights %}
 {% set n = card.races|length %}
@@ -59,6 +60,19 @@
 <section class="prose">
   <p>On average we gave the winner <strong>{{ m.model_pct|pct(0) }}%</strong>, Polymarket <strong>{{ m.market_pct|pct(0) }}%</strong>. Winner log loss, lower is better: us {{ "%.2f"|format(m.model_loss) }}, Polymarket {{ "%.2f"|format(m.market_loss) }}. {% if m.model_better %}We edge it{% else %}The market is ahead{% endif %} over {{ m.races }} races.</p>
 </section>
+{% endif %}
+
+{% set sr = season.sprint_record %}
+{% if sr %}
+<h2 class="section-title">Sprints</h2>
+<section class="scoreboard" aria-label="Sprint totals">
+  <div><b>{{ (sr.winner[0] * sr.races / 100)|round|int }}/{{ sr.races }}</b><span>winners called</span><em>grid order {{ (sr.winner[1] * sr.races / 100)|round|int }}/{{ sr.races }}</em></div>
+  <div><b>{{ sr.podium[0]|pct(0) }}%</b><span>podium spots called</span><em>grid order {{ sr.podium[1]|pct(0) }}%</em></div>
+  <div><b>{{ "%.2f"|format(sr.spearman[0]) }}</b><span>order match</span><em>grid order {{ "%.2f"|format(sr.spearman[1]) }}</em></div>
+  <div><b>{{ "%.1f"|format(sr.mae[0]) }}</b><span>places off per driver</span><em>grid order {{ "%.1f"|format(sr.mae[1]) }}</em></div>
+</section>
+{{ recent_table(season.sprints[::-1], root, tags=False) }}
+{% if season.live_sprints < sr.races %}<p class="note"><span>{% if season.live_sprints %}{{ sr.races - season.live_sprints }} of {{ sr.races }}{% else %}All{% endif %} sprint calls made after the sprint, from data available before it.</span></p>{% endif %}
 {% endif %}
 
 {% if season.complete %}

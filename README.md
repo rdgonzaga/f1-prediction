@@ -25,7 +25,7 @@ grid is out, and scores after the race. If nothing's due it tells you the next s
 work the same as on `predict`; given after the race is already predicted, they predict it again.
 
 To skip the clicking, `scripts/schedule-next.ps1` sets up a Windows task that runs
-`next --publish --notify` hourly from Saturday 12:00 to Monday 18:00 Manila time (that covers every quali and every result, including races in the Americas that end on Monday), logging to `data/next.log`. `--notify`
+`next --publish --notify` hourly from Friday 16:00 to Monday 18:00 Manila time (that covers every sprint quali, quali and result, including races in the Americas that end on Monday), logging to `data/next.log`. `--notify`
 pops a Windows toast when a step finishes or fails. Outside a race weekend it just exits. `scripts/schedule-next.ps1 -Remove` takes it off again.
 
 `--publish` also mirrors `data/raw` and the saved predictions to an orphan `data` branch, and
@@ -35,6 +35,11 @@ predicted and scored when the PC is off.
 
 After a race, `python -m f1pred score --refresh` scores it and rebuilds `site/`. Commit and push
 `site/` and GitHub deploys it about a minute later. `python -m f1pred site` rebuilds the site on its own.
+
+Sprints: `python -m f1pred sprint <season> <round>` after sprint qualifying. It reuses the race
+model with the sprint grid and SQ times, and tunes the odds on past sprints only. On 24 sprints
+(2023-2026) it's level with the sprint grid on win and podium odds and a bit worse on order.
+`sprint-backtest` reruns that check. It shows as a Sprint tab on the race page.
 
 ## Upkeep
 
@@ -62,7 +67,7 @@ kernel.
 ## Layout
 
 ```
-src/f1pred/   fetch, build, features, model, evaluate, probabilities, dnf, predict, report,
+src/f1pred/   fetch, build, features, model, evaluate, probabilities, dnf, predict, sprint, report,
               score, market, season, weekend, plotting
   web/        the website: page data, SVG charts, Jinja templates and CSS
 tests/        one test file per module, plus leakage checks in test_features.py

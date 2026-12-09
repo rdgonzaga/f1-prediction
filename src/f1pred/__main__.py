@@ -35,6 +35,15 @@ def main() -> None:
     p_pred.add_argument("--backfill", action="store_true",
                         help="Allow predicting a race that already has a result (not counted by score)")
 
+    p_sprint = sub.add_parser("sprint", help="Predict a sprint after sprint qualifying")
+    p_sprint.add_argument("season", type=int)
+    p_sprint.add_argument("event", help="Round number or event name, e.g. Miami")
+    p_sprint.add_argument("--no-refresh", action="store_true", help="Skip fetch/build")
+    p_sprint.add_argument("--backfill", action="store_true", help="Allow a sprint that already has a result")
+
+    p_sback = sub.add_parser("sprint-backtest", help="Walk-forward sprint backtest: race model, sprint-only, grid")
+    p_sback.add_argument("--seasons", type=int, nargs="+", default=[2023, 2024, 2025, 2026])
+
     p_week = sub.add_parser("weekend", help="Fetch, build, predict and report a race in one go")
     p_week.add_argument("season", type=int)
     p_week.add_argument("event", help="Round number or event name, e.g. 16")
@@ -138,6 +147,21 @@ def main() -> None:
         predict.run(args.season, args.event, refresh=not args.no_refresh,
                     penalties=predict.parse_penalties(args.penalty), pitlane=args.pitlane,
                     backfill=args.backfill, slots=predict.parse_penalties(args.grid))
+
+    if args.command == "sprint":
+        from f1pred import sprint
+        sprint.run(args.season, args.event, refresh=not args.no_refresh, backfill=args.backfill)
+
+    if args.command == "sprint-backtest":
+        from f1pred import build, sprint
+        from f1pred.features import build_features
+        feats = build_features(*build.load_processed())
+        results = sprint.backtest(feats, sprint.sprint_rows(feats), args.seasons)
+        means, noise = sprint.summarize(results)
+        print(f"{len(results['grid'])} sprints, means per sprint:")
+        print(means.round(3).to_string())
+        print("\nDifference vs sprint grid, lower is better (95% paired bootstrap):")
+        print(noise.round(3).to_string())
 
     if args.command == "weekend":
         from f1pred import predict, weekend

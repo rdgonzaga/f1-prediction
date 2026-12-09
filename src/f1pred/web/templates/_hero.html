@@ -2,7 +2,7 @@
 <section class="hero">
   <div class="wrap">
     <div class="hero-text">
-      <p class="kick">{% if kicker %}<em>{{ kicker }}</em>{% endif %}Round {{ race.rnd }} · {{ race.season }}{% if race.location %} · {{ race.location|title }}{% endif %}</p>
+      <p class="kick">{% if kicker %}<em>{{ kicker }}</em>{% endif %}{% if race.is_sprint %}<em>Sprint</em>{% endif %}Round {{ race.rnd }} · {{ race.season }}{% if race.location %} · {{ race.location|title }}{% endif %}</p>
       <h1>{% if link %}<a href="{{ root }}{{ race.path }}">{{ race.name }}</a>{% else %}{{ race.name }}{% endif %}</h1>
       <p class="summary">{{ race.summary }}</p>
       <ul class="stats">

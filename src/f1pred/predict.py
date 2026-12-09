@@ -4,7 +4,7 @@ from __future__ import annotations
 import fastf1
 import pandas as pd
 
-from f1pred import build, config, dnf, fetch, grid, probabilities, score
+from f1pred import build, config, dnf, fetch, grid, probabilities, score, speeds
 from f1pred import model as ranker
 from f1pred.features import build_features
 
@@ -120,6 +120,14 @@ def guard_saved_prediction(csv_path, already_run: bool) -> None:
         )
 
 
+def refresh_speeds(season: int, rnd: int) -> None:
+    """An OpenF1 outage leaves the clipping feature blank rather than blocking the prediction."""
+    try:
+        speeds.fetch(build.load_processed()[0], force={(season, rnd)})
+    except Exception as exc:
+        print(f"Speed traps not updated (OpenF1): {exc}")
+
+
 def run(season: int, event: str, refresh: bool = True, penalties: dict[str, int] | None = None,
         pitlane: list[str] | None = None, backfill: bool = False,
         slots: dict[str, int] | None = None, auto_grid: bool = True) -> pd.DataFrame:
@@ -127,6 +135,7 @@ def run(season: int, event: str, refresh: bool = True, penalties: dict[str, int]
     if refresh:
         fetch.run([season], rounds=[rnd])
         build.run()
+        refresh_speeds(season, rnd)
 
     penalties = penalties or {}
     pitlane = {d.upper() for d in pitlane or []}

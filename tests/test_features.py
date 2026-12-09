@@ -183,3 +183,19 @@ def test_fast_driver_starting_at_the_back_is_out_of_position():
     row = feats[(feats["Season"] == 2026) & (feats["RoundNumber"] == 3) & (feats["Abbreviation"] == "D00")].iloc[0]
     assert row["ExpectedRank"] <= 2
     assert row["OutOfPosition"] >= last - 2
+
+
+def test_top_speed_clip_gap_uses_quali_team_mean():
+    from f1pred.features import top_speed
+    entries = pd.DataFrame({"Season": 2026, "RoundNumber": 1, "Abbreviation": ["AAA", "BBB", "CCC", "DDD"],
+                            "TeamId": ["a", "a", "b", "c"]})
+    speeds = pd.DataFrame({"Season": 2026, "RoundNumber": 1, "SessionCode": ["Q", "Q", "Q", "Q", "FP1"],
+                           "Abbreviation": ["AAA", "BBB", "CCC", "DDD", "CCC"],
+                           "SpeedST": [310.0, 314.0, 320.0, 300.0, 340.0],
+                           "SpeedI2": [300.0, 300.0, 300.0, 300.0, 300.0]})
+    out = top_speed(speeds, entries).set_index("TeamId")
+    # Clip per team: a = mean(10, 14) = 12, b = 20, c = 0; median 12.
+    assert out.loc["a", "QClipGap"] == 0
+    assert out.loc["b", "QClipGap"] == 8
+    assert out.loc["c", "QClipGap"] == -12
+    assert out.loc["b", "TopSpeedGap"] == 340 - 314

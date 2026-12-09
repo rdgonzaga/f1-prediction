@@ -118,13 +118,20 @@ def main() -> None:
             indices = evaluate.season_race_indices(feats, season, args.start_round)
             done = feats.loc[feats["FinishPosition"].notna() & (feats["RaceIdx"] < indices[0]), "RaceIdx"]
             warmup = [int(i) for i in sorted(done.unique()) if i >= 3][-probabilities.CALIBRATION_WINDOW:]
-            table = {}
+            per_race = {}
             sets = {n: FEATURE_SETS[n] for n in args.features} if args.features else {"default": FEATURES}
             for name, features in sets.items():
                 races = list(evaluate.walk_forward(feats, warmup + indices, features))
-                table[name] = probabilities.walk_forward_calibration(races, feats, warmup=len(warmup))
+                per_race[name] = probabilities.race_metrics(
+                    probabilities.rolling_probabilities(races, feats, warmup=len(warmup)))
             print("\nProbability calibration (walk-forward):")
-            print(pd.DataFrame(table).round(3).to_string())
+            print(pd.DataFrame({n: m.mean() for n, m in per_race.items()}).round(3).to_string())
+            base, *others = per_race
+            if others:
+                noise = {n: probabilities.paired_bootstrap(
+                    per_race[n]["WinnerLogLoss"] - per_race[base]["WinnerLogLoss"]) for n in others}
+                print(f"\nWinner log loss vs {base} per race (95% paired bootstrap):")
+                print(pd.DataFrame(noise).T.round(3).to_string())
 
     if args.command == "predict":
         from f1pred import predict

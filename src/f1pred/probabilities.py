@@ -106,7 +106,7 @@ def rolling_probabilities(races: list[pd.DataFrame], feats: pd.DataFrame | None 
     return out
 
 
-def calibration_report(scored: list[pd.DataFrame]) -> dict[str, float]:
+def race_metrics(scored: list[pd.DataFrame]) -> pd.DataFrame:
     rows = []
     for race in scored:
         actual = race["FinishPosition"].rank(method="first")
@@ -123,7 +123,20 @@ def calibration_report(scored: list[pd.DataFrame]) -> dict[str, float]:
             row["OopPointsBrier"] = ((race.loc[oop, "PointsPct"] / 100 - (actual[oop] <= 10)) ** 2).mean()
             row["OopFinishMAE"] = (race.loc[oop, "PredictedPosition"] - actual[oop]).abs().mean()
         rows.append(row)
-    return pd.DataFrame(rows).mean().to_dict()
+    return pd.DataFrame(rows)
+
+
+def calibration_report(scored: list[pd.DataFrame]) -> dict[str, float]:
+    return race_metrics(scored).mean().to_dict()
+
+
+def paired_bootstrap(diff, n_resamples: int = 5000, seed: int = 0) -> dict[str, float]:
+    """Mean per-race difference, its 95% bootstrap range and the share of races where it's below zero."""
+    diff = np.asarray(diff, dtype=float)
+    rng = np.random.default_rng(seed)
+    means = diff[rng.integers(0, len(diff), (n_resamples, len(diff)))].mean(axis=1)
+    lo, hi = np.percentile(means, [2.5, 97.5])
+    return {"Mean": diff.mean(), "Low": lo, "High": hi, "ShareBetter": (diff < 0).mean()}
 
 
 def walk_forward_calibration(races: list[pd.DataFrame], feats: pd.DataFrame | None = None,

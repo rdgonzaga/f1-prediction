@@ -1,0 +1,23 @@
+PredictedPosition,Abbreviation,TeamName,Grid,WinPct,PodiumPct,PointsPct,ExpectedPosition,DriverId,EventName,Session,PreRace,PredictedAtUTC,RaceStartUTC,GridOverrides,GridSource,Temperature,CalibrationRaces,Warnings
+1,RUS,Mercedes,1.0,52.4,89.9,94.0,2.8,russell,Chinese Grand Prix,Sprint,False,2026-12-09 13:34:24,2026-03-14 03:00:00,,,0.26607250597988097,12,1 driver(s) without a sprint quali time
+2,ANT,Mercedes,2.0,31.5,88.6,93.9,3.0,antonelli,Chinese Grand Prix,Sprint,False,2026-12-09 13:34:24,2026-03-14 03:00:00,,,0.26607250597988097,12,1 driver(s) without a sprint quali time
+3,NOR,McLaren,3.0,9.0,55.3,93.9,4.5,norris,Chinese Grand Prix,Sprint,False,2026-12-09 13:34:24,2026-03-14 03:00:00,,,0.26607250597988097,12,1 driver(s) without a sprint quali time
+4,HAM,Ferrari,4.0,4.4,28.7,93.7,5.0,hamilton,Chinese Grand Prix,Sprint,False,2026-12-09 13:34:24,2026-03-14 03:00:00,,,0.26607250597988097,12,1 driver(s) without a sprint quali time
+5,LEC,Ferrari,6.0,0.9,10.9,89.0,6.5,leclerc,Chinese Grand Prix,Sprint,False,2026-12-09 13:34:24,2026-03-14 03:00:00,,,0.26607250597988097,12,1 driver(s) without a sprint quali time
+6,PIA,McLaren,5.0,0.8,12.8,87.9,6.7,piastri,Chinese Grand Prix,Sprint,False,2026-12-09 13:34:24,2026-03-14 03:00:00,,,0.26607250597988097,12,1 driver(s) without a sprint quali time
+7,VER,Red Bull Racing,8.0,0.4,4.2,67.6,8.2,max_verstappen,Chinese Grand Prix,Sprint,False,2026-12-09 13:34:24,2026-03-14 03:00:00,,,0.26607250597988097,12,1 driver(s) without a sprint quali time
+8,GAS,Alpine,7.0,0.2,5.7,47.1,9.3,gasly,Chinese Grand Prix,Sprint,False,2026-12-09 13:34:24,2026-03-14 03:00:00,,,0.26607250597988097,12,1 driver(s) without a sprint quali time
+9,BEA,Haas F1 Team,9.0,0.1,0.9,32.4,10.3,bearman,Chinese Grand Prix,Sprint,False,2026-12-09 13:34:24,2026-03-14 03:00:00,,,0.26607250597988097,12,1 driver(s) without a sprint quali time
+10,HAD,Red Bull Racing,10.0,0.1,0.8,25.5,10.9,hadjar,Chinese Grand Prix,Sprint,False,2026-12-09 13:34:24,2026-03-14 03:00:00,,,0.26607250597988097,12,1 driver(s) without a sprint quali time
+11,HUL,Audi,11.0,0.1,0.5,18.0,11.8,hulkenberg,Chinese Grand Prix,Sprint,False,2026-12-09 13:34:24,2026-03-14 03:00:00,,,0.26607250597988097,12,1 driver(s) without a sprint quali time
+12,OCO,Haas F1 Team,12.0,0.0,0.5,15.8,12.1,ocon,Chinese Grand Prix,Sprint,False,2026-12-09 13:34:24,2026-03-14 03:00:00,,,0.26607250597988097,12,1 driver(s) without a sprint quali time
+13,BOR,Audi,14.0,0.0,0.3,10.1,13.1,bortoleto,Chinese Grand Prix,Sprint,False,2026-12-09 13:34:24,2026-03-14 03:00:00,,,0.26607250597988097,12,1 driver(s) without a sprint quali time
+14,LIN,Racing Bulls,15.0,0.0,0.2,8.1,13.7,arvid_lindblad,Chinese Grand Prix,Sprint,False,2026-12-09 13:34:24,2026-03-14 03:00:00,,,0.26607250597988097,12,1 driver(s) without a sprint quali time
+15,COL,Alpine,16.0,0.0,0.3,8.1,13.7,colapinto,Chinese Grand Prix,Sprint,False,2026-12-09 13:34:24,2026-03-14 03:00:00,,,0.26607250597988097,12,1 driver(s) without a sprint quali time
+16,LAW,Racing Bulls,13.0,0.0,0.2,7.3,13.9,lawson,Chinese Grand Prix,Sprint,False,2026-12-09 13:34:24,2026-03-14 03:00:00,,,0.26607250597988097,12,1 driver(s) without a sprint quali time
+17,SAI,Williams,17.0,0.0,0.1,3.4,15.7,sainz,Chinese Grand Prix,Sprint,False,2026-12-09 13:34:24,2026-03-14 03:00:00,,,0.26607250597988097,12,1 driver(s) without a sprint quali time
+18,ALB,Williams,22.0,0.0,0.1,1.8,16.8,albon,Chinese Grand Prix,Sprint,False,2026-12-09 13:34:24,2026-03-14 03:00:00,,,0.26607250597988097,12,1 driver(s) without a sprint quali time
+19,PER,Cadillac,21.0,0.0,0.0,0.9,18.0,perez,Chinese Grand Prix,Sprint,False,2026-12-09 13:34:24,2026-03-14 03:00:00,,,0.26607250597988097,12,1 driver(s) without a sprint quali time
+20,STR,Aston Martin,19.0,0.0,0.0,0.6,18.6,stroll,Chinese Grand Prix,Sprint,False,2026-12-09 13:34:24,2026-03-14 03:00:00,,,0.26607250597988097,12,1 driver(s) without a sprint quali time
+21,ALO,Aston Martin,18.0,0.0,0.0,0.5,18.7,alonso,Chinese Grand Prix,Sprint,False,2026-12-09 13:34:24,2026-03-14 03:00:00,,,0.26607250597988097,12,1 driver(s) without a sprint quali time
+22,BOT,Cadillac,20.0,0.0,0.0,0.3,19.5,bottas,Chinese Grand Prix,Sprint,False,2026-12-09 13:34:24,2026-03-14 03:00:00,,,0.26607250597988097,12,1 driver(s) without a sprint quali time

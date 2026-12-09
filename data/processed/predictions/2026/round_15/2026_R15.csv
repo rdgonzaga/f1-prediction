@@ -1,23 +1,23 @@
 PredictedPosition,Abbreviation,TeamName,Grid,WinPct,PodiumPct,PointsPct,DnfPct,ExpectedPosition,DriverId,EventName,PreRace,PredictedAtUTC,RaceStartUTC,GridOverrides,GridSource,Temperature,CalibrationRaces,Warnings,Republished
-1,RUS,Mercedes,1.0,66.9,88.8,93.5,6.7,2.5,russell,Azerbaijan Grand Prix,True,2026-12-09 06:57:31,2026-09-26 11:00:00,,official,0.4466835921509631,12,,True
-2,PIA,McLaren,3.0,6.8,42.1,91.0,8.1,5.6,piastri,Azerbaijan Grand Prix,True,2026-12-09 06:57:31,2026-09-26 11:00:00,,official,0.4466835921509631,12,,True
-3,HAD,Red Bull Racing,4.0,4.2,33.1,88.7,8.7,6.4,hadjar,Azerbaijan Grand Prix,True,2026-12-09 06:57:31,2026-09-26 11:00:00,,official,0.4466835921509631,12,,True
-4,LEC,Ferrari,2.0,8.9,39.2,88.2,6.6,6.6,leclerc,Azerbaijan Grand Prix,True,2026-12-09 06:57:31,2026-09-26 11:00:00,,official,0.4466835921509631,12,,True
-5,NOR,McLaren,5.0,2.4,22.0,83.2,10.1,7.4,norris,Azerbaijan Grand Prix,True,2026-12-09 06:57:31,2026-09-26 11:00:00,,official,0.4466835921509631,12,,True
-6,ANT,Mercedes,16.0,1.5,11.6,73.4,18.1,8.9,antonelli,Azerbaijan Grand Prix,True,2026-12-09 06:57:31,2026-09-26 11:00:00,,official,0.4466835921509631,12,,True
-7,VER,Red Bull Racing,8.0,1.7,12.6,77.4,14.2,8.3,max_verstappen,Azerbaijan Grand Prix,True,2026-12-09 06:57:31,2026-09-26 11:00:00,,official,0.4466835921509631,12,,True
-8,HAM,Ferrari,6.0,2.4,15.9,80.8,10.0,7.8,hamilton,Azerbaijan Grand Prix,True,2026-12-09 06:57:31,2026-09-26 11:00:00,,official,0.4466835921509631,12,,True
-9,GAS,Alpine,7.0,1.4,10.7,70.5,9.0,8.9,gasly,Azerbaijan Grand Prix,True,2026-12-09 06:57:31,2026-09-26 11:00:00,,official,0.4466835921509631,12,,True
-10,COL,Alpine,9.0,0.8,4.0,42.9,11.3,11.3,colapinto,Azerbaijan Grand Prix,True,2026-12-09 06:57:31,2026-09-26 11:00:00,,official,0.4466835921509631,12,,True
-11,LAW,Racing Bulls,11.0,0.4,3.5,40.7,11.6,11.6,lawson,Azerbaijan Grand Prix,True,2026-12-09 06:57:31,2026-09-26 11:00:00,,official,0.4466835921509631,12,,True
-12,SAI,Williams,14.0,0.6,2.5,28.8,17.4,13.0,sainz,Azerbaijan Grand Prix,True,2026-12-09 06:57:31,2026-09-26 11:00:00,,official,0.4466835921509631,12,,True
-13,BEA,Haas F1 Team,10.0,0.6,3.1,31.1,12.1,12.5,bearman,Azerbaijan Grand Prix,True,2026-12-09 06:57:31,2026-09-26 11:00:00,,official,0.4466835921509631,12,,True
-14,ALB,Williams,12.0,0.3,3.1,30.6,12.7,12.5,albon,Azerbaijan Grand Prix,True,2026-12-09 06:57:31,2026-09-26 11:00:00,,official,0.4466835921509631,12,,True
-15,LIN,Racing Bulls,15.0,0.2,2.2,22.1,21.4,13.9,arvid_lindblad,Azerbaijan Grand Prix,True,2026-12-09 06:57:31,2026-09-26 11:00:00,,official,0.4466835921509631,12,,True
-16,OCO,Haas F1 Team,13.0,0.2,1.7,22.1,16.0,13.7,ocon,Azerbaijan Grand Prix,True,2026-12-09 06:57:31,2026-09-26 11:00:00,,official,0.4466835921509631,12,,True
-17,HUL,Audi,18.0,0.1,0.8,11.7,22.2,15.4,hulkenberg,Azerbaijan Grand Prix,True,2026-12-09 06:57:31,2026-09-26 11:00:00,,official,0.4466835921509631,12,,True
-18,BOR,Audi,17.0,0.4,1.3,10.1,19.0,15.5,bortoleto,Azerbaijan Grand Prix,True,2026-12-09 06:57:31,2026-09-26 11:00:00,,official,0.4466835921509631,12,,True
-19,BOT,Cadillac,19.0,0.3,1.4,5.0,28.8,17.1,bottas,Azerbaijan Grand Prix,True,2026-12-09 06:57:31,2026-09-26 11:00:00,,official,0.4466835921509631,12,,True
-20,STR,Aston Martin,22.0,0.0,0.2,2.9,43.6,18.2,stroll,Azerbaijan Grand Prix,True,2026-12-09 06:57:31,2026-09-26 11:00:00,,official,0.4466835921509631,12,,True
-21,ALO,Aston Martin,21.0,0.0,0.2,2.8,39.9,18.1,alonso,Azerbaijan Grand Prix,True,2026-12-09 06:57:31,2026-09-26 11:00:00,,official,0.4466835921509631,12,,True
-22,PER,Cadillac,20.0,0.0,0.2,2.6,32.7,17.9,perez,Azerbaijan Grand Prix,True,2026-12-09 06:57:31,2026-09-26 11:00:00,,official,0.4466835921509631,12,,True
+1,RUS,Mercedes,1.0,72.5,89.3,93.5,6.7,2.4,russell,Azerbaijan Grand Prix,True,2026-12-09 12:34:55,2026-09-26 11:00:00,,official,0.4216965034285822,12,,True
+2,PIA,McLaren,3.0,5.1,37.8,89.8,8.1,6.0,piastri,Azerbaijan Grand Prix,True,2026-12-09 12:34:55,2026-09-26 11:00:00,,official,0.4216965034285822,12,,True
+3,NOR,McLaren,5.0,2.3,26.3,86.0,10.1,6.8,norris,Azerbaijan Grand Prix,True,2026-12-09 12:34:55,2026-09-26 11:00:00,,official,0.4216965034285822,12,,True
+4,LEC,Ferrari,2.0,8.4,40.6,88.7,6.6,6.5,leclerc,Azerbaijan Grand Prix,True,2026-12-09 12:34:55,2026-09-26 11:00:00,,official,0.4216965034285822,12,,True
+5,HAD,Red Bull Racing,4.0,2.9,28.7,84.9,8.7,7.0,hadjar,Azerbaijan Grand Prix,True,2026-12-09 12:34:55,2026-09-26 11:00:00,,official,0.4216965034285822,12,,True
+6,VER,Red Bull Racing,8.0,1.3,13.8,78.1,14.2,8.2,max_verstappen,Azerbaijan Grand Prix,True,2026-12-09 12:34:55,2026-09-26 11:00:00,,official,0.4216965034285822,12,,True
+7,ANT,Mercedes,16.0,1.3,12.8,74.6,18.1,8.7,antonelli,Azerbaijan Grand Prix,True,2026-12-09 12:34:55,2026-09-26 11:00:00,,official,0.4216965034285822,12,,True
+8,HAM,Ferrari,6.0,1.7,13.9,75.7,10.0,8.4,hamilton,Azerbaijan Grand Prix,True,2026-12-09 12:34:55,2026-09-26 11:00:00,,official,0.4216965034285822,12,,True
+9,GAS,Alpine,7.0,1.1,10.8,69.4,9.0,8.9,gasly,Azerbaijan Grand Prix,True,2026-12-09 12:34:55,2026-09-26 11:00:00,,official,0.4216965034285822,12,,True
+10,COL,Alpine,9.0,0.7,4.5,44.7,11.3,11.2,colapinto,Azerbaijan Grand Prix,True,2026-12-09 12:34:55,2026-09-26 11:00:00,,official,0.4216965034285822,12,,True
+11,BEA,Haas F1 Team,10.0,0.6,4.0,38.1,12.1,11.8,bearman,Azerbaijan Grand Prix,True,2026-12-09 12:34:55,2026-09-26 11:00:00,,official,0.4216965034285822,12,,True
+12,LAW,Racing Bulls,11.0,0.3,3.5,37.0,11.6,11.9,lawson,Azerbaijan Grand Prix,True,2026-12-09 12:34:55,2026-09-26 11:00:00,,official,0.4216965034285822,12,,True
+13,ALB,Williams,12.0,0.2,3.3,32.6,12.7,12.4,albon,Azerbaijan Grand Prix,True,2026-12-09 12:34:55,2026-09-26 11:00:00,,official,0.4216965034285822,12,,True
+14,LIN,Racing Bulls,15.0,0.2,2.4,24.2,21.4,13.7,arvid_lindblad,Azerbaijan Grand Prix,True,2026-12-09 12:34:55,2026-09-26 11:00:00,,official,0.4216965034285822,12,,True
+15,SAI,Williams,14.0,0.5,2.1,23.4,17.4,13.6,sainz,Azerbaijan Grand Prix,True,2026-12-09 12:34:55,2026-09-26 11:00:00,,official,0.4216965034285822,12,,True
+16,OCO,Haas F1 Team,13.0,0.2,2.0,23.5,16.0,13.5,ocon,Azerbaijan Grand Prix,True,2026-12-09 12:34:55,2026-09-26 11:00:00,,official,0.4216965034285822,12,,True
+17,HUL,Audi,18.0,0.1,0.9,12.4,22.2,15.3,hulkenberg,Azerbaijan Grand Prix,True,2026-12-09 12:34:55,2026-09-26 11:00:00,,official,0.4216965034285822,12,,True
+18,BOR,Audi,17.0,0.4,1.5,11.8,19.0,15.2,bortoleto,Azerbaijan Grand Prix,True,2026-12-09 12:34:55,2026-09-26 11:00:00,,official,0.4216965034285822,12,,True
+19,BOT,Cadillac,19.0,0.3,1.4,4.2,28.8,17.3,bottas,Azerbaijan Grand Prix,True,2026-12-09 12:34:55,2026-09-26 11:00:00,,official,0.4216965034285822,12,,True
+20,STR,Aston Martin,22.0,0.0,0.2,3.1,43.6,18.0,stroll,Azerbaijan Grand Prix,True,2026-12-09 12:34:55,2026-09-26 11:00:00,,official,0.4216965034285822,12,,True
+21,ALO,Aston Martin,21.0,0.0,0.2,3.0,39.9,18.0,alonso,Azerbaijan Grand Prix,True,2026-12-09 12:34:55,2026-09-26 11:00:00,,official,0.4216965034285822,12,,True
+22,PER,Cadillac,20.0,0.0,0.1,1.6,32.7,18.3,perez,Azerbaijan Grand Prix,True,2026-12-09 12:34:55,2026-09-26 11:00:00,,official,0.4216965034285822,12,,True

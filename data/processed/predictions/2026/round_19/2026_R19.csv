@@ -1,23 +1,23 @@
 PredictedPosition,Abbreviation,TeamName,Grid,WinPct,PodiumPct,PointsPct,DnfPct,ExpectedPosition,DriverId,EventName,PreRace,PredictedAtUTC,RaceStartUTC,GridOverrides,GridSource,Temperature,CalibrationRaces,Warnings,Republished
-1,HAM,Ferrari,1.0,64.5,89.5,94.4,5.8,2.4,hamilton,Mexico City Grand Prix,True,2026-12-09 06:58:24,2026-11-01 20:00:00,,official,0.3548133892335754,12,,True
-2,LEC,Ferrari,3.0,10.9,58.4,93.6,6.5,4.1,leclerc,Mexico City Grand Prix,True,2026-12-09 06:58:24,2026-11-01 20:00:00,,official,0.3548133892335754,12,,True
-3,RUS,Mercedes,2.0,12.3,58.2,93.8,6.4,4.5,russell,Mexico City Grand Prix,True,2026-12-09 06:58:24,2026-11-01 20:00:00,,official,0.3548133892335754,12,,True
-4,VER,Red Bull Racing,5.0,3.1,26.3,90.5,9.4,6.0,max_verstappen,Mexico City Grand Prix,True,2026-12-09 06:58:24,2026-11-01 20:00:00,,official,0.3548133892335754,12,,True
-5,NOR,McLaren,6.0,2.9,19.5,89.9,9.8,6.3,norris,Mexico City Grand Prix,True,2026-12-09 06:58:24,2026-11-01 20:00:00,,official,0.3548133892335754,12,,True
-6,ANT,Mercedes,4.0,3.0,26.7,93.1,6.7,6.1,antonelli,Mexico City Grand Prix,True,2026-12-09 06:58:24,2026-11-01 20:00:00,,official,0.3548133892335754,12,,True
-7,HAD,Red Bull Racing,7.0,1.3,10.2,89.5,9.8,7.4,hadjar,Mexico City Grand Prix,True,2026-12-09 06:58:24,2026-11-01 20:00:00,,official,0.3548133892335754,12,,True
-8,PIA,McLaren,12.0,0.2,2.0,64.8,14.7,10.6,piastri,Mexico City Grand Prix,True,2026-12-09 06:58:24,2026-11-01 20:00:00,,official,0.3548133892335754,12,,True
-9,HUL,Audi,10.0,0.4,1.9,61.0,12.0,10.6,hulkenberg,Mexico City Grand Prix,True,2026-12-09 06:58:24,2026-11-01 20:00:00,,official,0.3548133892335754,12,,True
-10,GAS,Alpine,9.0,0.4,1.5,57.6,11.2,10.8,gasly,Mexico City Grand Prix,True,2026-12-09 06:58:24,2026-11-01 20:00:00,,official,0.3548133892335754,12,,True
-11,LIN,Racing Bulls,8.0,0.1,1.3,50.9,11.0,11.1,arvid_lindblad,Mexico City Grand Prix,True,2026-12-09 06:58:24,2026-11-01 20:00:00,,official,0.3548133892335754,12,,True
-12,COL,Alpine,11.0,0.0,0.7,35.5,12.8,12.3,colapinto,Mexico City Grand Prix,True,2026-12-09 06:58:24,2026-11-01 20:00:00,,official,0.3548133892335754,12,,True
-13,BOR,Audi,13.0,0.0,0.5,21.7,13.5,13.5,bortoleto,Mexico City Grand Prix,True,2026-12-09 06:58:24,2026-11-01 20:00:00,,official,0.3548133892335754,12,,True
-14,BEA,Haas F1 Team,14.0,0.3,0.4,15.1,15.7,14.4,bearman,Mexico City Grand Prix,True,2026-12-09 06:58:24,2026-11-01 20:00:00,,official,0.3548133892335754,12,,True
-15,SAI,Williams,15.0,0.0,0.7,12.0,18.1,14.9,sainz,Mexico City Grand Prix,True,2026-12-09 06:58:24,2026-11-01 20:00:00,,official,0.3548133892335754,12,,True
-16,ALO,Aston Martin,17.0,0.3,0.7,9.4,28.7,15.8,alonso,Mexico City Grand Prix,True,2026-12-09 06:58:24,2026-11-01 20:00:00,,official,0.3548133892335754,12,,True
-17,LAW,Racing Bulls,22.0,0.0,0.1,9.0,25.1,15.7,lawson,Mexico City Grand Prix,True,2026-12-09 06:58:24,2026-11-01 20:00:00,,official,0.3548133892335754,12,,True
-18,ALB,Williams,16.0,0.0,0.1,6.4,17.8,16.0,albon,Mexico City Grand Prix,True,2026-12-09 06:58:24,2026-11-01 20:00:00,,official,0.3548133892335754,12,,True
-19,PER,Cadillac,20.0,0.0,0.0,3.7,30.5,17.2,perez,Mexico City Grand Prix,True,2026-12-09 06:58:24,2026-11-01 20:00:00,,official,0.3548133892335754,12,,True
-20,HIR,Haas F1 Team,18.0,0.0,0.1,4.5,20.5,16.7,ryo_hirakawa,Mexico City Grand Prix,True,2026-12-09 06:58:24,2026-11-01 20:00:00,,official,0.3548133892335754,12,,True
-21,STR,Aston Martin,19.0,0.3,1.1,2.8,35.2,17.8,stroll,Mexico City Grand Prix,True,2026-12-09 06:58:24,2026-11-01 20:00:00,,official,0.3548133892335754,12,,True
-22,BOT,Cadillac,21.0,0.0,0.0,0.7,31.3,18.8,bottas,Mexico City Grand Prix,True,2026-12-09 06:58:24,2026-11-01 20:00:00,,official,0.3548133892335754,12,,True
+1,HAM,Ferrari,1.0,54.8,87.2,94.4,5.8,2.7,hamilton,Mexico City Grand Prix,True,2026-12-09 12:35:31,2026-11-01 20:00:00,,official,0.3548133892335754,12,,True
+2,LEC,Ferrari,3.0,15.4,60.5,93.6,6.5,3.9,leclerc,Mexico City Grand Prix,True,2026-12-09 12:35:31,2026-11-01 20:00:00,,official,0.3548133892335754,12,,True
+3,RUS,Mercedes,2.0,12.6,52.0,93.8,6.4,4.8,russell,Mexico City Grand Prix,True,2026-12-09 12:35:31,2026-11-01 20:00:00,,official,0.3548133892335754,12,,True
+4,VER,Red Bull Racing,5.0,5.4,31.7,90.5,9.4,5.5,max_verstappen,Mexico City Grand Prix,True,2026-12-09 12:35:31,2026-11-01 20:00:00,,official,0.3548133892335754,12,,True
+5,ANT,Mercedes,4.0,4.5,29.6,93.3,6.7,5.7,antonelli,Mexico City Grand Prix,True,2026-12-09 12:35:31,2026-11-01 20:00:00,,official,0.3548133892335754,12,,True
+6,NOR,McLaren,6.0,3.5,19.2,90.0,9.8,6.3,norris,Mexico City Grand Prix,True,2026-12-09 12:35:31,2026-11-01 20:00:00,,official,0.3548133892335754,12,,True
+7,HAD,Red Bull Racing,7.0,1.7,10.1,89.8,9.8,7.3,hadjar,Mexico City Grand Prix,True,2026-12-09 12:35:31,2026-11-01 20:00:00,,official,0.3548133892335754,12,,True
+8,PIA,McLaren,12.0,0.2,2.1,73.5,14.7,10.2,piastri,Mexico City Grand Prix,True,2026-12-09 12:35:31,2026-11-01 20:00:00,,official,0.3548133892335754,12,,True
+9,HUL,Audi,10.0,0.4,1.4,55.0,12.0,11.1,hulkenberg,Mexico City Grand Prix,True,2026-12-09 12:35:31,2026-11-01 20:00:00,,official,0.3548133892335754,12,,True
+10,GAS,Alpine,9.0,0.4,1.1,49.4,11.2,11.4,gasly,Mexico City Grand Prix,True,2026-12-09 12:35:31,2026-11-01 20:00:00,,official,0.3548133892335754,12,,True
+11,LIN,Racing Bulls,8.0,0.1,1.0,47.6,11.0,11.4,arvid_lindblad,Mexico City Grand Prix,True,2026-12-09 12:35:31,2026-11-01 20:00:00,,official,0.3548133892335754,12,,True
+12,COL,Alpine,11.0,0.0,0.5,29.7,12.8,12.8,colapinto,Mexico City Grand Prix,True,2026-12-09 12:35:31,2026-11-01 20:00:00,,official,0.3548133892335754,12,,True
+13,BOR,Audi,13.0,0.0,0.5,27.0,13.5,13.1,bortoleto,Mexico City Grand Prix,True,2026-12-09 12:35:31,2026-11-01 20:00:00,,official,0.3548133892335754,12,,True
+14,SAI,Williams,15.0,0.0,0.7,17.3,18.1,14.3,sainz,Mexico City Grand Prix,True,2026-12-09 12:35:31,2026-11-01 20:00:00,,official,0.3548133892335754,12,,True
+15,BEA,Haas F1 Team,14.0,0.3,0.4,15.6,15.7,14.4,bearman,Mexico City Grand Prix,True,2026-12-09 12:35:31,2026-11-01 20:00:00,,official,0.3548133892335754,12,,True
+16,LAW,Racing Bulls,22.0,0.0,0.1,10.5,25.1,15.6,lawson,Mexico City Grand Prix,True,2026-12-09 12:35:31,2026-11-01 20:00:00,,official,0.3548133892335754,12,,True
+17,ALO,Aston Martin,17.0,0.3,0.6,9.4,28.7,16.0,alonso,Mexico City Grand Prix,True,2026-12-09 12:35:31,2026-11-01 20:00:00,,official,0.3548133892335754,12,,True
+18,ALB,Williams,16.0,0.0,0.1,7.3,17.8,15.9,albon,Mexico City Grand Prix,True,2026-12-09 12:35:31,2026-11-01 20:00:00,,official,0.3548133892335754,12,,True
+19,HIR,Haas F1 Team,18.0,0.0,0.0,4.4,20.5,16.8,ryo_hirakawa,Mexico City Grand Prix,True,2026-12-09 12:35:31,2026-11-01 20:00:00,,official,0.3548133892335754,12,,True
+20,PER,Cadillac,20.0,0.0,0.0,4.2,30.5,17.3,perez,Mexico City Grand Prix,True,2026-12-09 12:35:31,2026-11-01 20:00:00,,official,0.3548133892335754,12,,True
+21,STR,Aston Martin,19.0,0.3,1.1,2.7,35.2,17.9,stroll,Mexico City Grand Prix,True,2026-12-09 12:35:31,2026-11-01 20:00:00,,official,0.3548133892335754,12,,True
+22,BOT,Cadillac,21.0,0.0,0.0,1.1,31.3,18.6,bottas,Mexico City Grand Prix,True,2026-12-09 12:35:31,2026-11-01 20:00:00,,official,0.3548133892335754,12,,True

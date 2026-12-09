@@ -31,6 +31,7 @@ def run(season: int, event: str, penalties: dict[str, int] | None = None, pitlan
         waited += poll_minutes
 
     build.run()
+    predict.refresh_speeds(season, rnd)
     predict.run(season, str(rnd), refresh=False, penalties=penalties, pitlane=pitlane, slots=slots)
     page = report.run(season, rnd)
     web.build_site()

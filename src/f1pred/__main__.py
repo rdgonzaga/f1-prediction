@@ -44,6 +44,15 @@ def main() -> None:
     p_sback = sub.add_parser("sprint-backtest", help="Walk-forward sprint backtest: race model, sprint-only, grid")
     p_sback.add_argument("--seasons", type=int, nargs="+", default=[2023, 2024, 2025, 2026])
 
+    p_quali = sub.add_parser("quali", help="Predict qualifying after the last practice session")
+    p_quali.add_argument("season", type=int)
+    p_quali.add_argument("event", help="Round number or event name, e.g. Miami")
+    p_quali.add_argument("--no-refresh", action="store_true", help="Skip fetch/build")
+    p_quali.add_argument("--backfill", action="store_true", help="Allow a session that already has a result")
+
+    p_qback = sub.add_parser("quali-backtest", help="Walk-forward qualifying backtest: model vs practice order")
+    p_qback.add_argument("--seasons", type=int, nargs="+", default=[2024, 2025, 2026])
+
     p_week = sub.add_parser("weekend", help="Fetch, build, predict and report a race in one go")
     p_week.add_argument("season", type=int)
     p_week.add_argument("event", help="Round number or event name, e.g. 16")
@@ -161,6 +170,20 @@ def main() -> None:
         print(f"{len(results['grid'])} sprints, means per sprint:")
         print(means.round(3).to_string())
         print("\nDifference vs sprint grid, lower is better (95% paired bootstrap):")
+        print(noise.round(3).to_string())
+
+    if args.command == "quali":
+        from f1pred import quali
+        quali.run(args.season, args.event, refresh=not args.no_refresh, backfill=args.backfill)
+
+    if args.command == "quali-backtest":
+        from f1pred import build, quali
+        from f1pred.features import build_features
+        rows = quali.quali_rows(build_features(*build.load_processed()))
+        means, noise = quali.summarize(quali.backtest(rows, args.seasons))
+        print("Means per session:")
+        print(means.round(3).to_string())
+        print("\nDifference vs practice order, lower is better (95% paired bootstrap):")
         print(noise.round(3).to_string())
 
     if args.command == "weekend":

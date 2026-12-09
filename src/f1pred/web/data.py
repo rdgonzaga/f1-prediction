@@ -131,6 +131,12 @@ class Race:
     location: str = ""
     grid_note: str = ""
     race_utc: pd.Timestamp | None = None
+    is_sprint: bool = False
+    sprint: Race | None = None
+
+    @property
+    def points_cut(self) -> str:
+        return "8" if self.is_sprint else "10"
 
     @property
     def countdown(self) -> str:
@@ -648,6 +654,22 @@ class Site:
         return next((s for s in self.seasons if s.scorecard), None)
 
 
+def sprint_race(season: int, rnd: int, actual: pd.DataFrame, ids: dict[str, str],
+                names: dict[str, tuple[str, str]], location: str) -> Race | None:
+    from f1pred import sprint
+    path = sprint.prediction_path(season, rnd)
+    if not path.exists():
+        return None
+    if "SprintClassified" in actual:
+        actual = actual.assign(Classified=actual["SprintClassified"], FinishPosition=actual["SprintPosition"])
+    else:
+        actual = actual.iloc[0:0]
+    out = race(season, rnd, pd.read_csv(path), actual, ids, None, names, location)
+    out.is_sprint = True
+    out.notes = [n.replace("earlier races", "earlier sprints") for n in out.notes]
+    return out
+
+
 def load(predictions: list[tuple[int, int, pd.DataFrame]], entries: pd.DataFrame,
          schedule: Callable[[int], pd.DataFrame] = fetch_schedule) -> Site:
     seasons = []
@@ -662,6 +684,7 @@ def load(predictions: list[tuple[int, int, pd.DataFrame]], entries: pd.DataFrame
             location = _text(actual["Location"].iloc[0]) if "Location" in actual and not actual.empty else ""
             races.append(race(year, rnd, pred, actual, ids, market.load_market(year, rnd), names, location))
             races[-1].race_utc = _quali_utc(year, rnd, "RaceUTC")
+            races[-1].sprint = sprint_race(year, rnd, actual, ids, names, location)
         seasons.append(Season(year, races, scorecard=scorecard(year)))
     seasons[0].next_race = next_race(seasons[0].year, seasons[0].latest.rnd, schedule)
     return Site(seasons, drivers(seasons))

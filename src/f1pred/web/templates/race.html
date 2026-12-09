@@ -4,13 +4,25 @@
 {% block title %}{{ race.name }} {{ race.season }}{% endblock %}
 {% block og_description %}Predicted podium: {% for row in race.podium %}{{ row.code }} {{ row.win|pct(0) }}%{% if not loop.last %}, {% endif %}{% endfor %}. {{ race.summary }}{% endblock %}
 {% block hero %}{{ hero(race, root) }}{% endblock %}
-{% block content %}
+{% macro session(r) %}
 <h2 class="section-title">Predicted podium</h2>
-{{ podium_cards(race, root) }}
+{{ podium_cards(r, root) }}
 
-<h2 class="section-title">{% if race.pending %}Our call{% else %}Result{% endif %}</h2>
-{{ result_table(race, root) }}
-<p class="note"><span>{{ race.grid_note }}</span><a href="{{ root }}how-it-works/">How it works</a></p>
+<h2 class="section-title">{% if r.pending %}Our call{% else %}Result{% endif %}</h2>
+{{ result_table(r, root) }}
+<p class="note"><span>{{ r.grid_note }}{% if r.is_sprint and not r.live %}{{ " " if r.grid_note }}Sprint call made after the sprint, from data available before it.{% endif %}</span><a href="{{ root }}how-it-works/">How it works</a></p>
+{% endmacro %}
+{% block content %}
+{% if race.sprint %}
+<div class="sessions">
+  <input type="radio" name="session" id="show-race" checked><label for="show-race">Grand Prix</label>
+  <input type="radio" name="session" id="show-sprint"><label for="show-sprint">Sprint</label>
+  <div class="session session-race">{{ session(race) }}</div>
+  <div class="session session-sprint">{{ session(race.sprint) }}</div>
+</div>
+{% else %}
+{{ session(race) }}
+{% endif %}
 
 {% if prev_race or next_race %}
 <nav class="pager">

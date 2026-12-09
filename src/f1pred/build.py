@@ -48,11 +48,14 @@ def build_entries(results: pd.DataFrame) -> pd.DataFrame:
     results["DriverId"] = results["DriverId"].fillna(_lookup(results, ["Season", "Abbreviation"], "DriverId"))
     results["DriverId"] = results["DriverId"].fillna(_lookup(results, ["Abbreviation"], "DriverId"))
 
-    quali = results[results["SessionCode"] == "Q"]
-    quali = quali[event_cols + driver_cols + ["Position", "Q1Seconds", "Q2Seconds", "Q3Seconds"]].rename(
-        columns={"Position": "QPosition"})
-    quali["QBestSeconds"] = quali[["Q1Seconds", "Q2Seconds", "Q3Seconds"]].min(axis=1)
-    quali = quali.drop(columns=["Q1Seconds", "Q2Seconds", "Q3Seconds"])
+    def quali_session(code: str, prefix: str) -> pd.DataFrame:
+        q = results[results["SessionCode"] == code]
+        q = q[event_cols + driver_cols + ["Position", "Q1Seconds", "Q2Seconds", "Q3Seconds"]]
+        q[f"{prefix}BestSeconds"] = q[["Q1Seconds", "Q2Seconds", "Q3Seconds"]].min(axis=1)
+        return q.drop(columns=["Q1Seconds", "Q2Seconds", "Q3Seconds"]).rename(columns={"Position": f"{prefix}Position"})
+
+    quali = quali_session("Q", "Q")
+    sprint_quali = quali_session("SQ", "SQ")
 
     race = results[results["SessionCode"] == "R"]
     race = race[event_cols + driver_cols + [
@@ -60,13 +63,16 @@ def build_entries(results: pd.DataFrame) -> pd.DataFrame:
         columns={"Position": "FinishPosition", "ClassifiedPosition": "Classified", "Laps": "RaceLaps"})
 
     sprint = results[results["SessionCode"] == "S"]
-    sprint = sprint[RACE_KEYS + ["DriverId", "Position", "GridPosition"]].rename(
-        columns={"Position": "SprintPosition", "GridPosition": "SprintGrid"})
+    sprint = sprint[RACE_KEYS + ["DriverId", "Position", "GridPosition", "ClassifiedPosition"]].rename(
+        columns={"Position": "SprintPosition", "GridPosition": "SprintGrid", "ClassifiedPosition": "SprintClassified"})
 
     keys = RACE_KEYS + ["DriverId"]
-    entries = quali.merge(race, on=keys, how="outer", suffixes=("", "_r"))
-    for col in event_cols[2:] + driver_cols[1:]:
-        entries[col] = entries[col].fillna(entries.pop(f"{col}_r"))
+    entries = quali
+    # Outer joins: a sprint weekend has SQ before Q, and an upcoming race may have quali only.
+    for other in [race, sprint_quali]:
+        entries = entries.merge(other, on=keys, how="outer", suffixes=("", "_r"))
+        for col in event_cols[2:] + driver_cols[1:]:
+            entries[col] = entries[col].fillna(entries.pop(f"{col}_r"))
     entries = entries.merge(sprint, on=keys, how="left")
     entries["Location"] = entries["Location"].map(normalize_location)
     return entries.sort_values(RACE_KEYS + ["QPosition"]).reset_index(drop=True)

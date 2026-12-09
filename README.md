@@ -36,6 +36,11 @@ predicted and scored when the PC is off.
 After a race, `python -m f1pred score --refresh` scores it and rebuilds `site/`. Commit and push
 `site/` and GitHub deploys it about a minute later. `python -m f1pred site` rebuilds the site on its own.
 
+Sprints: `python -m f1pred sprint <season> <round>` after sprint qualifying. It reuses the race
+model with the sprint grid and SQ times, and tunes the odds on past sprints only. On 24 sprints
+(2023-2026) it's level with the sprint grid on win and podium odds and a bit worse on order.
+`sprint-backtest` reruns that check. It shows as a Sprint tab on the race page.
+
 ## Upkeep
 
 Each new season, add a row per team to `reference/power_units.csv`. `build` warns if one is missing.
@@ -62,7 +67,7 @@ kernel.
 ## Layout
 
 ```
-src/f1pred/   fetch, build, features, model, evaluate, probabilities, dnf, predict, report,
+src/f1pred/   fetch, build, features, model, evaluate, probabilities, dnf, predict, sprint, report,
               score, market, season, weekend, plotting
   web/        the website: page data, SVG charts, Jinja templates and CSS
 tests/        one test file per module, plus leakage checks in test_features.py

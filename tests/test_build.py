@@ -93,3 +93,12 @@ def test_upcoming_race_without_driver_id_takes_it_from_abbreviation():
 
     assert not entries.duplicated(["Season", "RoundNumber", "DriverId"]).any()
     assert entries.set_index(["RoundNumber", "Abbreviation"]).loc[(2, "A"), "DriverId"] == "alpha"
+
+
+def test_sprint_quali_times_kept_even_before_main_quali():
+    sq = [{**result_row("SQ", n, d, p), "Q1Seconds": t} for n, d, p, t in [("a", "alpha", 2.0, 81.0), ("b", "bravo", 1.0, 80.5)]]
+    entries = build_entries(pd.DataFrame(sq)).set_index("DriverId")
+
+    assert entries.loc["bravo", "SQPosition"] == 1.0
+    assert entries.loc["alpha", "SQBestSeconds"] == 81.0
+    assert entries["QPosition"].isna().all()

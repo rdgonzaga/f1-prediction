@@ -146,7 +146,7 @@ def long_run_pace(laps: pd.DataFrame) -> pd.DataFrame:
     return pace.reset_index().rename(columns={"Driver": "Abbreviation"})
 
 
-def top_speed(speeds: pd.DataFrame, entries: pd.DataFrame) -> pd.DataFrame:
+def top_speed(speeds: pd.DataFrame, entries: pd.DataFrame, quali_session: str = "Q") -> pd.DataFrame:
     """Team's best speed-trap reading this weekend (practice and quali) minus the field median, km/h."""
     if speeds.empty:
         return pd.DataFrame(columns=RACE_KEYS + ["TeamId", "TopSpeedGap", "QSpeedGap", "QClipGap", "PowerTrack"])
@@ -155,7 +155,7 @@ def top_speed(speeds: pd.DataFrame, entries: pd.DataFrame) -> pd.DataFrame:
     team = best.groupby(RACE_KEYS + ["TeamId"])["SpeedST"].max().reset_index()
     team["TopSpeedGap"] = team["SpeedST"] - team.groupby(RACE_KEYS)["SpeedST"].transform("median")
     # Qualifying only, team mean of its drivers' best: less tow noise than practice maxima.
-    q = speeds[speeds["SessionCode"].eq("Q")].merge(
+    q = speeds[speeds["SessionCode"].eq(quali_session)].merge(
         entries[RACE_KEYS + ["Abbreviation", "TeamId"]], on=RACE_KEYS + ["Abbreviation"])
     q["Clip"] = q["SpeedST"] - q["SpeedI2"]
     q = q.groupby(RACE_KEYS + ["TeamId"])[["SpeedST", "Clip"]].mean().reset_index()

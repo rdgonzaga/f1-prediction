@@ -27,12 +27,12 @@ def simulate_positions(scores, temperature: float, n_sims: int = 20_000, seed: i
 
 
 def finish_probabilities(scores: pd.Series, temperature: float, n_sims: int = 20_000, seed: int = 0,
-                         dnf_prob=None) -> pd.DataFrame:
+                         dnf_prob=None, points_top: int = 10) -> pd.DataFrame:
     pos = simulate_positions(scores, temperature, n_sims, seed, dnf_prob)
     out = pd.DataFrame({
         "WinPct": (pos == 1).mean(axis=0) * 100,
         "PodiumPct": (pos <= 3).mean(axis=0) * 100,
-        "PointsPct": (pos <= 10).mean(axis=0) * 100,
+        "PointsPct": (pos <= points_top).mean(axis=0) * 100,
         "ExpectedPosition": pos.mean(axis=0),
     }, index=scores.index)
     if dnf_prob is not None:
@@ -106,7 +106,7 @@ def rolling_probabilities(races: list[pd.DataFrame], feats: pd.DataFrame | None 
     return out
 
 
-def race_metrics(scored: list[pd.DataFrame]) -> pd.DataFrame:
+def race_metrics(scored: list[pd.DataFrame], points_top: int = 10) -> pd.DataFrame:
     rows = []
     for race in scored:
         actual = race["FinishPosition"].rank(method="first")
@@ -114,13 +114,13 @@ def race_metrics(scored: list[pd.DataFrame]) -> pd.DataFrame:
             "WinnerLogLoss": -np.log(max(race.loc[actual.idxmin(), "WinPct"] / 100, 1e-4)),
             "UniformWinnerLogLoss": np.log(len(race)),
             "PodiumBrier": ((race["PodiumPct"] / 100 - (actual <= 3)) ** 2).mean(),
-            "PointsBrier": ((race["PointsPct"] / 100 - (actual <= 10)) ** 2).mean(),
+            "PointsBrier": ((race["PointsPct"] / 100 - (actual <= points_top)) ** 2).mean(),
         }
         if "DnfPct" in race:
             row["DnfBrier"] = ((race["DnfPct"] / 100 - race["Dnf"]) ** 2).mean()
         if "OutOfPosition" in race:
             oop = race["OutOfPosition"] >= OUT_OF_POSITION
-            row["OopPointsBrier"] = ((race.loc[oop, "PointsPct"] / 100 - (actual[oop] <= 10)) ** 2).mean()
+            row["OopPointsBrier"] = ((race.loc[oop, "PointsPct"] / 100 - (actual[oop] <= points_top)) ** 2).mean()
             row["OopFinishMAE"] = (race.loc[oop, "PredictedPosition"] - actual[oop]).abs().mean()
         rows.append(row)
     return pd.DataFrame(rows)

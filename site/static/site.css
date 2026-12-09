@@ -108,6 +108,15 @@ td.big { color: var(--ink); font-weight: 700; }
 tr.cut td { border-bottom-color: var(--line-2); }
 tr.next-row td { color: var(--ink-3); }
 
+.sessions { display: flex; flex-wrap: wrap; gap: 0 4px; margin-top: 40px; }
+.sessions > input { position: absolute; opacity: 0; pointer-events: none; }
+.sessions > label { padding: 10px 14px; color: var(--ink-2); font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: .04em; cursor: pointer; box-shadow: inset 0 -3px transparent; }
+.sessions > label:hover { color: var(--ink); }
+.sessions > input:checked + label { color: var(--ink); box-shadow: inset 0 -3px var(--accent); }
+.sessions > input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 3px; }
+.session { flex-basis: 100%; }
+.session > .section-title:first-child { margin-top: 24px; }
+#show-race:not(:checked) ~ .session-race, #show-sprint:not(:checked) ~ .session-sprint { display: none; }
 .note { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin: 14px 0 0; color: var(--ink-3); font-size: 14px; }
 .note a, .prose a, .line a { color: var(--ink-2); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
 .more { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; color: var(--ink); font-weight: 600; }

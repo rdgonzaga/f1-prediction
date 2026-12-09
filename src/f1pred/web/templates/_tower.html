@@ -6,12 +6,12 @@
   {% if done %}<th class="n">Pos</th>{% endif %}
   <th class="l key">Driver</th><th class="hide-sm">Grid</th><th>Our call</th>
   {% if done %}<th>+/−</th>{% endif %}
-  <th>Win %</th><th class="hide-sm">Podium %</th><th class="hide-sm">Points %</th><th>DNF %</th>
+  <th>Win %</th><th class="hide-sm">Podium %</th><th class="hide-sm">Points %</th>{% if not race.is_sprint %}<th>DNF %</th>{% endif %}
 </tr></thead>
 <tbody>
 {% for row in (race.result_rows if done else race.rows) %}
 {% set place = row.finish if done else row.pos|string %}
-<tr{% if row.classified or not done %}{% if place in ("3", "10") %} class="cut"{% endif %}{% endif %}>
+<tr{% if row.classified or not done %}{% if place in ("3", race.points_cut) %} class="cut"{% endif %}{% endif %}>
   {% if done %}<td class="pos{% if not row.classified %} out{% endif %}">{{ row.finish if row.classified else (row.finish or "—") }}</td>{% endif %}
   <td class="drv"><i class="chip" style="--team: {{ row.color }}"></i><a href="{{ root }}drivers/{{ row.driver_id }}/">{{ row.code }}</a>{% if row.team %}<span class="tm hide-sm">{{ row.team }}</span>{% endif %}</td>
   <td class="num dim hide-sm">{{ row.grid_label }}</td>
@@ -20,7 +20,7 @@
   <td class="num big">{{ row.win|pct }}</td>
   <td class="num hide-sm">{{ row.podium|pct }}</td>
   <td class="num hide-sm">{{ row.points|pct }}</td>
-  <td class="num dim">{{ row.dnf|pct }}</td>
+  {% if not race.is_sprint %}<td class="num dim">{{ row.dnf|pct }}</td>{% endif %}
 </tr>
 {% endfor %}
 </tbody>

@@ -73,3 +73,20 @@ def test_blend_grid_prior_mixes_only_prior_columns():
     out = pb.blend_grid_prior(probs, prior, weight=0.5)
     assert out["WinPct"].tolist() == [65.0, 35.0]
     assert out["PointsPct"].tolist() == [99.0, 90.0]
+
+
+def test_paired_bootstrap_brackets_mean_and_counts_wins():
+    diff = np.array([-0.2, -0.1, 0.05, -0.3, 0.1, -0.05])
+    out = pb.paired_bootstrap(diff, n_resamples=2000)
+    assert out["Mean"] == pytest.approx(diff.mean())
+    assert out["Low"] < out["Mean"] < out["High"]
+    assert out["ShareBetter"] == pytest.approx(4 / 6)
+    assert pb.paired_bootstrap(diff, n_resamples=2000) == out
+
+
+def test_calibration_report_is_mean_of_race_metrics():
+    race = pd.DataFrame({"FinishPosition": [1, 2, 3, 4], "WinPct": [50.0, 30, 15, 5],
+                         "PodiumPct": [90.0, 80, 70, 60], "PointsPct": [100.0] * 4})
+    rows = pb.race_metrics([race, race.assign(FinishPosition=[2, 1, 3, 4])])
+    assert len(rows) == 2
+    assert pb.calibration_report([race, race.assign(FinishPosition=[2, 1, 3, 4])]) == rows.mean().to_dict()

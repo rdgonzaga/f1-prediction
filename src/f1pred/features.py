@@ -44,8 +44,8 @@ RACE_PACE_FEATURES = ["DrvRacePaceLast3", "RacePaceOop"]
 DRV_TRACK_FEATURES = ["DrvTrackGain"]
 WEEKEND_RAIN_FEATURES = ["WeekendRain", "GridXWeekendRain", "WetGainXRain"]
 
-# Weekend rain improved winner log loss in every season 2023-2026; a wet weekend makes the grid a weaker guide.
-FEATURES = QUALI_FEATURES + OOP_FEATURES + TRACK_FEATURES + WEEKEND_RAIN_FEATURES
+# Picked for the 2026 regulations: beat the old default on 2026 R4-R14 and R15-R23 (2025 cost +0.054).
+FEATURES = QUALI_FEATURES + OOP_FEATURES
 
 _PACE = QUALI_FEATURES + [
     "LongRunPct", "LongRunRank", "LongRunTeammatePct", "LongRunLaps", "SprintPosition", "SprintGain",
@@ -66,6 +66,7 @@ FEATURE_SETS = {
     "quali_oop": QUALI_FEATURES + OOP_FEATURES,
     "quali_form_practice": QUALI_FEATURES + FORM_FEATURES + PRACTICE_FEATURES + OOP_FEATURES,
     "quali_oop_track": QUALI_FEATURES + OOP_FEATURES + TRACK_FEATURES,
+    "track_rain": QUALI_FEATURES + OOP_FEATURES + TRACK_FEATURES + WEEKEND_RAIN_FEATURES,
     "base_wet": FEATURES + WET_FEATURES,
     "base_drvtrack": FEATURES + DRV_TRACK_FEATURES,
     "base_wetpace": FEATURES + WET_PACE_FEATURES,

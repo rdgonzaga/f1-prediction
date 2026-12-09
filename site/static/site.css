@@ -103,6 +103,7 @@ td.go::after { content: "\203A"; color: var(--ink-3); font-size: 18px; line-heig
 tbody tr:hover td.go::after { color: var(--accent); }
 i.chip { display: inline-block; width: 4px; height: 18px; margin-right: 12px; border-radius: 2px; background: var(--team); vertical-align: -3px; }
 td.dim { color: var(--ink-3); }
+.tag { margin-left: 8px; padding: 1px 6px; border: 1px solid var(--line-2); color: var(--ink-3); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; vertical-align: 2px; }
 .only-sm { display: none; }
 td.big { color: var(--ink); font-weight: 700; }
 tr.cut td { border-bottom-color: var(--line-2); }
@@ -131,6 +132,7 @@ tr.next-row td { color: var(--ink-3); }
 .scoreboard b { display: block; font: 700 30px var(--mono); }
 .scoreboard span { color: var(--ink-2); font-size: 14px; white-space: nowrap; }
 .scoreboard em { display: block; margin-top: 4px; color: var(--ink-3); font-style: normal; font-size: 13px; white-space: nowrap; }
+.scoreboard + .tbl { margin-top: 8px; }
 .calls { grid-template-columns: 1fr 1fr; }
 .call-list { margin: 12px 0 0; padding: 0; list-style: none; color: var(--ink-2); font-size: 14px; }
 .call-list li { border-bottom: 1px solid var(--line); }

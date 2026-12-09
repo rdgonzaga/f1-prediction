@@ -133,6 +133,7 @@ class Race:
     race_utc: pd.Timestamp | None = None
     is_sprint: bool = False
     sprint: Race | None = None
+    scores: dict[str, float] | None = None
 
     @property
     def points_cut(self) -> str:
@@ -187,6 +188,11 @@ class Race:
     @property
     def path(self) -> str:
         return f"{self.season}/round-{self.rnd:02d}/"
+
+    @property
+    def href(self) -> str:
+        """Link that opens the sprint tab when this is a sprint shown under its Grand Prix."""
+        return self.path + ("#sprint" if self.is_sprint else "")
 
     @property
     def pending(self) -> bool:
@@ -468,7 +474,7 @@ class Season:
 
     @property
     def scored(self) -> list[Race]:
-        return [r for r in self.races if not r.pending]
+        return [r for r in self.races if not r.pending and not r.is_sprint]
 
     @property
     def picks_right(self) -> int:
@@ -481,6 +487,22 @@ class Season:
     @property
     def scorecard_path(self) -> str:
         return self.path
+
+    @property
+    def sprints(self) -> list[Race]:
+        return [r.sprint or r for r in self.races if r.sprint is not None or r.is_sprint]
+
+    @property
+    def sprint_record(self) -> Record | None:
+        """Sprint calls against the sprint grid; `live` counts those made before the sprint."""
+        scored = [r for r in self.sprints if r.scores]
+        if not scored:
+            return None
+        return record(pd.DataFrame([{"RoundNumber": r.rnd, "EventName": r.name, **r.scores} for r in scored]))
+
+    @property
+    def live_sprints(self) -> int:
+        return sum(r.live for r in self.sprints if r.scores)
 
     @property
     def complete(self) -> bool:
@@ -664,8 +686,10 @@ def sprint_race(season: int, rnd: int, actual: pd.DataFrame, ids: dict[str, str]
         actual = actual.assign(Classified=actual["SprintClassified"], FinishPosition=actual["SprintPosition"])
     else:
         actual = actual.iloc[0:0]
-    out = race(season, rnd, pd.read_csv(path), actual, ids, None, names, location)
+    pred = pd.read_csv(path)
+    out = race(season, rnd, pred, actual, ids, None, names, location)
     out.is_sprint = True
+    out.scores = score.score_race(pred, actual)
     out.notes = [n.replace("earlier races", "earlier sprints") for n in out.notes]
     return out
 
@@ -673,18 +697,26 @@ def sprint_race(season: int, rnd: int, actual: pd.DataFrame, ids: dict[str, str]
 def load(predictions: list[tuple[int, int, pd.DataFrame]], entries: pd.DataFrame,
          schedule: Callable[[int], pd.DataFrame] = fetch_schedule) -> Site:
     seasons = []
-    for year in sorted({s for s, _, _ in predictions}, reverse=True):
+    sprint_rounds = {(int(p.parts[-4]), int(p.parts[-3].removeprefix("round_")))
+                     for p in config.PREDICTIONS_DIR.glob("*/round_*/sprint/*_sprint.csv")}
+    by_round = {(s, rnd): pred for s, rnd, pred in predictions}
+    for year in sorted({s for s, _, _ in predictions} | {s for s, _ in sprint_rounds}, reverse=True):
         season_entries = entries[entries["Season"] == year]
         ids, names = driver_ids(season_entries), driver_names(year)
         races = []
-        for s, rnd, pred in sorted(predictions, key=lambda p: p[1]):
-            if s != year:
-                continue
+        for rnd in sorted({r for s, r in by_round if s == year} | {r for s, r in sprint_rounds if s == year}):
             actual = season_entries[season_entries["RoundNumber"] == rnd]
             location = _text(actual["Location"].iloc[0]) if "Location" in actual and not actual.empty else ""
+            sprint = sprint_race(year, rnd, actual, ids, names, location)
+            pred = by_round.get((year, rnd))
+            if pred is None:
+                # Between sprint qualifying and qualifying the sprint is the only call for the round.
+                sprint.race_utc = _quali_utc(year, rnd, "SprintUTC")
+                races.append(sprint)
+                continue
             races.append(race(year, rnd, pred, actual, ids, market.load_market(year, rnd), names, location))
             races[-1].race_utc = _quali_utc(year, rnd, "RaceUTC")
-            races[-1].sprint = sprint_race(year, rnd, actual, ids, names, location)
+            races[-1].sprint = sprint
         seasons.append(Season(year, races, scorecard=scorecard(year)))
     seasons[0].next_race = next_race(seasons[0].year, seasons[0].latest.rnd, schedule)
     return Site(seasons, drivers(seasons))

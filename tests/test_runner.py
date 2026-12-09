@@ -270,3 +270,51 @@ def test_notify_on_failure_and_reraise(calls, toasts, monkeypatch):
 def test_toast_is_skipped_off_windows(monkeypatch):
     monkeypatch.setattr(runner.notify.sys, "platform", "linux")
     runner.notify.toast("t", "b", run=lambda *a, **k: pytest.fail("should not run"))
+
+
+SPRINT_SESS = SESS.assign(
+    SprintQualiUTC=pd.to_datetime([pd.NaT, "2026-11-06 18:30"], utc=True),
+    SprintUTC=pd.to_datetime([pd.NaT, "2026-11-07 14:00"], utc=True),
+)
+
+
+def sprint_step(now, **by_round):
+    return runner.plan(SPRINT_SESS, at(now), lambda rnd: by_round.get(f"r{rnd}", RoundFiles()))
+
+
+def test_sprint_quali_running_waits():
+    s = sprint_step("2026-11-06 19:00", r19=DONE)
+    assert s.action == "wait" and "sprint qualifying is on" in s.message
+
+
+def test_sprint_quali_done_predicts_the_sprint():
+    s = sprint_step("2026-11-06 20:00", r19=DONE)
+    assert s.action == "sprint" and s.rnd == 20 and s.name == "São Paulo Grand Prix sprint"
+
+
+def test_predicted_sprint_waits_for_the_start():
+    s = sprint_step("2026-11-07 09:00", r19=DONE, r20=RoundFiles(sprint=True))
+    assert s.action == "wait" and "sprint is predicted" in s.message
+
+
+def test_after_the_sprint_main_quali_takes_over():
+    assert sprint_step("2026-11-07 20:00", r19=DONE, r20=RoundFiles(sprint=True)).action == "predict"
+
+
+def test_next_up_names_sprint_qualifying():
+    s = sprint_step("2026-11-05", r19=DONE)
+    assert "São Paulo Grand Prix sprint qualifying" in s.message
+
+
+def test_run_predicts_the_sprint_and_rebuilds_the_site(calls, monkeypatch):
+    monkeypatch.setattr(runner, "sessions", lambda season: SPRINT_SESS)
+    monkeypatch.setattr(runner.sprint, "run", lambda season, event: calls.append(("sprint", event)))
+    runner.run(2026, now=at("2026-11-06 20:00"))
+    assert calls == [("sprint", "20"), "site"]
+
+
+def test_old_sessions_copy_without_sprint_columns_is_refetched(tmp_path, monkeypatch):
+    monkeypatch.setattr(runner.config, "RAW_DIR", tmp_path)
+    SESS.to_csv(tmp_path / "sessions_2026.csv", index=False)
+    fresh = runner.sessions(2026, loader=lambda year: SPRINT_SESS)
+    assert fresh["SprintUTC"].notna().any()

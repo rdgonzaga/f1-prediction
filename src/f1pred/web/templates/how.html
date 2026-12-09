@@ -20,6 +20,9 @@
   <p>A ranking model (XGBoost, pairwise) learns to order drivers within a race. We then simulate each race 20,000 times from those scores, with the spread tuned on how the top three actually finished recently. A separate model estimates each driver's chance of retiring. Win and podium chances are then mixed 70/30 with how often that grid slot has won or podiumed before, so a pole sitter is never too sure a thing.</p>
   <p>Everything is walk-forward: a race is only ever predicted from races that happened before it. Rounds 1 to 14 of 2026 were filled in afterwards, still only from earlier races. From round 15 on, each prediction was made after qualifying and before the race.</p>
 
+  <h2>Sprints</h2>
+  <p>On sprint weekends we also call the sprint, once sprint qualifying is done. It's the same race model, fed the sprint grid and sprint qualifying times instead. The spread and the retirement chance are tuned on past sprints only, and points mean the top eight. Over 24 sprints from 2023 to 2026, the win and podium chances held up about as well as the sprint grid's, and the order was a little worse. The 2026 sprint calls were filled in afterwards, still only from data before each sprint.</p>
+
   <h2>Grid penalties</h2>
   <p>Penalties never appear in the timing data. We enter them by hand after qualifying, so a missed one means we assume that driver starts where they qualified.</p>
 

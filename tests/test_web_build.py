@@ -49,6 +49,7 @@ def test_every_internal_link_resolves(built):
         for ref in re.findall(r'(?:href|src)="([^"]*)"', page.read_text(encoding="utf-8")):
             if ref.startswith(("http", "#")):
                 continue
+            ref = ref.split("#")[0]
             target = page.parent / ref
             if ref.endswith("/") or ref in ("", "."):
                 target = target / "index.html"
@@ -313,3 +314,19 @@ def test_home_counts_down_to_a_pending_race(tmp_path, monkeypatch):
 def test_past_race_start_has_no_countdown(built):
     home = read(built, "")
     assert "data-countdown" not in home[:home.index("</section>")]
+
+
+def test_sprints_get_a_tab_their_own_round_and_resolving_links(built, tmp_path, monkeypatch):
+    from f1pred import sprint
+    for rnd, pre_race in [(2, False), (4, True)]:
+        path = sprint.prediction_path(2026, rnd)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        pred_frame(pre_race=pre_race).assign(EventName=f"Race {rnd} Grand Prix", TeamName="Ferrari",
+                                             PointsPct=50.0, DriverId=IDS).to_csv(path, index=False)
+    out = web.build_site(tmp_path / "site2", schedule=lambda year: pd.DataFrame())
+    gp = read(out, "2026/round-02")
+    assert 'id="show-sprint"' in gp and gp.count("<tbody>") == 2 and gp.count("DNF %") == 1
+    alone = read(out, "2026/round-04")
+    assert 'id="show-sprint"' not in alone and "<em>Sprint</em>" in alone
+    assert 'class="tag">Sprint' in read(out, "races")
+    test_every_internal_link_resolves(out)

@@ -358,3 +358,32 @@ def test_drivers_sort_by_wins_then_name(saved):
     site = data.load(score.load_predictions(), saved, no_schedule)
     assert [d.driver_id for d in site.drivers] == ["alpha", "bravo", "delta", "charlie"]
     assert site.drivers[0].wins == 2
+
+
+def save_sprint(rnd, pre_race):
+    from f1pred import sprint
+    path = sprint.prediction_path(2026, rnd)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    pred_frame(pre_race=pre_race).assign(DriverId=IDS, TeamName="Ferrari").to_csv(path, index=False)
+
+
+def test_sprint_sits_under_its_grand_prix_and_is_scored(saved):
+    save_sprint(2, False)
+    sprint_result = saved["RoundNumber"].eq(2)
+    saved.loc[sprint_result, "SprintClassified"] = saved.loc[sprint_result, "Classified"]
+    saved.loc[sprint_result, "SprintPosition"] = saved.loc[sprint_result, "FinishPosition"]
+    season = data.load(score.load_predictions(), saved, no_schedule).current
+    gp = season.races[1]
+    assert gp.sprint.is_sprint and not gp.is_sprint
+    assert gp.sprint.href == "2026/round-02/#sprint" and gp.sprint.path == "2026/round-02/"
+    assert season.sprints == [gp.sprint] and season.sprint_record.races == 1
+    assert season.live_sprints == 0 and len(season.scored) == 2
+
+
+def test_sprint_called_before_the_grand_prix_gets_its_own_round(saved):
+    save_sprint(4, True)
+    season = data.load(score.load_predictions(), saved, no_schedule).current
+    latest = season.latest
+    assert latest.rnd == 4 and latest.is_sprint and latest.pending and latest.sprint is None
+    assert season.sprints == [latest] and season.sprint_record is None
+    assert len(season.scored) == 2

@@ -10,3 +10,11 @@ document.querySelectorAll("[data-countdown]").forEach(function (el) {
   tick();
   setInterval(tick, 30000);
 });
+
+(function () {
+  var sprint = document.getElementById("show-sprint"), race = document.getElementById("show-race");
+  if (!sprint || !race) return;
+  if (location.hash === "#sprint") sprint.checked = true;
+  sprint.addEventListener("change", function () { history.replaceState(null, "", "#sprint"); });
+  race.addEventListener("change", function () { history.replaceState(null, "", location.pathname + location.search); });
+})();

@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0b0b0e">
 <meta property="og:type" content="website">
 <meta property="og:title" content="São Paulo Grand Prix 2026">
-<meta property="og:description" content="Predicted podium: RUS 30%, HAD 24%, NOR 16%. Russell was our favourite. Norris won from 1st on the grid.">
+<meta property="og:description" content="Predicted podium: RUS 33%, NOR 26%, LAW 12%. Russell was our favourite. Norris won from 1st on the grid.">
 <meta property="og:image" content="https://f1.raigon.dev/2026/round-20/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -59,7 +59,7 @@ h1 { margin: 8px 0 0; font-weight: 700; font-size: clamp(30px, 6vw, 56px); line-
 .kick em { margin-right: 10px; color: var(--accent); font-style: normal; }
 .summary { margin: 12px 0 0; color: var(--ink-2); font-size: 18px; }
 .section-title { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin: 56px 0 14px; font-weight: 700; font-size: 22px; text-transform: uppercase; letter-spacing: .02em; white-space: nowrap; }
-.section-title a { color: var(--ink-2); font-weight: 600; font-size: 14px; text-transform: none; letter-spacing: .02em; }
+.section-title a { padding: 12px 0; color: var(--ink-2); font-weight: 600; font-size: 14px; text-transform: none; letter-spacing: .02em; }
 .section-title a:hover { color: var(--ink); }
 .page-head { padding: 40px 0 0; }
 .page-head .summary { max-width: 62ch; }
@@ -107,7 +107,7 @@ table { width: 100%; border-collapse: collapse; font: 15px var(--sans); font-var
 th { padding: 14px 12px 10px; border-bottom: 1px solid var(--line-2); color: var(--ink-3); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; text-align: right; white-space: nowrap; }
 td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
 tbody tr:last-child td { border-bottom: 0; }
-th.l, td.l { text-align: left; }
+th.l, td.l, th:first-child, td:first-child { text-align: left; }
 tbody tr { transition: background .15s; }
 tbody tr:hover { background: var(--panel-2); }
 td.num, td.pos { font-family: var(--mono); }
@@ -144,7 +144,8 @@ tr.next-row td { color: var(--ink-3); }
 .scoreboard em { display: block; margin-top: 4px; color: var(--ink-3); font-style: normal; font-size: 13px; white-space: nowrap; }
 .calls { grid-template-columns: 1fr 1fr; }
 .call-list { margin: 12px 0 0; padding: 0; list-style: none; color: var(--ink-2); font-size: 14px; }
-.call-list li { padding: 6px 0; border-bottom: 1px solid var(--line); }
+.call-list li { border-bottom: 1px solid var(--line); }
+.call-list a { display: block; padding: 12px 0; }
 .call-list b { color: var(--ink); }
 
 .driver-head { padding: 40px 0 0; }
@@ -191,7 +192,7 @@ svg .act { fill: none; stroke-width: 3; stroke-linejoin: round; }
 
 @media (min-width: 1000px) {
   .tbl table { table-layout: fixed; }
-  th.n { width: 64px; }
+  th.n { width: 56px; }
   th.key { width: 26%; }
   th.wide { width: 16%; }
   th.go { width: 40px; }
@@ -218,6 +219,12 @@ svg .act { fill: none; stroke-width: 3; stroke-linejoin: round; }
   td, th { padding-left: 6px; padding-right: 6px; }
   .hide-sm, td.drv .pct, td.drv .tm { display: none; }
   .only-sm { display: inline; }
+  i.chip { margin-right: 8px; }
+  td.l { white-space: normal; }
+  svg .axis { font-size: 16px; }
+  svg .label { font-size: 19px; }
+  svg.season .axis { font-size: 22px; }
+  svg.season .odd { display: none; }
   th.go, td.go { width: 1px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
@@ -243,7 +250,7 @@ svg .act { fill: none; stroke-width: 3; stroke-linejoin: round; }
       <h1>São Paulo Grand Prix</h1>
       <p class="summary">Russell was our favourite. Norris won from 1st on the grid.</p>
       <ul class="stats">
-<li><b>2/3</b>podium spots called</li><li><b>29% / 16%</b>Polymarket / us on NOR</li>      </ul>
+<li><b>1/3</b>podium spots called</li><li><b>29% / 26%</b>Polymarket / us on NOR</li>      </ul>
     </div>
   </div>
 </section>
@@ -254,20 +261,20 @@ svg .act { fill: none; stroke-width: 3; stroke-linejoin: round; }
     <span class="card-bg" aria-hidden="true">1</span>
     <span class="card-ln">Russell</span>
     <span class="card-tm">Mercedes</span>
-    <span class="card-w">30%<small>to win</small></span>
+    <span class="card-w">33%<small>to win</small></span>
 <span class="card-f">Finished 4th</span>  </a>
-  <a class="card" href="https://f1.raigon.dev/drivers/hadjar/" style="--team: #8582f7">
-    <span class="card-bg" aria-hidden="true">2</span>
-    <span class="card-ln">Hadjar</span>
-    <span class="card-tm">Red Bull Racing</span>
-    <span class="card-w">24%<small>to win</small></span>
-<span class="card-f hit">Finished 3rd</span>  </a>
   <a class="card" href="https://f1.raigon.dev/drivers/norris/" style="--team: #ff8000">
-    <span class="card-bg" aria-hidden="true">3</span>
+    <span class="card-bg" aria-hidden="true">2</span>
     <span class="card-ln">Norris</span>
     <span class="card-tm">McLaren</span>
-    <span class="card-w">16%<small>to win</small></span>
+    <span class="card-w">26%<small>to win</small></span>
 <span class="card-f hit">Finished 1st</span>  </a>
+  <a class="card" href="https://f1.raigon.dev/drivers/lawson/" style="--team: #fcd700">
+    <span class="card-bg" aria-hidden="true">3</span>
+    <span class="card-ln">Lawson</span>
+    <span class="card-tm">Racing Bulls</span>
+    <span class="card-w">12%<small>to win</small></span>
+<span class="card-f">Finished 7th</span>  </a>
 </section>
 
 
@@ -282,154 +289,154 @@ svg .act { fill: none; stroke-width: 3; stroke-linejoin: round; }
 <tr>
 <td class="pos">1</td>  <td class="drv"><i class="chip" style="--team: #ff8000"></i><a href="https://f1.raigon.dev/drivers/norris/">NOR</a><span class="tm hide-sm">McLaren</span></td>
   <td class="num dim hide-sm">1</td>
-  <td class="num">3</td>
-<td class="num dim">+2</td>  <td class="num big">16.1</td>
-  <td class="num hide-sm">51.7</td>
-  <td class="num hide-sm">93.5</td>
+  <td class="num">2</td>
+<td class="num dim">+1</td>  <td class="num big">25.9</td>
+  <td class="num hide-sm">58.4</td>
+  <td class="num hide-sm">93.4</td>
   <td class="num dim">6.6</td>
 </tr>
 <tr>
 <td class="pos">2</td>  <td class="drv"><i class="chip" style="--team: #8582f7"></i><a href="https://f1.raigon.dev/drivers/max_verstappen/">VER</a><span class="tm hide-sm">Red Bull Racing</span></td>
   <td class="num dim hide-sm">21</td>
-  <td class="num">8</td>
-<td class="num big">+6</td>  <td class="num big">1.1</td>
-  <td class="num hide-sm">4.4</td>
-  <td class="num hide-sm">54.3</td>
+  <td class="num">7</td>
+<td class="num big">+5</td>  <td class="num big">0.8</td>
+  <td class="num hide-sm">3.5</td>
+  <td class="num hide-sm">56.0</td>
   <td class="num dim">30.7</td>
 </tr>
 <tr class="cut">
 <td class="pos">3</td>  <td class="drv"><i class="chip" style="--team: #8582f7"></i><a href="https://f1.raigon.dev/drivers/hadjar/">HAD</a><span class="tm hide-sm">Red Bull Racing</span></td>
   <td class="num dim hide-sm">5</td>
-  <td class="num">2</td>
-<td class="num dim">-1</td>  <td class="num big">24.0</td>
-  <td class="num hide-sm">64.7</td>
-  <td class="num hide-sm">91.8</td>
+  <td class="num">4</td>
+<td class="num dim">+1</td>  <td class="num big">7.5</td>
+  <td class="num hide-sm">34.6</td>
+  <td class="num hide-sm">91.4</td>
   <td class="num dim">8.5</td>
 </tr>
 <tr>
 <td class="pos">4</td>  <td class="drv"><i class="chip" style="--team: #27f4d2"></i><a href="https://f1.raigon.dev/drivers/russell/">RUS</a><span class="tm hide-sm">Mercedes</span></td>
   <td class="num dim hide-sm">7</td>
   <td class="num">1</td>
-<td class="num big">-3</td>  <td class="num big">30.0</td>
-  <td class="num hide-sm">71.3</td>
+<td class="num big">-3</td>  <td class="num big">33.0</td>
+  <td class="num hide-sm">60.9</td>
   <td class="num hide-sm">90.6</td>
   <td class="num dim">9.8</td>
 </tr>
 <tr>
 <td class="pos">5</td>  <td class="drv"><i class="chip" style="--team: #27f4d2"></i><a href="https://f1.raigon.dev/drivers/antonelli/">ANT</a><span class="tm hide-sm">Mercedes</span></td>
   <td class="num dim hide-sm">2</td>
-  <td class="num">6</td>
-<td class="num dim">+1</td>  <td class="num big">4.5</td>
-  <td class="num hide-sm">18.1</td>
-  <td class="num hide-sm">92.6</td>
+  <td class="num">5</td>
+<td class="num dim">=</td>  <td class="num big">12.9</td>
+  <td class="num hide-sm">48.7</td>
+  <td class="num hide-sm">94.2</td>
   <td class="num dim">5.7</td>
 </tr>
 <tr>
 <td class="pos">6</td>  <td class="drv"><i class="chip" style="--team: #ff8000"></i><a href="https://f1.raigon.dev/drivers/piastri/">PIA</a><span class="tm hide-sm">McLaren</span></td>
   <td class="num dim hide-sm">10</td>
-  <td class="num">11</td>
-<td class="num big">+5</td>  <td class="num big">0.5</td>
-  <td class="num hide-sm">2.1</td>
-  <td class="num hide-sm">43.3</td>
+  <td class="num">10</td>
+<td class="num big">+4</td>  <td class="num big">0.8</td>
+  <td class="num hide-sm">3.4</td>
+  <td class="num hide-sm">55.6</td>
   <td class="num dim">12.7</td>
 </tr>
 <tr>
 <td class="pos">7</td>  <td class="drv"><i class="chip" style="--team: #fcd700"></i><a href="https://f1.raigon.dev/drivers/lawson/">LAW</a><span class="tm hide-sm">Racing Bulls</span></td>
   <td class="num dim hide-sm">3</td>
-  <td class="num">4</td>
-<td class="num big">-3</td>  <td class="num big">9.5</td>
-  <td class="num hide-sm">34.8</td>
-  <td class="num hide-sm">93.7</td>
+  <td class="num">3</td>
+<td class="num big">-4</td>  <td class="num big">11.5</td>
+  <td class="num hide-sm">47.1</td>
+  <td class="num hide-sm">94.0</td>
   <td class="num dim">6.1</td>
 </tr>
 <tr>
 <td class="pos">8</td>  <td class="drv"><i class="chip" style="--team: #ef4c63"></i><a href="https://f1.raigon.dev/drivers/leclerc/">LEC</a><span class="tm hide-sm">Ferrari</span></td>
   <td class="num dim hide-sm">14</td>
-  <td class="num">5</td>
-<td class="num big">-3</td>  <td class="num big">8.8</td>
-  <td class="num hide-sm">31.0</td>
-  <td class="num hide-sm">83.7</td>
+  <td class="num">6</td>
+<td class="num dim">-2</td>  <td class="num big">1.9</td>
+  <td class="num hide-sm">8.2</td>
+  <td class="num hide-sm">79.1</td>
   <td class="num dim">15.8</td>
 </tr>
 <tr>
 <td class="pos">9</td>  <td class="drv"><i class="chip" style="--team: #ef4c63"></i><a href="https://f1.raigon.dev/drivers/hamilton/">HAM</a><span class="tm hide-sm">Ferrari</span></td>
   <td class="num dim hide-sm">20</td>
   <td class="num">9</td>
-<td class="num dim">=</td>  <td class="num big">1.1</td>
-  <td class="num hide-sm">4.7</td>
-  <td class="num hide-sm">58.5</td>
+<td class="num dim">=</td>  <td class="num big">0.8</td>
+  <td class="num hide-sm">3.8</td>
+  <td class="num hide-sm">59.1</td>
   <td class="num dim">25.3</td>
 </tr>
 <tr class="cut">
 <td class="pos">10</td>  <td class="drv"><i class="chip" style="--team: #ff6c4c"></i><a href="https://f1.raigon.dev/drivers/hulkenberg/">HUL</a><span class="tm hide-sm">Audi</span></td>
   <td class="num dim hide-sm">4</td>
-  <td class="num">7</td>
-<td class="num big">-3</td>  <td class="num big">2.0</td>
-  <td class="num hide-sm">8.0</td>
-  <td class="num hide-sm">81.2</td>
+  <td class="num">8</td>
+<td class="num dim">-2</td>  <td class="num big">2.1</td>
+  <td class="num hide-sm">16.9</td>
+  <td class="num hide-sm">74.8</td>
   <td class="num dim">7.5</td>
 </tr>
 <tr>
 <td class="pos">11</td>  <td class="drv"><i class="chip" style="--team: #fcd700"></i><a href="https://f1.raigon.dev/drivers/arvid_lindblad/">LIN</a><span class="tm hide-sm">Racing Bulls</span></td>
   <td class="num dim hide-sm">18</td>
   <td class="num">16</td>
-<td class="num big">+5</td>  <td class="num big">0.2</td>
-  <td class="num hide-sm">0.7</td>
-  <td class="num hide-sm">19.2</td>
+<td class="num big">+5</td>  <td class="num big">0.1</td>
+  <td class="num hide-sm">0.5</td>
+  <td class="num hide-sm">17.3</td>
   <td class="num dim">22.3</td>
 </tr>
 <tr>
 <td class="pos">12</td>  <td class="drv"><i class="chip" style="--team: #4c948f"></i><a href="https://f1.raigon.dev/drivers/alonso/">ALO</a><span class="tm hide-sm">Aston Martin</span></td>
   <td class="num dim hide-sm">8</td>
-  <td class="num">13</td>
-<td class="num dim">+1</td>  <td class="num big">0.2</td>
-  <td class="num hide-sm">1.0</td>
-  <td class="num hide-sm">23.7</td>
+  <td class="num">15</td>
+<td class="num big">+3</td>  <td class="num big">0.2</td>
+  <td class="num hide-sm">1.3</td>
+  <td class="num hide-sm">21.3</td>
   <td class="num dim">16.6</td>
 </tr>
 <tr>
 <td class="pos">13</td>  <td class="drv"><i class="chip" style="--team: #ff87bc"></i><a href="https://f1.raigon.dev/drivers/colapinto/">COL</a><span class="tm hide-sm">Alpine</span></td>
   <td class="num dim hide-sm">13</td>
-  <td class="num">18</td>
-<td class="num big">+5</td>  <td class="num big">0.2</td>
-  <td class="num hide-sm">0.7</td>
-  <td class="num hide-sm">16.1</td>
+  <td class="num">19</td>
+<td class="num big">+6</td>  <td class="num big">0.1</td>
+  <td class="num hide-sm">0.8</td>
+  <td class="num hide-sm">16.7</td>
   <td class="num dim">15.2</td>
 </tr>
 <tr>
 <td class="pos">14</td>  <td class="drv"><i class="chip" style="--team: #ff87bc"></i><a href="https://f1.raigon.dev/drivers/gasly/">GAS</a><span class="tm hide-sm">Alpine</span></td>
   <td class="num dim hide-sm">15</td>
   <td class="num">14</td>
-<td class="num dim">=</td>  <td class="num big">0.2</td>
-  <td class="num hide-sm">0.9</td>
-  <td class="num hide-sm">23.1</td>
+<td class="num dim">=</td>  <td class="num big">0.1</td>
+  <td class="num hide-sm">1.2</td>
+  <td class="num hide-sm">21.8</td>
   <td class="num dim">18.0</td>
 </tr>
 <tr>
 <td class="pos">15</td>  <td class="drv"><i class="chip" style="--team: #00a0dd"></i><a href="https://f1.raigon.dev/drivers/albon/">ALB</a><span class="tm hide-sm">Williams</span></td>
   <td class="num dim hide-sm">9</td>
-  <td class="num">17</td>
-<td class="num dim">+2</td>  <td class="num big">0.2</td>
-  <td class="num hide-sm">0.7</td>
-  <td class="num hide-sm">20.4</td>
+  <td class="num">12</td>
+<td class="num big">-3</td>  <td class="num big">0.4</td>
+  <td class="num hide-sm">1.5</td>
+  <td class="num hide-sm">27.0</td>
   <td class="num dim">10.6</td>
 </tr>
 <tr>
 <td class="pos">16</td>  <td class="drv"><i class="chip" style="--team: #ff6c4c"></i><a href="https://f1.raigon.dev/drivers/bortoleto/">BOR</a><span class="tm hide-sm">Audi</span></td>
   <td class="num dim hide-sm">19</td>
-  <td class="num">20</td>
-<td class="num big">+4</td>  <td class="num big">0.1</td>
-  <td class="num hide-sm">0.3</td>
-  <td class="num hide-sm">7.7</td>
+  <td class="num">18</td>
+<td class="num dim">+2</td>  <td class="num big">0.4</td>
+  <td class="num hide-sm">1.6</td>
+  <td class="num hide-sm">15.6</td>
   <td class="num dim">21.4</td>
 </tr>
 <tr>
 <td class="pos">17</td>  <td class="drv"><i class="chip" style="--team: #b6babd"></i><a href="https://f1.raigon.dev/drivers/bearman/">BEA</a><span class="tm hide-sm">Haas F1 Team</span></td>
   <td class="num dim hide-sm">6</td>
-  <td class="num">15</td>
-<td class="num dim">-2</td>  <td class="num big">0.3</td>
-  <td class="num hide-sm">1.1</td>
-  <td class="num hide-sm">24.8</td>
+  <td class="num">11</td>
+<td class="num big">-6</td>  <td class="num big">0.9</td>
+  <td class="num hide-sm">4.3</td>
+  <td class="num hide-sm">39.6</td>
   <td class="num dim">8.7</td>
 </tr>
 <tr>
@@ -438,43 +445,43 @@ svg .act { fill: none; stroke-width: 3; stroke-linejoin: round; }
   <td class="num">22</td>
 <td class="num big">+4</td>  <td class="num big">0.0</td>
   <td class="num hide-sm">0.1</td>
-  <td class="num hide-sm">2.1</td>
+  <td class="num hide-sm">1.4</td>
   <td class="num dim">35.8</td>
 </tr>
 <tr>
 <td class="pos">19</td>  <td class="drv"><i class="chip" style="--team: #00a0dd"></i><a href="https://f1.raigon.dev/drivers/sainz/">SAI</a><span class="tm hide-sm">Williams</span></td>
   <td class="num dim hide-sm">12</td>
-  <td class="num">10</td>
-<td class="num big">-9</td>  <td class="num big">0.6</td>
-  <td class="num hide-sm">2.3</td>
-  <td class="num hide-sm">44.6</td>
+  <td class="num">13</td>
+<td class="num big">-6</td>  <td class="num big">0.2</td>
+  <td class="num hide-sm">1.7</td>
+  <td class="num hide-sm">25.3</td>
   <td class="num dim">14.6</td>
 </tr>
 <tr>
 <td class="pos">20</td>  <td class="drv"><i class="chip" style="--team: #b6babd"></i><a href="https://f1.raigon.dev/drivers/camara/">CAM</a><span class="tm hide-sm">Haas F1 Team</span></td>
   <td class="num dim hide-sm">11</td>
-  <td class="num">12</td>
-<td class="num big">-8</td>  <td class="num big">0.2</td>
-  <td class="num hide-sm">1.1</td>
-  <td class="num hide-sm">25.8</td>
+  <td class="num">17</td>
+<td class="num big">-3</td>  <td class="num big">0.1</td>
+  <td class="num hide-sm">0.8</td>
+  <td class="num hide-sm">18.3</td>
   <td class="num dim">12.5</td>
 </tr>
 <tr>
 <td class="pos out">DNF</td>  <td class="drv"><i class="chip" style="--team: #4c948f"></i><a href="https://f1.raigon.dev/drivers/stroll/">STR</a><span class="tm hide-sm">Aston Martin</span></td>
   <td class="num dim hide-sm">16</td>
-  <td class="num">19</td>
-<td class="num dim"></td>  <td class="num big">0.1</td>
+  <td class="num">20</td>
+<td class="num dim"></td>  <td class="num big">0.0</td>
   <td class="num hide-sm">0.2</td>
-  <td class="num hide-sm">6.3</td>
+  <td class="num hide-sm">5.7</td>
   <td class="num dim">32.2</td>
 </tr>
 <tr>
 <td class="pos out">DNS</td>  <td class="drv"><i class="chip" style="--team: #7c7c7c"></i><a href="https://f1.raigon.dev/drivers/bottas/">BOT</a><span class="tm hide-sm">Cadillac</span></td>
   <td class="num dim hide-sm">17</td>
   <td class="num">21</td>
-<td class="num dim"></td>  <td class="num big">0.0</td>
-  <td class="num hide-sm">0.1</td>
-  <td class="num hide-sm">3.1</td>
+<td class="num dim"></td>  <td class="num big">0.3</td>
+  <td class="num hide-sm">0.6</td>
+  <td class="num hide-sm">1.9</td>
   <td class="num dim">25.7</td>
 </tr>
 </tbody>

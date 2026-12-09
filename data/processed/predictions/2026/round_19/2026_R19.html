@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mexico City Grand Prix 2026 · Parc Fermé</title>
+<meta name="description" content="F1 race predictions made after qualifying: finishing order plus win, podium, points and retirement chances.">
+<meta property="og:site_name" content="Parc Fermé">
+<meta name="theme-color" content="#0b0b0e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mexico City Grand Prix 2026">
+<meta property="og:description" content="Predicted podium: HAM 64%, LEC 11%, RUS 12%. Hamilton was our favourite. Verstappen won from 5th on the grid.">
+<meta property="og:image" content="https://f1.raigon.dev/2026/round-19/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Chakra+Petch:wght@400;500;600;700&display=swap">
+<style>:root {
+  --bg: #0b0b0e;
+  --panel: #15151b;
+  --panel-2: #1c1c24;
+  --line: #24242c;
+  --line-2: #363641;
+  --ink: #f4f4f6;
+  --ink-2: #b4b4c0;
+  --ink-3: #8b8b99;
+  --accent: #e10600;
+  --up: #3ddc84;
+  --sans: "Chakra Petch", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--sans); }
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
+main.wrap { padding-top: 8px; padding-bottom: 72px; }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.muted { color: var(--ink-3); }
+.hit { color: var(--up); font-weight: 600; }
+.miss { color: var(--ink-3); }
+
+.topbar { background: #000; border-bottom: 1px solid var(--line); }
+.topbar-inner { display: flex; align-items: center; gap: 32px; }
+.brand { padding: 14px 0; font-weight: 700; font-size: 20px; letter-spacing: .02em; white-space: nowrap; }
+.brand b { color: var(--accent); font-weight: 700; }
+.mainnav { display: flex; overflow-x: auto; scrollbar-width: none; }
+.mainnav a { display: flex; align-items: center; min-height: 56px; padding: 0 12px; color: var(--ink-2); font-weight: 600; font-size: 14px; white-space: nowrap; box-shadow: inset 0 -3px transparent; transition: color .15s, box-shadow .15s; }
+.mainnav a:hover { color: var(--ink); }
+.mainnav a[aria-current="page"] { color: var(--ink); box-shadow: inset 0 -3px var(--accent); }
+
+h1 { margin: 8px 0 0; font-weight: 700; font-size: clamp(30px, 6vw, 56px); line-height: 1.02; text-transform: uppercase; letter-spacing: -.01em; }
+.kick { margin: 0; color: var(--ink-3); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kick em { margin-right: 10px; color: var(--accent); font-style: normal; }
+.summary { margin: 12px 0 0; color: var(--ink-2); font-size: 18px; }
+.section-title { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin: 56px 0 14px; font-weight: 700; font-size: 22px; text-transform: uppercase; letter-spacing: .02em; white-space: nowrap; }
+.section-title a { padding: 12px 0; color: var(--ink-2); font-weight: 600; font-size: 14px; text-transform: none; letter-spacing: .02em; }
+.section-title a:hover { color: var(--ink); }
+.page-head { padding: 40px 0 0; }
+.page-head .summary { max-width: 62ch; }
+
+.hero { position: relative; overflow: hidden; background: radial-gradient(120% 140% at 85% 40%, #1a1a22 0%, #0e0e12 60%); border-bottom: 1px solid var(--line); }
+.hero .wrap { position: relative; display: grid; grid-template-columns: 1fr 360px; align-items: center; gap: 24px; min-height: 300px; padding-top: 40px; padding-bottom: 40px; }
+.hero h1 a:hover { color: #fff; }
+.hero-art { min-width: 0; }
+.track { display: block; width: auto; height: auto; max-width: 100%; max-height: 260px; margin-left: auto; overflow: visible; }
+.track path { fill: none; stroke: #fff; stroke-opacity: .9; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+.stats { display: flex; flex-wrap: wrap; gap: 12px 28px; margin: 20px 0 0; padding: 0; list-style: none; color: var(--ink-3); font-size: 14px; }
+.stats li { white-space: nowrap; }
+.stats b { display: block; color: var(--ink); font: 700 20px var(--mono); }
+
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.card { --team: #555; position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 190px; padding: 20px 22px; overflow: hidden; background: linear-gradient(135deg, color-mix(in srgb, var(--team) 55%, #111) 0%, color-mix(in srgb, var(--team) 14%, #111) 70%); }
+a.card:hover { filter: brightness(1.08); }
+.card > * { position: relative; }
+.card .card-bg { position: absolute; right: -6px; top: -22px; color: rgba(255,255,255,.09); font: 700 170px/1 var(--sans); }
+.card-k { color: rgba(255,255,255,.8); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card-fn { color: rgba(255,255,255,.8); font-size: 15px; }
+.card-ln { font: 700 30px/1.05 var(--sans); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card-tm { margin-top: 2px; color: rgba(255,255,255,.75); font-size: 14px; white-space: nowrap; }
+.card-w { margin-top: 14px; font: 700 26px var(--mono); }
+.card-w small { margin-left: 6px; color: rgba(255,255,255,.75); font: 500 13px var(--sans); }
+.card-f { color: rgba(255,255,255,.75); font-size: 13px; }
+.card-f.hit { color: var(--up); font-weight: 600; }
+
+.surprise { --team: #555; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 22px; padding: 24px 26px; background: linear-gradient(120deg, color-mix(in srgb, var(--team) 45%, #111), color-mix(in srgb, var(--team) 10%, #111) 70%); }
+.surprise .code { font: 700 64px/1 var(--sans); }
+.surprise p { margin: 0; font-size: 18px; }
+.surprise .mv { margin-top: 6px; font: 700 28px var(--mono); }
+
+.next { display: grid; grid-template-columns: 1fr 220px; align-items: center; gap: 20px; padding: 22px 24px; background: var(--panel); }
+.next > div { min-width: 0; }
+.next h3 { margin: 6px 0 4px; font: 700 32px/1.05 var(--sans); text-transform: uppercase; }
+.next p { margin: 0; color: var(--ink-2); }
+.countdown { display: flex; gap: 22px; margin-top: 18px; }
+.countdown b { display: block; color: var(--ink); font: 700 30px var(--mono); }
+.countdown-note { margin: 6px 0 0; color: var(--ink-3); font-size: 14px; white-space: nowrap; }
+.countdown span { color: var(--ink-3); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+
+.tbl { background: var(--panel); overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font: 15px var(--sans); font-variant-numeric: tabular-nums; }
+th { padding: 14px 12px 10px; border-bottom: 1px solid var(--line-2); color: var(--ink-3); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; text-align: right; white-space: nowrap; }
+td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+tbody tr:last-child td { border-bottom: 0; }
+th.l, td.l, th:first-child, td:first-child { text-align: left; }
+tbody tr { transition: background .15s; }
+tbody tr:hover { background: var(--panel-2); }
+td.num, td.pos { font-family: var(--mono); }
+td.pos { width: 52px; font-weight: 700; }
+td.pos.out { color: var(--ink-3); font: 600 12px var(--sans); }
+td.drv { text-align: left; font-weight: 700; font-size: 16px; }
+td.drv .tm { margin-left: 12px; color: var(--ink-3); font-weight: 400; font-size: 14px; }
+td.drv .pct { margin-left: 8px; color: var(--ink-3); font: 400 14px var(--mono); }
+table.linked tbody tr:has(a) { position: relative; cursor: pointer; }
+table.linked tbody tr:has(a) a::before { content: ""; position: absolute; inset: 0; }
+th.go, td.go { width: 30px; padding-left: 0; text-align: right; }
+td.go::after { content: "\203A"; color: var(--ink-3); font-size: 18px; line-height: 1; transition: color .15s; }
+tbody tr:hover td.go::after { color: var(--accent); }
+i.chip { display: inline-block; width: 4px; height: 18px; margin-right: 12px; border-radius: 2px; background: var(--team); vertical-align: -3px; }
+td.dim { color: var(--ink-3); }
+.only-sm { display: none; }
+td.big { color: var(--ink); font-weight: 700; }
+tr.cut td { border-bottom-color: var(--line-2); }
+tr.next-row td { color: var(--ink-3); }
+
+.note { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin: 14px 0 0; color: var(--ink-3); font-size: 14px; }
+.note a, .prose a, .line a { color: var(--ink-2); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.more { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; color: var(--ink); font-weight: 600; }
+.more:hover { color: var(--accent); }
+.season-line { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.season-line a { flex: 1 1 220px; display: flex; align-items: baseline; gap: 10px; padding: 16px 18px; background: var(--panel); color: var(--ink-2); font-size: 15px; white-space: nowrap; transition: background .15s; }
+.season-line a:hover { background: var(--panel-2); }
+.season-line b { color: var(--ink); font: 700 26px var(--mono); }
+
+.scoreboard { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.scoreboard div { padding: 18px 20px; background: var(--panel); }
+.scoreboard b { display: block; font: 700 30px var(--mono); }
+.scoreboard span { color: var(--ink-2); font-size: 14px; white-space: nowrap; }
+.scoreboard em { display: block; margin-top: 4px; color: var(--ink-3); font-style: normal; font-size: 13px; white-space: nowrap; }
+.calls { grid-template-columns: 1fr 1fr; }
+.call-list { margin: 12px 0 0; padding: 0; list-style: none; color: var(--ink-2); font-size: 14px; }
+.call-list li { border-bottom: 1px solid var(--line); }
+.call-list a { display: block; padding: 12px 0; }
+.call-list b { color: var(--ink); }
+
+.driver-head { padding: 40px 0 0; }
+.driver-card { min-height: 230px; }
+.driver-card .card-ln { font-size: 44px; }
+.driver-card .stats { margin-top: 18px; color: rgba(255,255,255,.75); }
+.driver-card .card-bg { font-size: 150px; }
+.driver-head .team-line { margin: 10px 0 0; color: var(--ink-2); font-size: 16px; }
+.driver-head .team-line b { font-family: var(--mono); }
+
+svg.chart { display: block; width: 100%; max-width: 720px; height: auto; }
+svg .gridline { stroke: var(--line); stroke-width: 1; }
+svg .axis { fill: var(--ink-3); font: 12px var(--mono); }
+svg .code { fill: var(--ink); font: 700 16px var(--sans); }
+svg .val { font: 700 12px var(--mono); }
+svg .label { fill: var(--ink-2); font: 600 14px var(--sans); }
+svg .link { stroke: var(--line-2); stroke-width: 2; }
+svg .model { fill: var(--accent); stroke: var(--bg); stroke-width: 2; }
+svg .gridpt { fill: var(--bg); stroke: var(--ink-3); stroke-width: 2; }
+svg .said { fill: var(--ink-3); fill-opacity: .45; }
+svg .did { fill: var(--ink); }
+svg .pred { fill: none; stroke: var(--ink-3); stroke-width: 2; stroke-dasharray: 4 4; }
+svg .act { fill: none; stroke-width: 3; stroke-linejoin: round; }
+.chart-box { padding: 20px 22px; background: var(--panel); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 12px; color: var(--ink-3); font-size: 13px; }
+.legend i { display: inline-block; width: 18px; height: 10px; margin-right: 6px; vertical-align: middle; background: var(--ink-2); }
+.legend i.dot-model { width: 10px; border-radius: 50%; background: var(--accent); }
+.legend i.dot-grid { width: 10px; border-radius: 50%; background: none; border: 2px solid var(--ink-3); }
+.legend i.said { background: var(--ink-3); opacity: .45; }
+.legend i.did { background: var(--ink); }
+.legend i.line-pred { height: 0; background: none; border-top: 2px dashed var(--ink-3); }
+.legend i.line-act { height: 3px; background: var(--team, var(--ink)); }
+
+.prose { max-width: 66ch; }
+.prose h2 { margin: 40px 0 8px; font-size: 20px; text-transform: uppercase; letter-spacing: .02em; }
+.prose p, .prose li { color: var(--ink-2); }
+.prose p { margin: 0 0 14px; }
+.prose strong { color: var(--ink); }
+.pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 32px; }
+.pager a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-2); font-weight: 600; }
+.pager a:hover { color: var(--ink); }
+.sitefoot { padding-top: 18px; padding-bottom: 40px; border-top: 1px solid var(--line); color: var(--ink-3); font-size: 13px; }
+.sitefoot a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
+
+@media (min-width: 1000px) {
+  .tbl table { table-layout: fixed; }
+  th.n { width: 56px; }
+  th.key { width: 26%; }
+  th.wide { width: 16%; }
+  th.go { width: 40px; }
+}
+
+@media (max-width: 640px) {
+  .topbar-inner { flex-wrap: wrap; gap: 0; }
+  .brand { padding: 12px 0 0; }
+  .mainnav { width: calc(100% + 24px); margin: 0 -12px; }
+  .mainnav a { min-height: 44px; padding: 0 12px; font-size: 13px; }
+  .summary { font-size: 16px; }
+  .section-title { margin-top: 44px; font-size: 18px; }
+  .hero .wrap { grid-template-columns: 1fr; min-height: 0; padding-top: 28px; padding-bottom: 28px; }
+  .hero-art { position: absolute; right: -10px; top: 50%; width: 60%; transform: translateY(-50%); opacity: .3; pointer-events: none; }
+  .hero-art .track { max-height: 200px; }
+  .hero-text { position: relative; }
+  .stats { gap: 12px 20px; }
+  .cards, .calls { grid-template-columns: 1fr; }
+  .card { min-height: 150px; }
+  .surprise .code { font-size: 44px; }
+  .next { grid-template-columns: 1fr; }
+  .next .hero-art, .next > .art { display: none; }
+  .scoreboard { grid-template-columns: 1fr 1fr; }
+  td, th { padding-left: 6px; padding-right: 6px; }
+  .hide-sm, td.drv .pct, td.drv .tm { display: none; }
+  .only-sm { display: inline; }
+  i.chip { margin-right: 8px; }
+  td.l { white-space: normal; }
+  svg .axis { font-size: 16px; }
+  svg .label { font-size: 19px; }
+  svg.season .axis { font-size: 22px; }
+  svg.season .odd { display: none; }
+  th.go, td.go { width: 1px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="https://f1.raigon.dev/" aria-label="Parc Fermé home">PARC <b>FERMÉ</b></a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="https://f1.raigon.dev/">Home</a>
+      <a href="https://f1.raigon.dev/races/" aria-current="page">Races</a>
+      <a href="https://f1.raigon.dev/drivers/">Drivers</a>
+      <a href="https://f1.raigon.dev/2026/">Season</a>
+      <a href="https://f1.raigon.dev/how-it-works/">How it works</a>
+    </nav>
+  </div>
+</header>
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <p class="kick">Round 19 · 2026</p>
+      <h1>Mexico City Grand Prix</h1>
+      <p class="summary">Hamilton was our favourite. Verstappen won from 5th on the grid.</p>
+      <ul class="stats">
+<li><b>1/3</b>podium spots called</li><li><b>15% / 3%</b>Polymarket / us on VER</li>      </ul>
+    </div>
+  </div>
+</section>
+<main class="wrap">
+<h2 class="section-title">Predicted podium</h2>
+<section class="cards" aria-label="Predicted podium">
+  <a class="card" href="https://f1.raigon.dev/drivers/hamilton/" style="--team: #ef4c63">
+    <span class="card-bg" aria-hidden="true">1</span>
+    <span class="card-ln">Hamilton</span>
+    <span class="card-tm">Ferrari</span>
+    <span class="card-w">64%<small>to win</small></span>
+<span class="card-f hit">Finished 2nd</span>  </a>
+  <a class="card" href="https://f1.raigon.dev/drivers/leclerc/" style="--team: #ef4c63">
+    <span class="card-bg" aria-hidden="true">2</span>
+    <span class="card-ln">Leclerc</span>
+    <span class="card-tm">Ferrari</span>
+    <span class="card-w">11%<small>to win</small></span>
+<span class="card-f">Finished 4th</span>  </a>
+  <a class="card" href="https://f1.raigon.dev/drivers/russell/" style="--team: #27f4d2">
+    <span class="card-bg" aria-hidden="true">3</span>
+    <span class="card-ln">Russell</span>
+    <span class="card-tm">Mercedes</span>
+    <span class="card-w">12%<small>to win</small></span>
+<span class="card-f">Finished 6th</span>  </a>
+</section>
+
+
+<h2 class="section-title">Result</h2>
+<div class="tbl">
+<table>
+<thead><tr>
+<th class="n">Pos</th>  <th class="l key">Driver</th><th class="hide-sm">Grid</th><th>Our call</th>
+<th>+/−</th>  <th>Win %</th><th class="hide-sm">Podium %</th><th class="hide-sm">Points %</th><th>DNF %</th>
+</tr></thead>
+<tbody>
+<tr>
+<td class="pos">1</td>  <td class="drv"><i class="chip" style="--team: #8582f7"></i><a href="https://f1.raigon.dev/drivers/max_verstappen/">VER</a><span class="tm hide-sm">Red Bull Racing</span></td>
+  <td class="num dim hide-sm">5</td>
+  <td class="num">4</td>
+<td class="num big">+3</td>  <td class="num big">3.1</td>
+  <td class="num hide-sm">26.3</td>
+  <td class="num hide-sm">90.5</td>
+  <td class="num dim">9.4</td>
+</tr>
+<tr>
+<td class="pos">2</td>  <td class="drv"><i class="chip" style="--team: #ef4c63"></i><a href="https://f1.raigon.dev/drivers/hamilton/">HAM</a><span class="tm hide-sm">Ferrari</span></td>
+  <td class="num dim hide-sm">1</td>
+  <td class="num">1</td>
+<td class="num dim">-1</td>  <td class="num big">64.5</td>
+  <td class="num hide-sm">89.5</td>
+  <td class="num hide-sm">94.4</td>
+  <td class="num dim">5.8</td>
+</tr>
+<tr class="cut">
+<td class="pos">3</td>  <td class="drv"><i class="chip" style="--team: #27f4d2"></i><a href="https://f1.raigon.dev/drivers/antonelli/">ANT</a><span class="tm hide-sm">Mercedes</span></td>
+  <td class="num dim hide-sm">4</td>
+  <td class="num">6</td>
+<td class="num big">+3</td>  <td class="num big">3.0</td>
+  <td class="num hide-sm">26.7</td>
+  <td class="num hide-sm">93.1</td>
+  <td class="num dim">6.7</td>
+</tr>
+<tr>
+<td class="pos">4</td>  <td class="drv"><i class="chip" style="--team: #ef4c63"></i><a href="https://f1.raigon.dev/drivers/leclerc/">LEC</a><span class="tm hide-sm">Ferrari</span></td>
+  <td class="num dim hide-sm">3</td>
+  <td class="num">2</td>
+<td class="num dim">-2</td>  <td class="num big">10.9</td>
+  <td class="num hide-sm">58.4</td>
+  <td class="num hide-sm">93.6</td>
+  <td class="num dim">6.5</td>
+</tr>
+<tr>
+<td class="pos">5</td>  <td class="drv"><i class="chip" style="--team: #ff8000"></i><a href="https://f1.raigon.dev/drivers/norris/">NOR</a><span class="tm hide-sm">McLaren</span></td>
+  <td class="num dim hide-sm">6</td>
+  <td class="num">5</td>
+<td class="num dim">=</td>  <td class="num big">2.9</td>
+  <td class="num hide-sm">19.5</td>
+  <td class="num hide-sm">89.9</td>
+  <td class="num dim">9.8</td>
+</tr>
+<tr>
+<td class="pos">6</td>  <td class="drv"><i class="chip" style="--team: #27f4d2"></i><a href="https://f1.raigon.dev/drivers/russell/">RUS</a><span class="tm hide-sm">Mercedes</span></td>
+  <td class="num dim hide-sm">2</td>
+  <td class="num">3</td>
+<td class="num big">-3</td>  <td class="num big">12.3</td>
+  <td class="num hide-sm">58.2</td>
+  <td class="num hide-sm">93.8</td>
+  <td class="num dim">6.4</td>
+</tr>
+<tr>
+<td class="pos">7</td>  <td class="drv"><i class="chip" style="--team: #fcd700"></i><a href="https://f1.raigon.dev/drivers/lawson/">LAW</a><span class="tm hide-sm">Racing Bulls</span></td>
+  <td class="num dim hide-sm">22</td>
+  <td class="num">17</td>
+<td class="num big">+10</td>  <td class="num big">0.0</td>
+  <td class="num hide-sm">0.1</td>
+  <td class="num hide-sm">9.0</td>
+  <td class="num dim">25.1</td>
+</tr>
+<tr>
+<td class="pos">8</td>  <td class="drv"><i class="chip" style="--team: #ff6c4c"></i><a href="https://f1.raigon.dev/drivers/bortoleto/">BOR</a><span class="tm hide-sm">Audi</span></td>
+  <td class="num dim hide-sm">13</td>
+  <td class="num">13</td>
+<td class="num big">+5</td>  <td class="num big">0.0</td>
+  <td class="num hide-sm">0.5</td>
+  <td class="num hide-sm">21.7</td>
+  <td class="num dim">13.5</td>
+</tr>
+<tr>
+<td class="pos">9</td>  <td class="drv"><i class="chip" style="--team: #8582f7"></i><a href="https://f1.raigon.dev/drivers/hadjar/">HAD</a><span class="tm hide-sm">Red Bull Racing</span></td>
+  <td class="num dim hide-sm">7</td>
+  <td class="num">7</td>
+<td class="num dim">-2</td>  <td class="num big">1.3</td>
+  <td class="num hide-sm">10.2</td>
+  <td class="num hide-sm">89.5</td>
+  <td class="num dim">9.8</td>
+</tr>
+<tr class="cut">
+<td class="pos">10</td>  <td class="drv"><i class="chip" style="--team: #b6babd"></i><a href="https://f1.raigon.dev/drivers/ryo_hirakawa/">HIR</a><span class="tm hide-sm">Haas F1 Team</span></td>
+  <td class="num dim hide-sm">18</td>
+  <td class="num">20</td>
+<td class="num big">+10</td>  <td class="num big">0.0</td>
+  <td class="num hide-sm">0.1</td>
+  <td class="num hide-sm">4.5</td>
+  <td class="num dim">20.5</td>
+</tr>
+<tr>
+<td class="pos">11</td>  <td class="drv"><i class="chip" style="--team: #00a0dd"></i><a href="https://f1.raigon.dev/drivers/albon/">ALB</a><span class="tm hide-sm">Williams</span></td>
+  <td class="num dim hide-sm">16</td>
+  <td class="num">18</td>
+<td class="num big">+7</td>  <td class="num big">0.0</td>
+  <td class="num hide-sm">0.1</td>
+  <td class="num hide-sm">6.4</td>
+  <td class="num dim">17.8</td>
+</tr>
+<tr>
+<td class="pos">12</td>  <td class="drv"><i class="chip" style="--team: #00a0dd"></i><a href="https://f1.raigon.dev/drivers/sainz/">SAI</a><span class="tm hide-sm">Williams</span></td>
+  <td class="num dim hide-sm">15</td>
+  <td class="num">15</td>
+<td class="num big">+3</td>  <td class="num big">0.0</td>
+  <td class="num hide-sm">0.7</td>
+  <td class="num hide-sm">12.0</td>
+  <td class="num dim">18.1</td>
+</tr>
+<tr>
+<td class="pos">13</td>  <td class="drv"><i class="chip" style="--team: #ff8000"></i><a href="https://f1.raigon.dev/drivers/piastri/">PIA</a><span class="tm hide-sm">McLaren</span></td>
+  <td class="num dim hide-sm">12</td>
+  <td class="num">8</td>
+<td class="num big">-5</td>  <td class="num big">0.2</td>
+  <td class="num hide-sm">2.0</td>
+  <td class="num hide-sm">64.8</td>
+  <td class="num dim">14.7</td>
+</tr>
+<tr>
+<td class="pos">14</td>  <td class="drv"><i class="chip" style="--team: #ff6c4c"></i><a href="https://f1.raigon.dev/drivers/hulkenberg/">HUL</a><span class="tm hide-sm">Audi</span></td>
+  <td class="num dim hide-sm">10</td>
+  <td class="num">9</td>
+<td class="num big">-5</td>  <td class="num big">0.4</td>
+  <td class="num hide-sm">1.9</td>
+  <td class="num hide-sm">61.0</td>
+  <td class="num dim">12.0</td>
+</tr>
+<tr>
+<td class="pos">15</td>  <td class="drv"><i class="chip" style="--team: #ff87bc"></i><a href="https://f1.raigon.dev/drivers/colapinto/">COL</a><span class="tm hide-sm">Alpine</span></td>
+  <td class="num dim hide-sm">11</td>
+  <td class="num">12</td>
+<td class="num big">-3</td>  <td class="num big">0.0</td>
+  <td class="num hide-sm">0.7</td>
+  <td class="num hide-sm">35.5</td>
+  <td class="num dim">12.8</td>
+</tr>
+<tr>
+<td class="pos">16</td>  <td class="drv"><i class="chip" style="--team: #7c7c7c"></i><a href="https://f1.raigon.dev/drivers/perez/">PER</a><span class="tm hide-sm">Cadillac</span></td>
+  <td class="num dim hide-sm">20</td>
+  <td class="num">19</td>
+<td class="num big">+3</td>  <td class="num big">0.0</td>
+  <td class="num hide-sm">0.0</td>
+  <td class="num hide-sm">3.7</td>
+  <td class="num dim">30.5</td>
+</tr>
+<tr>
+<td class="pos">17</td>  <td class="drv"><i class="chip" style="--team: #ff87bc"></i><a href="https://f1.raigon.dev/drivers/gasly/">GAS</a><span class="tm hide-sm">Alpine</span></td>
+  <td class="num dim hide-sm">9</td>
+  <td class="num">10</td>
+<td class="num big">-7</td>  <td class="num big">0.4</td>
+  <td class="num hide-sm">1.5</td>
+  <td class="num hide-sm">57.6</td>
+  <td class="num dim">11.2</td>
+</tr>
+<tr>
+<td class="pos out">DNF</td>  <td class="drv"><i class="chip" style="--team: #fcd700"></i><a href="https://f1.raigon.dev/drivers/arvid_lindblad/">LIN</a><span class="tm hide-sm">Racing Bulls</span></td>
+  <td class="num dim hide-sm">8</td>
+  <td class="num">11</td>
+<td class="num dim"></td>  <td class="num big">0.1</td>
+  <td class="num hide-sm">1.3</td>
+  <td class="num hide-sm">50.9</td>
+  <td class="num dim">11.0</td>
+</tr>
+<tr>
+<td class="pos out">DNF</td>  <td class="drv"><i class="chip" style="--team: #b6babd"></i><a href="https://f1.raigon.dev/drivers/bearman/">BEA</a><span class="tm hide-sm">Haas F1 Team</span></td>
+  <td class="num dim hide-sm">14</td>
+  <td class="num">14</td>
+<td class="num dim"></td>  <td class="num big">0.3</td>
+  <td class="num hide-sm">0.4</td>
+  <td class="num hide-sm">15.1</td>
+  <td class="num dim">15.7</td>
+</tr>
+<tr>
+<td class="pos out">DNF</td>  <td class="drv"><i class="chip" style="--team: #4c948f"></i><a href="https://f1.raigon.dev/drivers/alonso/">ALO</a><span class="tm hide-sm">Aston Martin</span></td>
+  <td class="num dim hide-sm">17</td>
+  <td class="num">16</td>
+<td class="num dim"></td>  <td class="num big">0.3</td>
+  <td class="num hide-sm">0.7</td>
+  <td class="num hide-sm">9.4</td>
+  <td class="num dim">28.7</td>
+</tr>
+<tr>
+<td class="pos out">DNF</td>  <td class="drv"><i class="chip" style="--team: #4c948f"></i><a href="https://f1.raigon.dev/drivers/stroll/">STR</a><span class="tm hide-sm">Aston Martin</span></td>
+  <td class="num dim hide-sm">19</td>
+  <td class="num">21</td>
+<td class="num dim"></td>  <td class="num big">0.3</td>
+  <td class="num hide-sm">1.1</td>
+  <td class="num hide-sm">2.8</td>
+  <td class="num dim">35.2</td>
+</tr>
+<tr>
+<td class="pos out">DNF</td>  <td class="drv"><i class="chip" style="--team: #7c7c7c"></i><a href="https://f1.raigon.dev/drivers/bottas/">BOT</a><span class="tm hide-sm">Cadillac</span></td>
+  <td class="num dim hide-sm">21</td>
+  <td class="num">22</td>
+<td class="num dim"></td>  <td class="num big">0.0</td>
+  <td class="num hide-sm">0.0</td>
+  <td class="num hide-sm">0.7</td>
+  <td class="num dim">31.3</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p class="note"><span>Grid: official (formula1.com)</span><a href="https://f1.raigon.dev/how-it-works/">How it works</a></p>
+
+</main>
+<footer class="wrap sitefoot">
+  <p>Code on <a href="https://github.com/rdgonzaga/f1-prediction">GitHub</a>. Circuit maps from MultiViewer and f1-circuits. Not affiliated with Formula 1.</p>
+</footer>
+<script>document.querySelectorAll("[data-countdown]").forEach(function (el) {
+  var at = Date.parse(el.getAttribute("data-countdown"));
+  if (isNaN(at)) return;
+  function tick() {
+    var left = at - Date.now();
+    if (left <= 0) { el.hidden = true; if (el.nextElementSibling && el.nextElementSibling.className === "countdown-note") el.nextElementSibling.hidden = true; return; }
+    var d = Math.floor(left / 864e5), h = Math.floor(left / 36e5) % 24, m = Math.floor(left / 6e4) % 60;
+    el.innerHTML = "<span><b>" + d + "</b>days</span><span><b>" + h + "</b>hours</span><span><b>" + m + "</b>min</span>";
+  }
+  tick();
+  setInterval(tick, 30000);
+});
+</script>
+</body>
+</html>

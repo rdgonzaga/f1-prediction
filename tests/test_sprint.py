@@ -64,3 +64,26 @@ def test_flat_dnf_rate_keeps_front_runner_odds_below_certain():
     out = sprint.with_probabilities(race, [], history)
     assert 0 < sprint.dnf_rate(history) < 1
     assert out["PodiumPct"].max() < 100
+
+
+def test_official_sprint_grid_replaces_sq_order(monkeypatch):
+    _, sprints = sprint_data()
+    race = sprints[sprints["Season"].eq(2026)]
+    codes = list(race["Abbreviation"])
+    monkeypatch.setattr("fastf1.get_event", lambda s, r: {"Country": "X", "Location": "Y", "EventName": "Z"})
+    fetched = {c: i + 1 for i, c in enumerate(reversed(codes))}
+    fetched[codes[0]] = 0
+    monkeypatch.setattr("f1pred.grid.fetch", lambda *a, **k: (fetched, "official"))
+    slots, source = sprint.official_grid(race, 2026, 2)
+    out = sprint.with_grid(race, slots)
+    assert source == "official"
+    assert out["Grid"].iloc[0] == out["NStarters"].iloc[0] and out["GridPitlane"].iloc[0] == 1
+    assert (out["OutOfPosition"] == out["Grid"] - out["ExpectedRank"]).all()
+
+
+def test_partial_sprint_grid_stays_provisional(monkeypatch):
+    _, sprints = sprint_data()
+    race = sprints[sprints["Season"].eq(2026)]
+    monkeypatch.setattr("fastf1.get_event", lambda s, r: {"Country": "X", "Location": "Y", "EventName": "Z"})
+    monkeypatch.setattr("f1pred.grid.fetch", lambda *a, **k: ({race["Abbreviation"].iloc[0]: 1}, "official"))
+    assert sprint.official_grid(race, 2026, 2) == (None, "provisional")

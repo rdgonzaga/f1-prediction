@@ -25,6 +25,7 @@ class RoundFiles:
     market: bool = False
     scored: bool = False
     sprint: bool = False
+    sprint_grid_source: str = ""
 
 
 @dataclass
@@ -83,6 +84,9 @@ def round_files(season: int, rnd: int, scored: set[tuple[int, int]]) -> RoundFil
     path = config.prediction_path(season, rnd, ".csv")
     files = RoundFiles(market=market.market_path(season, rnd).exists(), scored=(season, rnd) in scored,
                        sprint=sprint.prediction_path(season, rnd).exists())
+    if files.sprint:
+        saved = pd.read_csv(sprint.prediction_path(season, rnd))
+        files.sprint_grid_source = str(saved["GridSource"].iloc[0]) if "GridSource" in saved else ""
     if path.exists():
         pred = pd.read_csv(path)
         files.grid_source = str(pred["GridSource"].iloc[0]) if "GridSource" in pred else ""
@@ -122,8 +126,12 @@ def sprint_plan(sess: pd.DataFrame, now: pd.Timestamp, files: Callable[[int], Ro
     if now < row["SprintQualiUTC"] + QUALI_LANDS:
         return Step("wait", rnd, f"{name} sprint qualifying is on. "
                                  f"Run again after {manila(row['SprintQualiUTC'] + QUALI_LANDS)}.")
-    if not files(rnd).sprint:
+    f = files(rnd)
+    if not f.sprint:
         return Step("sprint", rnd, f"Predicting the {name} sprint from sprint qualifying.", f"{name} sprint")
+    if f.sprint_grid_source == "provisional":
+        return Step("sprint_regrid", rnd, f"The {name} sprint was predicted on a provisional grid, "
+                                          f"checking for the official one.", f"{name} sprint")
     return Step("wait", rnd, f"{name} sprint is predicted. Sprint starts {manila(row['SprintUTC'])}.")
 
 
@@ -198,7 +206,7 @@ def publish(step: Step, event_name: str, run_git: Callable[..., str] = git) -> b
     return True
 
 
-DONE_WORDS = {"predict": "predicted", "regrid": "re-predicted", "after_race": "scored", "sprint": "predicted"}
+DONE_WORDS = {"predict": "predicted", "regrid": "re-predicted", "after_race": "scored", "sprint": "predicted", "sprint_regrid": "re-predicted"}
 
 
 def run(season: int | None = None, wait_minutes: int = 0, now: pd.Timestamp | None = None,
@@ -236,8 +244,8 @@ def _run(season, wait_minutes, now, publish_site, penalties, pitlane, slots) -> 
     grid = {"penalties": penalties, "pitlane": pitlane, "slots": slots}
     if step.action != "wait" and not (config.PROCESSED_DIR / "entries.parquet").exists():
         build.run()
-    if step.action == "sprint":
-        sprint.run(season, str(step.rnd))
+    if step.action in ("sprint", "sprint_regrid"):
+        sprint.run(season, str(step.rnd), refresh=step.action == "sprint")
         web.build_site()
     elif step.action == "predict":
         weekend.run(season, str(step.rnd), wait_minutes=wait_minutes, **grid)

@@ -308,9 +308,23 @@ def test_next_up_names_sprint_qualifying():
 
 def test_run_predicts_the_sprint_and_rebuilds_the_site(calls, monkeypatch):
     monkeypatch.setattr(runner, "sessions", lambda season: SPRINT_SESS)
-    monkeypatch.setattr(runner.sprint, "run", lambda season, event: calls.append(("sprint", event)))
+    monkeypatch.setattr(runner.sprint, "run", lambda season, event, refresh: calls.append(("sprint", event, refresh)))
     runner.run(2026, now=at("2026-11-06 20:00"))
-    assert calls == [("sprint", "20"), "site"]
+    assert calls == [("sprint", "20", True), "site"]
+
+
+def test_provisional_sprint_grid_is_rechecked_before_the_sprint():
+    s = sprint_step("2026-11-07 09:00", r19=DONE, r20=RoundFiles(sprint=True, sprint_grid_source="provisional"))
+    assert s.action == "sprint_regrid" and "provisional grid" in s.message
+
+
+def test_sprint_regrid_repredicts_without_refetching(calls, monkeypatch):
+    monkeypatch.setattr(runner, "sessions", lambda season: SPRINT_SESS)
+    monkeypatch.setattr(runner, "round_files",
+                        lambda season, rnd, scored: RoundFiles(sprint=True, sprint_grid_source="provisional"))
+    monkeypatch.setattr(runner.sprint, "run", lambda season, event, refresh: calls.append(("sprint", event, refresh)))
+    runner.run(2026, now=at("2026-11-07 09:00"))
+    assert calls == [("sprint", "20", False), "site"]
 
 
 def test_old_sessions_copy_without_sprint_columns_is_refetched(tmp_path, monkeypatch):

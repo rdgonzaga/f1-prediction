@@ -68,3 +68,11 @@ def test_race_with_a_result_already_has_its_grid(monkeypatch):
     monkeypatch.setattr(predict.grid, "fetch", lambda *a: (_ for _ in ()).throw(AssertionError("fetched")))
     positions, source = predict.starting_grid(race(["VER", "LEC"], [2.0, 1.0]), 2026, 17, {}, set(), {})
     assert list(positions) == [2.0, 1.0] and source == "official"
+
+
+def test_sprint_fetch_reads_the_sprint_grid_page(monkeypatch):
+    seen = []
+    monkeypatch.setattr(grid, "official_grid", lambda *a: seen.append(a[-1]) or None)
+    monkeypatch.setattr(grid, "openf1_grid", lambda *a: seen.append(a[-1]) or {"VER": 1})
+    assert grid.fetch(2026, "Brazil", "São Paulo", "São Paulo Grand Prix", sprint=True) == ({"VER": 1}, "openf1")
+    assert seen == ["sprint-grid", "Sprint Qualifying"]

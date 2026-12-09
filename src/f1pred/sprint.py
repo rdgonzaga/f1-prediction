@@ -32,10 +32,7 @@ def sprint_rows(feats: pd.DataFrame, speeds: pd.DataFrame | None = None) -> pd.D
     df["QGapPct"] = (df["QBestSeconds"] / df.groupby(RACE_KEYS)["QBestSeconds"].transform("min") - 1) * 100
     df["QGapTeammatePct"] = _teammate_gap(df, "QBestSeconds")
 
-    df["Grid"] = df["SprintGrid"].fillna(df["QPosition"])
-    df["GridPitlane"] = df["Grid"].eq(0).astype(float)
-    df.loc[df["Grid"].eq(0), "Grid"] = df["NStarters"]
-    df["OutOfPosition"] = df["Grid"] - df["ExpectedRank"]
+    df = with_grid(df, df["SprintGrid"].fillna(df["QPosition"]))
 
     clip = top_speed(speeds, feats, quali_session="SQ")[RACE_KEYS + ["TeamId", "QClipGap"]]
     df = df.drop(columns="QClipGap").merge(clip, on=RACE_KEYS + ["TeamId"], how="left")
@@ -47,6 +44,30 @@ def sprint_rows(feats: pd.DataFrame, speeds: pd.DataFrame | None = None) -> pd.D
     for col in ["Grid", "QPosition", "QGapPct", "QGapTeammatePct", "OutOfPosition", "QClipGap"]:
         df[col] = pd.to_numeric(df[col], errors="coerce").astype(float)
     return df.sort_values(["RaceIdx", "Grid"]).reset_index(drop=True)
+
+
+def with_grid(df: pd.DataFrame, grid: pd.Series) -> pd.DataFrame:
+    """Set the sprint grid; slot 0 is a pit lane start, placed last."""
+    df = df.assign(Grid=grid.astype(float))
+    df["GridPitlane"] = df["Grid"].eq(0).astype(float)
+    df.loc[df["Grid"].eq(0), "Grid"] = df["NStarters"]
+    df["OutOfPosition"] = df["Grid"] - df["ExpectedRank"]
+    return df
+
+
+def official_grid(race: pd.DataFrame, season: int, rnd: int) -> tuple[pd.Series | None, str]:
+    """The published sprint grid, or None and "provisional" while only the SQ order is known."""
+    import fastf1
+    from f1pred import grid
+    try:
+        event = fastf1.get_event(season, rnd)
+    except Exception:
+        return None, "provisional"
+    fetched, source = grid.fetch(season, event["Country"], event["Location"], event["EventName"], sprint=True)
+    slots = race["Abbreviation"].map(fetched)
+    if not fetched or slots.isna().any():
+        return None, "provisional"
+    return slots, source
 
 
 def sprint_indices(sprints: pd.DataFrame, seasons: list[int]) -> list[int]:
@@ -168,6 +189,12 @@ def run(season: int, event: str, refresh: bool = True, backfill: bool = False) -
         raise SystemExit(f"The {season} round {rnd} sprint has already been run. Pass --backfill to save one anyway.")
     path = prediction_path(season, rnd)
     predict.guard_saved_prediction(path, already_run)
+    grid_source = "official"
+    if not race["SprintGrid"].notna().all():
+        slots, grid_source = official_grid(race, season, rnd)
+        if slots is not None:
+            race = with_grid(race, slots)
+            sprints = pd.concat([sprints[sprints.index.difference(race.index)], race]).sort_index()
 
     idx = int(race["RaceIdx"].iloc[0])
     prior = [i for i in sprint_indices(sprints, sorted(sprints["Season"].unique())) if i < idx]
@@ -177,7 +204,6 @@ def run(season: int, event: str, refresh: bool = True, backfill: bool = False) -
     out = pred[OUTPUT_COLS].round(1)
 
     path.parent.mkdir(parents=True, exist_ok=True)
-    grid_known = race["SprintGrid"].notna().all()
     missing = int(race["QPosition"].isna().sum())
     out.assign(
         DriverId=pred["DriverId"],
@@ -187,7 +213,7 @@ def run(season: int, event: str, refresh: bool = True, backfill: bool = False) -
         PredictedAtUTC=pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%d %H:%M:%S"),
         RaceStartUTC=sprint_start_utc(season, rnd),
         GridOverrides="",
-        GridSource="" if grid_known else "provisional",
+        GridSource=grid_source,
         Temperature=pred["Temperature"].iloc[0],
         CalibrationRaces=int(pred["CalibrationSprints"].iloc[0]),
         Warnings=f"{missing} driver(s) without a sprint quali time" if missing else "",

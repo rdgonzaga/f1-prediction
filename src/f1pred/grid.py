@@ -1,4 +1,4 @@
-"""Starting grid for an upcoming race: official F1 first, OpenF1 second, quali order otherwise."""
+"""Starting grid for an upcoming race or sprint: official F1 first, OpenF1 second, quali order otherwise."""
 from __future__ import annotations
 
 import pandas as pd
@@ -22,10 +22,11 @@ def grid_from_table(table: pd.DataFrame) -> dict[str, int]:
     return dict(zip(table["Abbreviation"], pos))
 
 
-def official_grid(season: int, country: str, location: str, event_name: str) -> dict[str, int] | None:
+def official_grid(season: int, country: str, location: str, event_name: str,
+                  page: str = "starting-grid") -> dict[str, int] | None:
     try:
         path = official.event_path(season, country, location, event_name)
-        return grid_from_table(official.parse_table(official._get(f"{official.BASE}{path}/starting-grid")))
+        return grid_from_table(official.parse_table(official._get(f"{official.BASE}{path}/{page}")))
     except (requests.RequestException, ValueError, KeyError):
         return None
 
@@ -38,10 +39,10 @@ def _openf1(endpoint: str, **params) -> list[dict]:
     return resp.json()
 
 
-def openf1_grid(season: int, location: str) -> dict[str, int] | None:
-    """OpenF1 keys the race grid by the qualifying session."""
+def openf1_grid(season: int, location: str, quali: str = "Qualifying") -> dict[str, int] | None:
+    """OpenF1 keys a grid by the qualifying session that set it."""
     try:
-        sessions = [s for s in _openf1("sessions", year=season, session_name="Qualifying")
+        sessions = [s for s in _openf1("sessions", year=season, session_name=quali)
                     if official._norm(s["location"]) == official._norm(location)]
         if not sessions:
             return None
@@ -54,11 +55,13 @@ def openf1_grid(season: int, location: str) -> dict[str, int] | None:
         return None
 
 
-def fetch(season: int, country: str, location: str, event_name: str) -> tuple[dict[str, int], str]:
-    grid = official_grid(season, country, location, event_name)
+def fetch(season: int, country: str, location: str, event_name: str,
+          sprint: bool = False) -> tuple[dict[str, int], str]:
+    page, quali = ("sprint-grid", "Sprint Qualifying") if sprint else ("starting-grid", "Qualifying")
+    grid = official_grid(season, country, location, event_name, page)
     if grid:
         return grid, "official"
-    grid = openf1_grid(season, location)
+    grid = openf1_grid(season, location, quali)
     if grid:
         return grid, "openf1"
     return {}, "provisional"

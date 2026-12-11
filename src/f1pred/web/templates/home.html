@@ -5,11 +5,57 @@
 {% set season = site.current %}
 {% set sc = site.scorecard_season %}
 {% block hero %}
+{% if review %}
+{% set f = review.full %}{% set n = review.races %}{% set sr = season.sprint_record %}
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <p class="kick"><em>Season review</em>{{ n }} races</p>
+      <h1><a href="{{ root }}{{ review.path }}">{{ review.year }} season</a></h1>
+      <p class="summary">Every race called from qualifying data only.</p>
+      <ul class="stats">
+        <li><b>{{ (f.winner[0] * n / 100)|round|int }}/{{ n }}</b>winners called</li>
+        <li><b>{{ f.podium[0]|pct(0) }}%</b>podium spots called</li>
+        <li><b>{{ "%.2f"|format(f.spearman[0]) }}</b>order match</li>
+        {% if sr %}<li><b>{{ (sr.winner[0] * sr.races / 100)|round|int }}/{{ sr.races }}</b>sprint winners</li>{% endif %}
+      </ul>
+    </div>
+    <div class="vs"><span>Grid order</span><b>{{ (f.winner[1] * n / 100)|round|int }}/{{ n }}</b><span>winners if everyone finished where they started</span></div>
+  </div>
+</section>
+{% else %}
 {% call hero(race, root, kicker="Race day" if race.countdown else "Latest", link=True, countdown=True) %}
 {% if season.scored %}<li><b>{{ season.picks_right }}/{{ season.scored|length }}</b>winners called in {{ season.year }}</li>{% endif %}
 {% endcall %}
+{% endif %}
 {% endblock %}
 {% block content %}
+{% if review %}
+{% set calls = [("Best call", review.best[0], "to win, and won")] %}
+{% if review.best|length > 1 %}{% set calls = calls + [("Next best", review.best[1], "to win, and won")] %}{% endif %}
+{% set calls = calls + [("Worst miss", review.worst[0], "to win, won anyway")] %}
+<h2 class="section-title">Calls of the season<a href="{{ root }}{{ review.path }}">Season page →</a></h2>
+<div class="cards">
+  {% for label, c, line in calls %}
+  <a class="card" href="{{ root }}{{ c.race.path }}" style="--team: {{ c.winner.color }}">
+    <span class="card-k">{{ label }} · {{ c.race.short_name }}</span>
+    <span class="card-ln">{{ c.winner.surname }}</span>
+    <span class="card-w">{{ c.winner.win|pct(0 if c.winner.win >= 10 else 1) }}%<small>{{ line }}</small></span>
+  </a>
+  {% endfor %}
+</div>
+
+<h2 class="section-title">Final race · {{ race.short_name }}<a href="{{ root }}{{ race.path }}">Full result →</a></h2>
+{{ podium_cards(race, root) }}
+
+<h2 class="section-title">Next race</h2>
+<section class="next">
+  <div>
+    <p class="kick"><em>Off-season</em>Predictions land after qualifying</p>
+    <h3>{{ season.year + 1 }} season opener</h3>
+  </div>
+</section>
+{% else %}
 <h2 class="section-title">Predicted podium<a href="{{ root }}{{ race.path }}">Full result →</a></h2>
 {{ podium_cards(race, root) }}
 
@@ -55,5 +101,6 @@
   <a href="{{ root }}{{ sc.path }}"><b>{{ sc.picks_right }}/{{ sc.scored|length }}</b>winners called in {{ sc.year }}</a>
   <a href="{{ root }}{{ sc.path }}"><b>{{ sc.scorecard.beat }}/{{ sc.scorecard.races|length }}</b>races our order beat the grid</a>
 </div>
+{% endif %}
 {% endif %}
 {% endblock %}

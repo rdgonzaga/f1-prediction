@@ -141,7 +141,11 @@ def test_offseason_home_points_at_next_year(tmp_path, monkeypatch):
     out = build_rounds(tmp_path, monkeypatch, (1, 2))
     home = read(out, "")
     assert "2027 season opener" in home and "data-countdown" not in home
-    assert 'class="surprise"' in home and "Predicted P4 → P3" in home
+    hero = home[home.index('class="hero"'):home.index("</section>")]
+    assert "2026 season" in hero and "winners called" in hero and "Grid order" in hero
+    order = [home.index(m) for m in ("Calls of the season", "Final race", "2027 season opener")]
+    assert order == sorted(order)
+    assert "Best call" in home and "Worst miss" in home and 'class="surprise"' not in home
 
 
 def test_driver_page_has_stats_and_log(built):

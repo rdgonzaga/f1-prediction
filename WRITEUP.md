@@ -28,18 +28,18 @@ those 9 races:
 | | Model | Starting grid |
 |---|---|---|
 | Order match (Spearman, 1 is perfect) | 0.77 | 0.65 |
-| Podium spots called | 67% | 56% |
+| Podium spots called | 59% | 56% |
 | Places off per driver | 3.1 | 3.7 |
 | Winners picked | 5 of 9 | 6 of 9 |
 
 Nine races is too few to say it beats the grid, and the full-season backtests above say it doesn't.
 Polymarket an hour before the start priced the winner better: 0.95 log loss against the model's
-1.55. The market knows about upgrades, strategy and weather, which qualifying doesn't.
+1.33. The market knows about upgrades, strategy and weather, which qualifying doesn't.
 
 Rounds 1 to 14 were filled in afterwards, still only from earlier races, so the whole season has a
 page. Treat those as a replay, not a test: the feature set was picked partly by backtesting on
 rounds 4 to 14, so they flatter the model. All 23 together come to 0.73 against 0.67 on order and
-15 of 23 winners for both. The [season review](https://f1.raigon.dev/2026/review/) has the best
+14 of 23 winners against the grid's 15. The [season review](https://f1.raigon.dev/2026/) has the best
 calls and the biggest misses. The running tally is in `data/processed/predictions/scorecard.csv`.
 
 ## How it works

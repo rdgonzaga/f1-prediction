@@ -213,6 +213,8 @@ svg .act { fill: none; stroke-width: 3; stroke-linejoin: round; }
   .only-sm { display: inline; }
   i.chip { margin-right: 8px; }
   td.l { white-space: normal; }
+  td.l .tag { display: block; width: fit-content; margin: 4px 0 0; }
+  .next .kick { white-space: normal; }
   svg .axis { font-size: 16px; }
   svg .label { font-size: 19px; }
   svg.season .axis { font-size: 22px; }

@@ -142,7 +142,9 @@ def test_offseason_home_points_at_next_year(tmp_path, monkeypatch):
     home = read(out, "")
     assert "2027 season opener" in home and "data-countdown" not in home
     hero = home[home.index('class="hero"'):home.index("</section>")]
-    assert "2026 season" in hero and "winners called" in hero and "Grid order" in hero
+    assert "2026 season" in hero and "winners called" in hero
+    stats = hero[hero.index('class="stats'):hero.index("</ul>")]
+    assert stats.count("<li>") == stats.count("<em>grid ")
     order = [home.index(m) for m in ("Calls of the season", "Final race", "2027 season opener")]
     assert order == sorted(order)
     assert "Best call" in home and "Worst miss" in home and 'class="surprise"' not in home

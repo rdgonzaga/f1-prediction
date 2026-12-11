@@ -560,6 +560,10 @@ class Review:
     def path(self) -> str:
         return f"{self.year}/"
 
+    @property
+    def grid_picks(self) -> int:
+        return round(self.full.winner[1] * self.full.races / 100)
+
 
 def review(season_: Season) -> Review | None:
     card = season_.scorecard
@@ -568,7 +572,8 @@ def review(season_: Season) -> Review | None:
         return None
     calls = [Call(r, w) for r in season_.races for w in r.rows if w.finish == "1"]
     calls.sort(key=lambda c: c.winner.win, reverse=True)
-    return Review(season_.year, len(season_.races), season_.picks_right, full, card.market,
+    picks = season_.picks_right if season_.races else round(full.winner[0] * full.races / 100)
+    return Review(season_.year, len(season_.races), picks, full, card.market,
                   calls[:3], calls[::-1][:3])
 
 

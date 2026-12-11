@@ -148,6 +148,9 @@ def test_offseason_home_points_at_next_year(tmp_path, monkeypatch):
     order = [home.index(m) for m in ("Calls of the season", "Final race", "2027 season opener")]
     assert order == sorted(order)
     assert "Best call" in home and "Worst miss" in home and 'class="surprise"' not in home
+    called = read(out, "races").count('class="hit">Called<')
+    assert f"<b>{called}/2</b>winners called" in hero
+    assert f"<b>{called}/2</b><span>winners called" in read(out, "2026")
 
 
 def test_driver_page_has_stats_and_log(built):

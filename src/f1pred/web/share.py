@@ -87,7 +87,7 @@ def render_review(review: data.Review) -> Image.Image:
     draw.text((PAD, 104), f"{review.year} IN REVIEW", font=_font("Bold", 92), fill=INK)
 
     f = review.full
-    stats = [(f"{review.picks}/{review.races}", "winners picked", None),
+    stats = [(f"{review.picks}/{review.races}", "winners picked", f"grid order {review.grid_picks}/{review.races}"),
              (f"{f.podium[0]:.0f}%", "podium spots called", f"grid order {f.podium[1]:.0f}%"),
              (f"{f.spearman[0]:.2f}", "order match", f"grid order {f.spearman[1]:.2f}")]
     gap, top, bottom = 24, 260, 500
@@ -108,7 +108,7 @@ def render_review(review: data.Review) -> Image.Image:
 
 def save_review(review: data.Review, path: Path, previous: Path | None = None) -> Path:
     f = review.full
-    key = hashlib.sha1(repr((review.year, review.races, review.picks, f.podium, f.spearman)).encode()).hexdigest()
+    key = hashlib.sha1(repr((review.year, review.races, review.picks, review.grid_picks, f.podium, f.spearman)).encode()).hexdigest()
     return save_png(lambda: render_review(review), key, path, previous)
 
 

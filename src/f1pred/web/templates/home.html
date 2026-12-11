@@ -14,7 +14,7 @@
       <h1><a href="{{ root }}{{ review.path }}">{{ review.year }} season</a></h1>
       <p class="summary">Every race called from qualifying data, scored against the starting grid.</p>
       <ul class="stats vs-grid">
-        <li><b>{{ (f.winner[0] * n / 100)|round|int }}/{{ n }}</b>winners called<em>grid {{ (f.winner[1] * n / 100)|round|int }}/{{ n }}</em></li>
+        <li><b>{{ review.picks }}/{{ n }}</b>winners called<em>grid {{ review.grid_picks }}/{{ n }}</em></li>
         <li><b>{{ f.podium[0]|pct(0) }}%</b>podium spots called<em>grid {{ f.podium[1]|pct(0) }}%</em></li>
         <li><b>{{ "%.2f"|format(f.spearman[0]) }}</b>order match<em>grid {{ "%.2f"|format(f.spearman[1]) }}</em></li>
         {% if sr %}<li><b>{{ (sr.winner[0] * sr.races / 100)|round|int }}/{{ sr.races }}</b>sprint winners<em>grid {{ (sr.winner[1] * sr.races / 100)|round|int }}/{{ sr.races }}</em></li>{% endif %}
